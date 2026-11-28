@@ -1,7 +1,7 @@
 /* Wes's Castle service worker — NETWORK-FIRST so a new index.html always
    wins; the cache only serves when offline. Cross-origin requests (the
-   Apps Script backend) pass through untouched. */
-const CACHE = 'wes-castle-v1';
+   Firebase backend) pass through untouched. */
+const CACHE = 'wes-castle-v2';
 
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));

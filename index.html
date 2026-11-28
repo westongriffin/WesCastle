@@ -76,7 +76,7 @@ footer button{color:var(--purple);font-weight:600;font-size:13.5px}
 footer button:hover{text-decoration:underline}
 
 /* ---------- modal ---------- */
-.veil{position:fixed;inset:0;background:rgba(30,22,46,.55);z-index:90;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:5vh 14px 40px;pointer-events:none;opacity:0;transition:opacity .18s}
+.veil{position:fixed;inset:0;background:rgba(30,22,46,.55);z-index:90;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:5vh 14px 120px;pointer-events:none;opacity:0;transition:opacity .18s} /* bottom room so a modal's last button can scroll clear of the install bar */
 .veil.open{display:flex;pointer-events:auto;opacity:1}
 .modal{background:var(--card);border-radius:18px;max-width:680px;width:100%;padding:28px;box-shadow:0 24px 80px rgba(20,12,40,.4);position:relative;animation:pop .22s ease}
 @keyframes pop{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
@@ -229,6 +229,89 @@ table.owners input{padding:7px 9px;border:1.5px solid var(--line);border-radius:
 #toast.show{transform:translateX(-50%) translateY(0)}
 #toast.err{background:var(--red)}
 
+/* ---------- gate (create key / sign in / reset) ---------- */
+.btn{min-height:44px}
+.btn.sm{min-height:0}
+.gate{max-width:440px;margin:26px auto 0}
+.gate form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.gate h2{font-size:22px;color:var(--purple-deep)}
+.gate .lead{font-size:13.5px;color:var(--ink2);line-height:1.45;margin-top:4px}
+.gate .field{margin:0}
+.gate .help{font-size:12.5px;color:var(--ink2);margin-top:5px}
+.gate .btn{width:100%;min-height:46px}
+.gate .alt{text-align:center;font-size:14px;font-weight:600;color:var(--purple);padding:6px}
+.gate .alt:hover{text-decoration:underline}
+.gate .row2{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600;padding:2px 2px 0}
+.gate .row2 button{color:var(--purple)}
+.gate .row2 button:hover{text-decoration:underline}
+.gate .foot{text-align:center;font-size:12.5px;color:var(--ink2);line-height:1.45;margin-top:14px}
+.gate .foot button{color:var(--purple);font-weight:600}
+.gate .foot button:hover{text-decoration:underline}
+
+/* ---------- guest home ---------- */
+.home-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:22px}
+.home-top > div{min-width:0} /* a long unbroken first name must shrink, not push the button off-screen */
+.home-top h2{font-size:clamp(22px,6vw,26px);color:var(--purple-deep);line-height:1.2;overflow-wrap:anywhere}
+.home-top .signed{font-size:13.5px;color:var(--ink2);margin-top:3px;word-break:break-word}
+.sechead{font-family:Georgia,serif;font-size:17px;font-weight:700;color:var(--purple-deep);display:flex;align-items:center;gap:8px;margin:22px 0 2px}
+.sechead span{flex:1;border-top:1px solid var(--line)}
+.stay{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.stay.past{opacity:.78}
+.stay .top{display:flex;align-items:center;gap:10px}
+.stay .top .emo{font-size:30px;line-height:1}
+.stay .top .nm{font-family:Georgia,serif;font-size:19px;font-weight:700;color:var(--purple-deep)}
+.stay .top .grow{flex:1;min-width:0}
+.stay .dates{font-size:13.5px;color:var(--ink2)}
+.stay .fine{font-size:12px;color:var(--ink2)}
+.stay p{font-size:13px;color:var(--ink2);line-height:1.45}
+.chip{white-space:nowrap}
+.chip.in{background:#e3f2e9;color:var(--green)}
+.chip.up{background:#eee9f7;color:var(--purple)}
+.chip.req{background:#fdf3dd;color:#9a6b00}
+.dcode{display:flex;align-items:center;gap:10px;background:var(--gold-soft);border:2px dashed var(--gold);border-radius:12px;padding:9px 12px}
+.dcode b{font-family:ui-monospace,Menlo,monospace;font-size:22px;letter-spacing:3px;color:var(--purple-deep)}
+.dcode small{font-size:12px;color:#6d5410;line-height:1.3;display:block}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions .btn{padding:8px 12px;font-size:13px;border-radius:8px;min-height:36px}
+.note{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45}
+.note .ic{font-size:20px;line-height:1}
+.note.pend{background:#fdf3dd;border:1px solid #f0d58a;color:#5c4300;font-size:13.5px;line-height:1.5;padding:12px}
+.note.pend .more{margin-top:8px;padding-top:8px;border-top:1px solid #f0d58a}
+.note.ok{background:#e3f2e9;border:1px solid #bfe0cc;color:#1f5c38}
+.note.lock{background:#faf6ec;border:1px solid var(--line)}
+.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:2px;color:var(--purple-deep)}
+.conf-code .lbl{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#6d5410;font-weight:700;margin-bottom:2px}
+.linkbtn{color:var(--purple);font-weight:600}
+.linkbtn:hover{text-decoration:underline}
+.search-go{width:100%;min-height:46px;font-size:15px;border-radius:10px;margin-top:12px}
+
+/* ---------- edit-stay modal: chamber grid + calendar extras ---------- */
+.ehead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.ehead .t{font-family:Georgia,serif;font-size:15px;font-weight:700;color:var(--purple-deep)}
+.ehead small{font-size:12px;color:var(--ink2);text-align:right}
+.chgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.chgrid button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:10px;background:#fff;border:1.5px solid var(--line);color:var(--ink);min-height:44px;text-align:center}
+.chgrid button .e{font-size:22px;line-height:1}
+.chgrid button .n{font-size:12.5px;font-weight:700;line-height:1.2}
+.chgrid button .s{font-size:11px;line-height:1.2;color:var(--green)}
+.chgrid button.cur{border-style:dashed;border-color:var(--purple)}
+.chgrid button.cur .s{color:var(--purple)}
+.chgrid button.dark{background:#241b33;color:#e8e2f4;border-color:#3d2f57}
+.chgrid button.dark .s{color:#8fd3a8}
+.chgrid button.sel,.chgrid button.dark.sel{background:var(--purple);color:#fff;border-color:var(--purple);border-style:solid}
+.chgrid button.sel .s{color:var(--gold-soft)}
+.chgrid button.taken{opacity:.55;cursor:not-allowed;background:repeating-linear-gradient(135deg,#fdf0ee 0 4px,#fae3e0 4px 8px)}
+.chgrid button.taken .s{color:var(--red)}
+.chgrid button.blocked,.chgrid button.closedc,.chgrid button.wait{opacity:.55;cursor:not-allowed}
+.chgrid button.blocked .s,.chgrid button.closedc .s,.chgrid button.wait .s{color:var(--ink2)}
+.chgrid button.dark.taken,.chgrid button.dark.blocked,.chgrid button.dark.closedc{color:var(--ink)}
+.days .mine{background:#eee9f7;box-shadow:inset 0 0 0 1.5px var(--purple)}
+.days .fixed{background:var(--purple-deep)!important;color:var(--gold-soft)!important;font-weight:700;cursor:not-allowed;text-decoration:none}
+.legend .l-mine{background:#eee9f7;border:1.5px dashed var(--purple)}
+.legend .l-fixed{background:var(--purple-deep)}
+.legend .l-today{background:#fff;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.cal.single{max-width:100%;margin:0 auto}
+.edit-foot{font-size:12px;color:var(--ink2);text-align:center;margin-top:10px;line-height:1.45}
 @media (max-width:640px){
   .modal{padding:22px 18px}
   header{padding-top:30px}
@@ -253,7 +336,6 @@ table.owners input{padding:7px 9px;border:1.5px solid var(--line);border-radius:
   <footer>
     <div class="links">
       <button data-act="acctLink">👤 My stays</button>
-      <button data-act="openManage">📜 Find my reservation</button>
       <button data-act="openKeeper">🗝️ Keeper&rsquo;s Entrance</button>
     </div>
     <div>No gold changes hands. Payment is accepted in compliments, favors, and doing your own dishes.</div>
@@ -289,18 +371,44 @@ const SEED_ROOMS = [
 ];
 
 /* ---------------- state ---------------- */
+// Epoch reset: bumping APP_EPOCH sends every device back to the gate on its next load
+// (guest account, device-remembered stays and the ledger cache are dropped; keeper sessions untouched).
+const APP_EPOCH = '2';
+const LS_EPOCH = 'wes-castle-epoch';
+try{
+  if(localStorage.getItem(LS_EPOCH)!==APP_EPOCH){
+    ['wes-castle-acct','wes-castle-mystays','wes-castle-cache'].forEach(k=>localStorage.removeItem(k));
+    localStorage.setItem(LS_EPOCH, APP_EPOCH);
+  }
+}catch(e){}
 let S = {rooms:[], bookings:[]};          // shared state from backend
 let sess = null;                          // {pin, role:'admin'|'owner', name, rooms:[]}
 let KD = null;                            // admin only: {roomId:{ownerPin, ownerNotify}} from keeperDetails (never in public state)
 let KDloading = false;
 try{ sess = JSON.parse(sessionStorage.getItem(SS_SESS)) }catch(e){}
-const UIS = {view:'guest', calBase:null, kcalBase:null}; // calBase/kcalBase = Date, first of month shown
-let BK = null;                            // active booking modal {roomId, mode:'book'|'block'|'search', start, end}
+const UIS = {view:'guest', calBase:null, kcalBase:null, gate:'signup', gateStep:1, gatePhone:''}; // calBase/kcalBase = Date, first of month shown; gate = which gate form shows
+let BK = null;                            // active booking modal {roomId, mode:'book'|'block'|'search'|'request'|'edit'|'unblock', start, end, guest?:true}
 let SQ = {start:null, end:null};          // applied date-first search query
 const LS_ACCT = 'wes-castle-acct';
-let ACCT = null;                          // guest account {token, email}
-try{ ACCT = JSON.parse(localStorage.getItem(LS_ACCT)) }catch(e){}
-let ACCT_STAYS = null;                    // server-side stays for the signed-in guest
+let ACCT = null;                          // guest account {token, name, phone, phoneDisplay, email}
+try{ ACCT = JSON.parse(localStorage.getItem(LS_ACCT)); if(ACCT && !ACCT.token) ACCT=null; }catch(e){}
+let ACCT_STAYS = null;                    // Stay[] from myStays for the signed-in guest (null = not loaded yet)
+let ACCT_STAYS_ERR = null;                // why the last myStays failed (shown with a retry instead of an endless spinner)
+let ACCT_TODAY = null;                    // the castle's "today" (America/Chicago) as reported by myStays
+
+/* phone numbers: the login identifier. Mirrors util.normalizePhone / util.formatPhone on the backend. */
+function normalizePhone(input){
+  const s=String(input||'').trim(), digits=s.replace(/\D/g,'');
+  if(s.startsWith('+') && digits.length>=8 && digits.length<=15) return '+'+digits;
+  if(digits.length===10) return '+1'+digits;
+  if(digits.length===11 && digits[0]==='1') return '+'+digits;
+  return null;
+}
+function formatPhone(e164){
+  const s=String(e164||'');
+  if(/^\+1\d{10}$/.test(s)) return '('+s.slice(2,5)+') '+s.slice(5,8)+'-'+s.slice(8);
+  return s;
+}
 
 function apiUrl(){
   const u = (localStorage.getItem(LS_API) || API_URL || '').trim();
@@ -327,10 +435,11 @@ const Local = {
             bookings: [] };
       // a couple of seed reservations so the calendar isn't lonely
       const t=todayIso();
-      d.bookings.push({id:'b1', roomId:'west', type:'guest', guestName:'Uncle Gary', start:addDays(t,3), end:addDays(t,6), code:'WC-DEMO', createdBy:'guest', createdAt:t});
+      d.bookings.push({id:'b1', roomId:'west', type:'guest', guestName:'Uncle Gary', start:addDays(t,3), end:addDays(t,6), code:'WC-DEMO', createdBy:'guest', createdAt:t, guestId:'', claimPhone:'', guestEmail:'', rev:1});
       d.bookings.push({id:'b2', roomId:'dungeon', type:'block', guestName:'Sealed for repairs (allegedly)', start:addDays(t,1), end:addDays(t,4), code:'', createdBy:'admin', createdAt:t});
       localStorage.setItem(LS_STATE, JSON.stringify(d));
     }
+    d.guests=d.guests||[]; d.sessions=d.sessions||[];
     return d;
   },
   save(d){ localStorage.setItem(LS_STATE, JSON.stringify(d)); },
@@ -367,6 +476,31 @@ const Local = {
     }
     return false;
   },
+  /* ----- guest accounts (demo) ----- */
+  guestOut(g){ return {name:g.name, phone:g.phone, phoneDisplay:formatPhone(g.phone), email:g.email}; },
+  session(d,g){
+    const tok='tok'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
+    d.sessions.push({token:tok, phone:g.phone, exp:Date.now()+365*864e5});
+    return tok;
+  },
+  guestByToken(d,token){
+    const row=d.sessions.find(s=>s.token && s.token===token);
+    if(!row || row.exp<Date.now()) return null;
+    return d.guests.find(g=>g.phone===row.phone)||null;
+  },
+  status(b,t){
+    if(b.type==='request') return 'request';
+    if(b.end<t) return 'past';
+    if(b.start<=t && t<=b.end) return 'active';
+    return 'upcoming';
+  },
+  stayOut(d,b){
+    const rm=d.rooms.find(r=>r.id===b.roomId)||{};
+    const st=this.status(b,todayIso());
+    return {id:b.id, code:b.code, roomId:b.roomId, roomName:rm.name||b.roomId, roomEmoji:rm.emoji||'🏰', type:b.type,
+      guestName:b.guestName, start:b.start, end:b.end, nights:nightsBetween(b.start,b.end), rev:b.rev||1,
+      doorCode:'', lockSync:'none', lockWant:null, status:st};
+  },
   handle(action,p){
     const d=this.db();
     const pub = ()=>({ok:true,
@@ -380,100 +514,126 @@ const Local = {
       const a=this.auth(d,p.pin);
       return a? {ok:true,...a} : {ok:false,error:'The gate does not recognize that PIN.'};
     }
-    if(action==='book'){
+    if(action==='signup'){
+      const name=String(p.name||'').trim();
+      if(!name||name.length>80) return {ok:false,error:'Tell us your name.'};
+      const phone=normalizePhone(p.phone);
+      if(!phone) return {ok:false,error:'Enter a mobile number like (555) 123-4567.'};
+      const email=String(p.email||'').trim().toLowerCase();
+      if(!email.includes('@')) return {ok:false,error:'Enter the email where confirmations should go.'};
+      if(String(p.password||'').length<8) return {ok:false,error:'Use at least 8 characters — your iPhone can suggest one.'};
+      if(d.guests.find(g=>g.phone===phone)) return {ok:false,error:'A key already exists for that number. Sign in instead.'};
+      const g={phone, name, email, pass:String(p.password), createdAt:new Date().toISOString(), rev:1};
+      d.guests.push(g);
+      // link legacy stays: pre-tagged by claimPhone, or booked with this email
+      for(const b of d.bookings) if((b.type==='guest'||b.type==='request') && !b.guestId
+        && (b.claimPhone===phone || String(b.guestEmail||'').toLowerCase()===email)){ b.guestId=phone; b.guestPhone=phone; }
+      const token=this.session(d,g); this.save(d);
+      return {ok:true, token, guest:this.guestOut(g)};
+    }
+    if(action==='signin'){
+      const phone=normalizePhone(p.phone);
+      const g=phone && d.guests.find(g=>g.phone===phone && g.pass===String(p.password||''));
+      if(!g) return {ok:false,error:'That key does not fit this gate.'};
+      const token=this.session(d,g); this.save(d);
+      return {ok:true, token, guest:this.guestOut(g)};
+    }
+    if(action==='resetStart'){
+      const phone=normalizePhone(p.phone);
+      const g=phone && d.guests.find(g=>g.phone===phone);
+      if(!g) return {ok:true, sentTo:null};
+      const code=String(Math.floor(100000+Math.random()*900000));
+      d.resets=(d.resets||[]).filter(r=>r.phone!==phone);
+      d.resets.push({phone, code, exp:Date.now()+600000, tries:0});
+      this.save(d);
+      const [u,dom]=g.email.split('@');
+      return {ok:true, sentTo:u[0]+'•••'+u.slice(-1)+'@'+dom, demoCode:code}; // demo mode has no ravens — hand the code over directly
+    }
+    if(action==='resetFinish'){
+      const phone=normalizePhone(p.phone);
+      if(String(p.password||'').length<8) return {ok:false,error:'Use at least 8 characters — your iPhone can suggest one.'};
+      const row=(d.resets||[]).find(r=>r.phone===phone && r.exp>Date.now());
+      if(!row || row.code!==String(p.code||'').trim()){ if(row) row.tries++; this.save(d); return {ok:false,error:'That code is wrong or expired. Request a fresh one.'}; }
+      const g=d.guests.find(g=>g.phone===phone);
+      if(!g) return {ok:false,error:'That key does not fit this gate.'};
+      g.pass=String(p.password); d.resets=d.resets.filter(r=>r!==row);
+      const token=this.session(d,g); this.save(d);
+      return {ok:true, token, guest:this.guestOut(g)};
+    }
+    if(action==='myStays'){
+      const g=this.guestByToken(d,p.token);
+      if(!g) return {ok:false,error:'Thy castle key expired — sign in again.',expired:true};
+      return {ok:true, guest:this.guestOut(g), today:todayIso(),
+        stays:d.bookings.filter(b=>(b.type==='guest'||b.type==='request') && b.guestId===g.phone).map(b=>this.stayOut(d,b))};
+    }
+    if(action==='book' || action==='requestBook'){
+      const isReq=action==='requestBook';
+      // who books? a signed-in guest (token) — or a keeper on a guest's behalf (pin + guestName)
+      let guestName, guestEmail='', guestId='';
+      const g=this.guestByToken(d,p.token);
+      if(g){ guestName=g.name; guestEmail=g.email; guestId=g.phone; }
+      else{
+        const a=this.auth(d,p.pin);
+        if(!a) return {ok:false,error:'Sign in to book.'};
+        guestName=String(p.guestName||'').trim(); guestEmail=String(p.guestEmail||'').trim();
+        if(!guestName) return {ok:false,error:'The royal ledger requires a name.'};
+      }
       const room=d.rooms.find(r=>r.id===p.roomId);
       if(!room) return {ok:false,error:'No such chamber.'};
       if(room.closed) return {ok:false,error:'That chamber is closed by order of the Crown.'};
-      if(!p.guestName||!p.guestName.trim()) return {ok:false,error:'The royal ledger requires a name.'};
       if(!p.start||!p.end||p.start>=p.end) return {ok:false,error:'Pick a valid check-in and check-out.'};
-      if(p.start<todayIso()) return {ok:false,error:'The castle does not accept bookings in the past. Yet.'};
-      if(this.bookConflict(d,room,p.start,p.end)) return {ok:false,error:
-        (room.capacity||1)>1 ? 'The chamber is full for part of that range.' : 'Alas — someone claimed those nights first.'};
+      if(p.start<todayIso()) return {ok:false,error:isReq?'The castle does not accept requests for the past. Yet.':'The castle does not accept bookings in the past. Yet.'};
+      if(this.bookConflict(d,room,p.start,p.end,null,isReq)) return {ok:false,error:
+        isReq ? 'Other guests already hold those nights — a request cannot help there.'
+        : (room.capacity||1)>1 ? 'The chamber is full for part of that range.' : 'Alas — someone claimed those nights first.'};
       const code='WC-'+Math.random().toString(36).slice(2,6).toUpperCase();
-      d.bookings.push({id:'b'+Date.now(), roomId:p.roomId, type:'guest', guestName:p.guestName.trim(),
-        start:p.start, end:p.end, code, createdBy:'guest', createdAt:todayIso(),
-        guestEmail:(p.guestEmail||'').trim()});
+      const b={id:'b'+Date.now(), roomId:p.roomId, type:isReq?'request':'guest', guestName, start:p.start, end:p.end, code,
+        createdBy:g?'guest':'keeper', createdAt:todayIso(), guestEmail, guestId, guestPhone:guestId, claimPhone:'', rev:1,
+        editedBy:'', editedAt:'', lockSync:'none', lockWant:null, lockTries:0, lockError:'', lockNotify:false};
+      d.bookings.push(b);
       this.save(d);
-      return {ok:true, code};
+      return {ok:true, code, id:b.id, lockSync:'none', pending:isReq||undefined, stay:this.stayOut(d,b)};
     }
-    if(action==='cancelByCode'){
-      const i=d.bookings.findIndex(b=>b.code && b.code.toUpperCase()===String(p.code||'').trim().toUpperCase());
-      if(i<0) return {ok:false,error:'No reservation bears that code.'};
-      const b=d.bookings[i]; d.bookings.splice(i,1); this.save(d);
-      return {ok:true, freed:{room:b.roomId, start:b.start, end:b.end}};
+    if(action==='cancelStay'){
+      const g=this.guestByToken(d,p.token);
+      if(!g) return {ok:false,error:'Sign in to manage thy stays.'};
+      const i=d.bookings.findIndex(b=>b.id===p.id && b.guestId===g.phone);
+      if(i<0) return {ok:false,error:"That stay isn't yours to cancel."};
+      const st=this.status(d.bookings[i],todayIso());
+      if(st==='active') return {ok:false,error:"You're checked in — change your checkout to today instead."};
+      if(st==='past') return {ok:false,error:"Past stays can't be cancelled."};
+      d.bookings.splice(i,1); this.save(d);
+      return {ok:true, revokeConfirmed:true};
     }
-    if(action==='findByCode'){
-      const b=d.bookings.find(b=>b.code && b.code.toUpperCase()===String(p.code||'').trim().toUpperCase());
-      if(!b) return {ok:false,error:'No reservation bears that code.'};
-      return {ok:true, booking:{roomId:b.roomId, guestName:b.guestName, start:b.start, end:b.end, code:b.code, pending:b.type==='request'}};
-    }
-    if(action==='requestBook'){
-      const rm=d.rooms.find(r=>r.id===p.roomId);
-      if(!rm) return {ok:false,error:'No such chamber.'};
-      if(rm.closed) return {ok:false,error:'That chamber is closed by order of the Crown.'};
-      if(!p.guestName||!p.guestName.trim()) return {ok:false,error:'The royal ledger requires a name.'};
+    if(action==='editStay'){
+      const g=this.guestByToken(d,p.token);
+      if(!g) return {ok:false,error:'Sign in to manage thy stays.'};
+      const b=d.bookings.find(b=>b.id===p.id && b.guestId===g.phone);
+      if(!b) return {ok:false,error:"That stay isn't yours to change."};
+      if(Number(p.rev)!==(b.rev||1)) return {ok:false,error:'This stay changed elsewhere. Reload and try again.'};
       if(!p.start||!p.end||p.start>=p.end) return {ok:false,error:'Pick a valid check-in and check-out.'};
-      if(p.start<todayIso()) return {ok:false,error:'The castle does not accept requests for the past. Yet.'};
-      if(this.bookConflict(d,rm,p.start,p.end,null,true)) return {ok:false,error:'Other guests already hold those nights — a request cannot help there.'};
-      const code='WC-'+Math.random().toString(36).slice(2,6).toUpperCase();
-      d.bookings.push({id:'b'+Date.now(), roomId:p.roomId, type:'request', guestName:p.guestName.trim(),
-        start:p.start, end:p.end, code, createdBy:'guest', createdAt:todayIso(), guestEmail:(p.guestEmail||'').trim()});
+      const nr=d.rooms.find(r=>r.id===p.roomId);
+      if(!nr) return {ok:false,error:'No such chamber.'};
+      if(nr.closed) return {ok:false,error:'That chamber is closed.'};
+      const t=todayIso(), st=this.status(b,t);
+      if(st==='past') return {ok:false,error:"Past stays can't change."};
+      if(b.roomId===p.roomId && b.start===p.start && b.end===p.end) return {ok:true, stay:this.stayOut(d,b), unchanged:true};
+      if(st==='request'){
+        if(p.start<t) return {ok:false,error:'The castle does not accept requests for the past. Yet.'};
+        if(this.bookConflict(d,nr,p.start,p.end,b.id,true)) return {ok:false,error:'Other guests already hold those nights — a request cannot help there.'};
+      }else if(st==='active'){
+        if(p.start!==b.start) return {ok:false,error:"You're checked in, so your check-in date can't change."};
+        if(p.end<t) return {ok:false,error:"Checkout can't be before today."};
+        const from=p.start>t?p.start:t;
+        if(from<p.end && this.bookConflict(d,nr,from,p.end,b.id)) return {ok:false,error:'Those nights clash with another booking or block.'};
+      }else{
+        if(p.start<t) return {ok:false,error:'The castle does not accept bookings in the past. Yet.'};
+        if(this.bookConflict(d,nr,p.start,p.end,b.id)) return {ok:false,error:
+          (nr.capacity||1)>1 ? 'The chamber is full for part of that range.' : 'Alas — someone claimed those nights first.'};
+      }
+      b.roomId=nr.id; b.start=p.start; b.end=p.end; b.rev=(b.rev||1)+1; b.editedBy='guest'; b.editedAt=new Date().toISOString();
       this.save(d);
-      return {ok:true, code, pending:true};
-    }
-    if(action==='signup'){
-      const em=String(p.email||'').trim().toLowerCase();
-      if(!em.includes('@')) return {ok:false,error:'Enter a real email address.'};
-      if(String(p.password||'').length<6) return {ok:false,error:'Passwords need at least 6 characters.'};
-      d.guests=d.guests||[];
-      if(d.guests.find(g=>g.email===em)) return {ok:false,error:'That email already holds a castle key — sign in, or reset thy password.'};
-      d.guests.push({email:em, pass:String(p.password), name:(p.name||'').trim()});
-      d.sessions=d.sessions||[];
-      const tok='tok'+Math.random().toString(36).slice(2);
-      d.sessions.push({token:tok, email:em, code:'', expires:Date.now()+180*864e5});
-      this.save(d);
-      return {ok:true, token:tok, email:em, name:(p.name||'').trim()};
-    }
-    if(action==='signin'){
-      const em=String(p.email||'').trim().toLowerCase();
-      const g=(d.guests||[]).find(g=>g.email===em && g.pass===String(p.password||''));
-      if(!g) return {ok:false,error:'The gate does not recognize that email & password.'};
-      d.sessions=d.sessions||[];
-      const tok='tok'+Math.random().toString(36).slice(2);
-      d.sessions.push({token:tok, email:em, code:'', expires:Date.now()+180*864e5});
-      this.save(d);
-      return {ok:true, token:tok, email:em, name:g.name||''};
-    }
-    if(action==='resetStart'){
-      const em=String(p.email||'').trim().toLowerCase();
-      if(!(d.guests||[]).find(g=>g.email===em)) return {ok:false,error:'No castle key is held by that email. Create one instead.'};
-      d.sessions=d.sessions||[];
-      const code=String(Math.floor(100000+Math.random()*900000));
-      const row=d.sessions.find(s=>s.email===em && !s.token);
-      if(row){ row.code=code; row.expires=Date.now()+600000; }
-      else d.sessions.push({token:'', email:em, code, expires:Date.now()+600000});
-      this.save(d);
-      return {ok:true, demoCode:code}; // demo mode has no ravens — hand the code over directly
-    }
-    if(action==='resetFinish'){
-      const em=String(p.email||'').trim().toLowerCase();
-      if(String(p.password||'').length<6) return {ok:false,error:'Passwords need at least 6 characters.'};
-      const row=(d.sessions||[]).find(s=>s.email===em && s.code && s.code===String(p.code||'').trim() && s.expires>Date.now());
-      if(!row) return {ok:false,error:'That code is wrong or expired. Request a fresh one.'};
-      const g=(d.guests||[]).find(g=>g.email===em);
-      if(!g) return {ok:false,error:'No castle key is held by that email.'};
-      g.pass=String(p.password); row.code='';
-      const tok='tok'+Math.random().toString(36).slice(2);
-      d.sessions.push({token:tok, email:em, code:'', expires:Date.now()+180*864e5});
-      this.save(d);
-      return {ok:true, token:tok, email:em, name:g.name||''};
-    }
-    if(action==='myStays'){
-      const row=(d.sessions||[]).find(s=>s.token && s.token===p.token);
-      if(!row || row.expires<Date.now()) return {ok:false,error:'Thy castle key expired — sign in again.',expired:true};
-      return {ok:true, email:row.email,
-        stays:d.bookings.filter(b=>(b.type==='guest'||b.type==='request') && (b.guestEmail||'').toLowerCase()===row.email)
-          .map(b=>({roomId:b.roomId, guestName:b.guestName, start:b.start, end:b.end, code:b.code, pending:b.type==='request'}))};
+      return {ok:true, stay:this.stayOut(d,b)};
     }
     // ----- authorized ops below -----
     const a=this.auth(d,p.pin);
@@ -527,6 +687,7 @@ const Local = {
       if(clash) return {ok:false,error:'Those dates clash with another booking or block.'};
       b.roomId=nr.id; b.start=p.start; b.end=p.end;
       b.guestName=(p.guestName||'').trim()||b.guestName;
+      if(b.type!=='block'){ b.rev=(b.rev||1)+1; b.editedBy='keeper'; b.editedAt=new Date().toISOString(); }
       this.save(d); return {ok:true};
     }
     if(action==='unbook'){
@@ -534,6 +695,9 @@ const Local = {
       if(i<0) return {ok:false,error:'Reservation not found.'};
       if(!canRoom(d.bookings[i].roomId)) return {ok:false,error:'That chamber is not yours to command.'};
       d.bookings.splice(i,1); this.save(d); return {ok:true};
+    }
+    if(action==='ledger'){
+      return {ok:true, bookings:d.bookings.filter(b=>canRoom(b.roomId)).map(b=>({...b, lockSync:b.lockSync||'none'}))};
     }
     // ----- admin only -----
     if(a.role!=='admin') return {ok:false,error:'Only the Crown may do that.'};
@@ -660,128 +824,196 @@ function carveLocalBlocks(roomId,start,end){ // optimistic mirror of the server'
 }
 function occupiedTonight(roomId){ return occupiedSet(roomId).has(todayIso()); }
 
-/* ---------------- my stays (this device) + calendar export ---------------- */
-const LS_STAYS='wes-castle-mystays';
-let MG=null; // reservation currently shown in the manage modal
-function myStays(){ try{ return JSON.parse(localStorage.getItem(LS_STAYS))||[] }catch(e){ return [] } }
-function saveStays(a){ localStorage.setItem(LS_STAYS, JSON.stringify(a)); }
-function addStay(st){ saveStays(myStays().filter(s=>s.code!==st.code).concat(st)); }
-function removeStay(code){ saveStays(myStays().filter(s=>s.code!==code)); }
-function deviceStays(){
-  let a=myStays();
-  if(S.rooms.length && !S.placeholder){
-    // drop stays cancelled/released elsewhere (past bookings stay in the ledger, so history survives)
-    a=a.filter(s=>S.bookings.some(b=>b.roomId===s.roomId&&b.start===s.start&&b.end===s.end));
-    // pending flips to booked the moment a request is approved
-    a=a.map(s=>({...s, pending:S.bookings.some(b=>b.type==='request'&&b.roomId===s.roomId&&b.start===s.start&&b.end===s.end)}));
-    saveStays(a);
-  }
-  return a;
+/* ---------------- guest account + stays (from the ledger via myStays) + calendar export ---------------- */
+function castleToday(){ return ACCT_TODAY || todayIso(); }
+function stayById(x){ return (ACCT_STAYS||[]).find(s=>s.id===x || s.code===x); }
+function saveAcct(){ try{ if(ACCT) localStorage.setItem(LS_ACCT, JSON.stringify(ACCT)); else localStorage.removeItem(LS_ACCT); }catch(e){} }
+function dropAcct(){ ACCT=null; ACCT_STAYS=null; ACCT_TODAY=null; saveAcct(); }
+// after signup / signin / resetFinish: {token, guest:{name, phone, phoneDisplay, email}}
+function acctIn(r, msg){
+  const g=r.guest||{};
+  ACCT={token:r.token, name:g.name||'', phone:g.phone||'', phoneDisplay:g.phoneDisplay||formatPhone(g.phone), email:g.email||''};
+  saveAcct(); ACCT_STAYS=null; UIS.view='guest'; UIS.gateStep=1;
+  closeModal(); render(); toast(msg);
+  loadAcctStays(true);
+  window.scrollTo({top:0, behavior:'smooth'});
 }
-function allMyStays(){
-  const acct=(ACCT && ACCT_STAYS)?ACCT_STAYS:[];
-  const dev=deviceStays().filter(s=>!acct.some(x=>x.code===s.code));
-  const t=todayIso(), all=acct.concat(dev);
-  return {
-    upcoming: all.filter(s=>s.end>t).sort((x,y)=>x.start<y.start?-1:1),
-    past: all.filter(s=>s.end<=t).sort((x,y)=>x.start<y.start?1:-1).slice(0,5)
-  };
-}
-function stayFor(code){
-  if(MG && MG.code===code) return MG;
-  return (ACCT_STAYS||[]).find(s=>s.code===code) || myStays().find(s=>s.code===code);
-}
-async function loadAcctStays(){
-  if(!ACCT) return;
+let staysLoading=false;
+async function loadAcctStays(silent){
+  if(!ACCT || staysLoading) return;
+  staysLoading=true;
   const r=await api('myStays',{token:ACCT.token});
-  if(r.ok){ ACCT_STAYS=r.stays; render(); }
-  else if(r.expired){
-    ACCT=null; ACCT_STAYS=null; localStorage.removeItem(LS_ACCT);
-    render(); toast('Thy castle key expired — sign in again.', true);
-  } // old backends without myStays: fail silently, device memory still works
+  staysLoading=false;
+  if(!ACCT) return; // signed out meanwhile
+  if(r.ok){
+    ACCT_STAYS=r.stays||[]; ACCT_TODAY=r.today||null; ACCT_STAYS_ERR=null;
+    if(r.guest){ ACCT={...ACCT, ...r.guest, phoneDisplay:r.guest.phoneDisplay||formatPhone(r.guest.phone)}; saveAcct(); }
+    render(); // the modal lives outside #main, so an open booking/edit dialog is untouched
+  }
+  else if(r.expired || /expired|sign in/i.test(r.error||'')){
+    dropAcct(); UIS.gate='signin'; render(); toast('Thy castle key expired — sign in again.', true);
+  }
+  else{
+    // the home screen shows the error with a retry (never a spinner forever); a toast too when the guest asked
+    ACCT_STAYS_ERR=r.error||'Could not load thy stays.';
+    render();
+    if(!silent) toast(ACCT_STAYS_ERR, true);
+  }
 }
 function icsEsc(s){ return String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n'); }
 function buildIcs(st){
-  const r=room(st.roomId)||{name:st.roomId};
+  const r=room(st.roomId)||{name:st.roomName||st.roomId};
   const ymd=x=>x.replace(/-/g,'');
   const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wes’s Castle//EN','BEGIN:VEVENT',
-    'UID:'+st.code+'@wes-castle','DTSTAMP:'+stamp,
+    'UID:'+st.code+'@wes-castle','DTSTAMP:'+stamp,'SEQUENCE:'+(st.rev||1),
     'DTSTART;VALUE=DATE:'+ymd(st.start),'DTEND;VALUE=DATE:'+ymd(st.end),
     'SUMMARY:'+icsEsc('🏰 Wes’s Castle — '+r.name),
-    'DESCRIPTION:'+icsEsc('Guest: '+st.guestName+'\nConfirmation code: '+st.code+'\nCheck-out before the King starts vacuuming pointedly.'),
+    'DESCRIPTION:'+icsEsc('Guest: '+st.guestName+'\nConfirmation code: '+st.code+(st.doorCode?'\nFront door code: '+st.doorCode:'')+'\nCheck-out before the King starts vacuuming pointedly.'),
     'END:VEVENT','END:VCALENDAR'].join('\r\n');
 }
-function authModalHTML(mode, email){
-  const em=esc(email||'');
-  if(mode==='signup') return `<button class="x" data-act="closeModal">✕</button>
-    <h2>🗝️ Forge thy castle key</h2>
-    <div class="sub">One key, every device — all thy stays, past and future, in one place.</div>
-    <div class="field"><label>Your name</label><input id="au-name" placeholder="e.g. Sir Reginald of the Couch" value="${esc((ACCT&&ACCT.name)||'')}"></div>
-    <div class="field"><label>Email</label><input id="au-email" type="email" value="${em}" placeholder="you@example.com"></div>
-    <div class="field"><label>Password (6+ characters)</label><input id="au-pass" type="password"></div>
-    <div class="mrow">
-      <button class="btn ghost" data-act="authMode" data-arg="signin">I already hold a key</button>
-      <button class="btn gold" data-act="doSignUp">🗝️ Forge my key</button>
-    </div>`;
-  if(mode==='reset') return `<button class="x" data-act="closeModal">✕</button>
-    <h2>🕯️ Reset thy password</h2>
-    <div class="sub">A raven brings a code to thy email — speak it below with a new password.</div>
-    <div class="field"><label>Email</label><input id="au-email" type="email" value="${em}"></div>
-    <div class="mrow" style="justify-content:flex-start;margin-top:4px">
-      <button class="btn ghost sm" data-act="doResetStart">🐦 Send reset code</button></div>
-    <div class="field"><label>Code from the raven</label><input id="au-code" placeholder="6 digits" inputmode="numeric"></div>
-    <div class="field"><label>New password (6+ characters)</label><input id="au-pass" type="password"></div>
-    <div class="mrow">
-      <button class="btn ghost" data-act="authMode" data-arg="signin">Back</button>
-      <button class="btn" data-act="doResetFinish">Set new password</button>
-    </div>`;
-  return `<button class="x" data-act="closeModal">✕</button>
-    <h2>🗝️ Thy castle key</h2>
-    <div class="sub">Sign in to see all thy stays — past and future — on any device.</div>
-    <div class="field"><label>Email</label><input id="au-email" type="email" value="${em}" placeholder="you@example.com"></div>
-    <div class="field"><label>Password</label><input id="au-pass" type="password"></div>
-    <div class="mrow">
-      <button class="btn ghost" data-act="authMode" data-arg="signup">Create a key</button>
-      <button class="btn ghost" data-act="authMode" data-arg="reset">Forgot password</button>
-      <button class="btn" data-act="doSignIn">Enter the gate</button>
-    </div>`;
+
+/* ---------------- the gate: create key / sign in / reset (real <form>s so Apple Passwords can save & fill) ---------------- */
+const PHONE_ATTRS='name="username" type="text" inputmode="tel" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="(555) 123-4567"';
+function gateKey(){ return UIS.gate==='reset' ? 'reset'+UIS.gateStep : UIS.gate; }
+function gateHTML(){
+  const ph=esc(formatPhone(UIS.gatePhone||'')); // shown pretty; normalized back to E.164 on submit
+  const keeper=`<p class="foot">${UIS.gate==='signup'
+      ? 'Booked before keys existed? Use the phone number or email you booked with and your stays will appear.'
+      : 'Forgot your password? We’ll email you a reset code.'}<br><button type="button" data-act="openKeeper">🗝️ Keeper’s Entrance</button></p>`;
+  if(UIS.gate==='signin') return `<div class="gate">
+    <form data-form="signin" novalidate>
+      <div><h2>🗝️ Thy castle key</h2>
+        <p class="lead">Sign in once — this device stays signed in.</p></div>
+      <div class="field"><label for="si-phone">Mobile phone</label>
+        <input id="si-phone" ${PHONE_ATTRS} value="${ph}" required></div>
+      <div class="field"><label for="si-pass">Password</label>
+        <input id="si-pass" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn" type="submit">Enter the gate</button>
+      <div class="row2">
+        <button type="button" data-act="gateMode" data-arg="reset">Forgot password?</button>
+        <button type="button" data-act="gateMode" data-arg="signup">Create a key</button>
+      </div>
+    </form>${keeper}</div>`;
+  if(UIS.gate==='reset'){
+    const step2=UIS.gateStep===2;
+    return `<div class="gate">
+    <form data-form="${step2?'reset2':'reset1'}" novalidate>
+      <div><h2>🕯️ Reset thy password</h2>
+        <p class="lead">${step2
+          ? `We emailed a 6-digit code${UIS.resetSentTo?' to <b>'+esc(UIS.resetSentTo)+'</b>':''}. Enter it with a new password.`
+          : 'Enter the mobile number you signed up with and we’ll email you a reset code.'}</p></div>
+      <div class="field"><label for="rs-phone">Mobile phone</label>
+        <input id="rs-phone" ${PHONE_ATTRS} value="${ph}" required></div>
+      ${step2?`
+      <div class="field"><label for="rs-code">Reset code</label>
+        <input id="rs-code" name="one-time-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6 digits" maxlength="6" required></div>
+      <div class="field"><label for="rs-pass">New password</label>
+        <input id="rs-pass" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        <div class="help">Your iPhone can suggest a strong password and save it to Apple Passwords.</div></div>
+      <button class="btn" type="submit">Set new password</button>
+      <div class="row2">
+        <button type="button" data-act="gateMode" data-arg="signin">Back to sign in</button>
+        <button type="button" data-act="gateMode" data-arg="reset">Send a new code</button>
+      </div>`
+      :`
+      <button class="btn" type="submit">Send reset code</button>
+      <div class="row2">
+        <button type="button" data-act="gateMode" data-arg="signin">Back to sign in</button>
+        <button type="button" data-act="gateMode" data-arg="signup">Create a key</button>
+      </div>`}
+    </form>${keeper}</div>`;
+  }
+  return `<div class="gate">
+    <form data-form="signup" novalidate>
+      <div><h2>🗝️ Forge thy castle key</h2>
+        <p class="lead">Every guest needs a key (an account). Use it to see your stays and door codes, and to change or cancel a booking from any device.</p></div>
+      <div class="field"><label for="su-name">Your name</label>
+        <input id="su-name" name="name" type="text" autocomplete="name" value="${esc(UIS.gateName||'')}" required></div>
+      <div class="field"><label for="su-phone">Mobile phone (you’ll sign in with this)</label>
+        <input id="su-phone" ${PHONE_ATTRS} value="${ph}" required></div>
+      <div class="field"><label for="su-email">Email (for confirmations and door codes)</label>
+        <input id="su-email" name="email" type="email" autocomplete="email" value="${esc(UIS.gateEmail||'')}" placeholder="you@example.com" required></div>
+      <div class="field"><label for="su-pass">Password</label>
+        <input id="su-pass" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        <div class="help">Your iPhone can suggest a strong password and save it to Apple Passwords.</div></div>
+      <button class="btn gold" type="submit">🗝️ Forge my key</button>
+      <button class="alt" type="button" data-act="gateMode" data-arg="signin">I already hold a key — sign in</button>
+    </form>${keeper}</div>`;
 }
-function acctIn(r, msg){
-  ACCT={token:r.token, email:r.email, name:r.name||''};
-  localStorage.setItem(LS_ACCT, JSON.stringify(ACCT));
-  ACCT_STAYS=null;
-  closeModal(); render(); toast(msg);
-  loadAcctStays();
+// remember what the guest typed when hopping between gate forms
+function stashGate(){
+  const f=document.querySelector('#main form[data-form]'); if(!f) return;
+  const v=n=>{ const el=f.querySelector(`input[name="${n}"]`); return el?el.value:null; };
+  const ph=v('username'); if(ph!==null) UIS.gatePhone=ph;
+  const nm=v('name'); if(nm!==null) UIS.gateName=nm;
+  const em=v('email'); if(em!==null) UIS.gateEmail=em;
 }
 
-function manageHTML(){
-  const r=room(MG.roomId)||{name:MG.roomId,emoji:'🏰'};
-  const n=nightsBetween(MG.start,MG.end);
-  return `<button class="x" data-act="closeModal">✕</button>
-    <h2>${r.emoji} ${esc(r.name)}</h2>
-    <div class="sub">Reserved for <b>${esc(MG.guestName)}</b> · code ${esc(MG.code)} ${MG.pending?'<span class="badge request">⏳ AWAITING APPROVAL</span>':''}</div>
-    <div class="sel-summary"><b>${fmtFull(MG.start)}</b> → <b>${fmtFull(MG.end)}</b> · ${n} night${n>1?'s':''}</div>
-    ${MG.doorCode?`<div class="sel-summary" style="margin-top:8px">🔐 Door code: <b style="font-size:18px;letter-spacing:2px">${esc(MG.doorCode)}</b> (works all day, check-in through checkout)
-      <div style="margin-top:8px"><button class="btn ghost sm" data-act="lockHelp">🎬 How the door lock works</button></div></div>`:''}
-    <div class="mrow" style="justify-content:center;margin-top:16px">
-      <button class="btn ghost" data-act="addIcs" data-arg="${esc(MG.code)}">📅 Apple / Outlook</button>
-      <button class="btn ghost" data-act="addGcal" data-arg="${esc(MG.code)}">📆 Google Calendar</button>
-    </div>
-    <div class="mrow">
-      <button class="btn danger" data-act="doCancel" data-arg="${esc(MG.code)}">Cancel reservation</button>
-      <button class="btn" data-act="closeModal">Done</button>
-    </div>`;
+/* ---------------- home: stay cards ---------------- */
+function inDaysLabel(start){
+  const d=nightsBetween(castleToday(), start);
+  return d<=0 ? 'Today' : d===1 ? 'Tomorrow' : 'In '+d+' days';
 }
-
+function stayCardHTML(s){
+  const n=s.nights||nightsBetween(s.start,s.end);
+  const emoji=s.roomEmoji||(room(s.roomId)||{}).emoji||'🏰', name=s.roomName||(room(s.roomId)||{}).name||s.roomId;
+  const isReq=s.status==='request', active=s.status==='active';
+  const chip = isReq ? `<span class="chip req">⏳ Awaiting approval</span>`
+    : active ? `<span class="chip in">Checked in</span>`
+    : `<span class="chip up">${inDaysLabel(s.start)}</span>`;
+  const codeBox = !isReq && s.doorCode ? `<div class="dcode"><span style="font-size:20px">🔐</span><div><b>${esc(s.doorCode)}</b>
+      <small>${s.lockSync==='pending' ? 'Front door code · the lock is still catching up (see below)'
+        : active ? 'Front door code · works until midnight '+fmtFull(s.end)
+        : 'Front door code · works '+fmtFull(s.start)+' through '+fmtFull(s.end)}</small></div></div>` : '';
+  const pendingBox = !isReq && s.lockSync==='pending' ? `<div class="note pend"><span class="ic">⏳</span><div>
+      <b>One thing is still pending: the front door lock.</b> It was offline when we tried to set your code for these dates. We keep retrying and will email you as soon as it’s done. Wes and the keeper have been alerted.</div></div>` : '';
+  const actions = isReq ? `
+      <p>These dates are blocked, so this is a request. The chamber’s keeper will approve or decline and you’ll get an email either way. A door code is issued if approved.</p>
+      <div class="actions">
+        <button class="btn ghost" data-act="openEditStay" data-arg="${esc(s.id)}">✏️ Change dates</button>
+        <button class="btn danger" data-act="openCancelStay" data-arg="${esc(s.id)}">Withdraw</button>
+      </div>`
+    : active ? `
+      <div class="actions">
+        <button class="btn" data-act="openEditStay" data-arg="${esc(s.id)}">✏️ Change stay</button>
+        <button class="btn ghost" data-act="calMenu" data-arg="${esc(s.id)}">📅 Calendar</button>
+        <button class="btn ghost" data-act="lockHelp">🎬 Lock help</button>
+        <button class="btn danger" disabled title="You’re checked in — change your checkout to today instead.">Cancel</button>
+      </div>
+      <div class="fine">Leaving early? You’re checked in, so instead of cancelling, change your checkout to today.</div>`
+    : `
+      <div class="actions">
+        <button class="btn" data-act="openEditStay" data-arg="${esc(s.id)}">✏️ Change stay</button>
+        <button class="btn ghost" data-act="calMenu" data-arg="${esc(s.id)}">📅 Calendar</button>
+        <button class="btn danger" data-act="openCancelStay" data-arg="${esc(s.id)}">Cancel</button>
+      </div>`;
+  return `<section class="stay" aria-label="${esc(name)}, ${isReq?'awaiting approval':active?'checked in':'upcoming'}">
+    <div class="top"><span class="emo">${emoji}</span><div class="grow"><div class="nm">${esc(name)}</div>
+      <div class="dates">${fmtFull(s.start)} → ${fmtFull(s.end)} · ${n} night${n>1?'s':''}</div></div>${chip}</div>
+    ${codeBox}${pendingBox}${actions}
+    <div class="fine">Confirmation code ${esc(s.code)}</div>
+  </section>`;
+}
+function pastCardHTML(s){
+  const n=s.nights||nightsBetween(s.start,s.end);
+  const emoji=s.roomEmoji||(room(s.roomId)||{}).emoji||'🏰', name=s.roomName||(room(s.roomId)||{}).name||s.roomId;
+  return `<section class="stay past" aria-label="${esc(name)}, past stay">
+    <div class="top"><span class="emo" style="font-size:26px">${emoji}</span><div class="grow"><div class="nm" style="font-size:17px">${esc(name)}</div>
+      <div class="dates">${fmt(s.start)} → ${fmt(s.end)} · ${n} night${n>1?'s':''}</div></div>
+      <button class="btn sm" data-act="bookAgain" data-arg="${esc(s.id)}">🔁 Book again</button></div>
+  </section>`;
+}
 /* while a decree travels to the ledger (~5s), the clicked button shows
    progress and refuses double-taps; returns a restore function */
+let BUSY=false; // a decree is in flight: the modal cannot be dismissed until the ledger answers (its state is still needed)
 function pending(label){
   const b=ACT._el;
-  if(!b || !b.isConnected) return ()=>{};
+  BUSY=true;
+  if(!b || !b.isConnected) return ()=>{ BUSY=false; };
   const orig=b.innerHTML;
   b.disabled=true; b.innerHTML=label||'⏳ One moment…';
-  return ()=>{ if(b.isConnected){ b.disabled=false; b.innerHTML=orig; } };
+  return ()=>{ BUSY=false; if(b.isConnected){ b.disabled=false; b.innerHTML=orig; } };
 }
 
 function toast(msg, isErr){
@@ -793,61 +1025,51 @@ function toast(msg, isErr){
 
 /* ---------------- modal plumbing ---------------- */
 const veil=document.getElementById('veil'), modalEl=document.getElementById('modal');
-function openModal(html){ modalEl.innerHTML=html; veil.classList.add('open'); }
-function closeModal(){ veil.classList.remove('open'); BK=null; MG=null; }
-veil.addEventListener('click', e=>{ if(e.target===veil) closeModal(); });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+function openModal(html){ BUSY=false; modalEl.innerHTML=html; veil.classList.add('open'); }
+function closeModal(){ veil.classList.remove("open"); BK=null; BUSY=false; } // programmatic: handlers close their own modal when the ledger has answered
+function dismissModal(){ if(BUSY) return; closeModal(); }                     // the guest's ✕ / backdrop / Escape: refused while a decree is in flight
+veil.addEventListener('click', e=>{ if(e.target===veil) dismissModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') dismissModal(); });
 
-/* ---------------- guest view ---------------- */
-function guestView(){
-  const {upcoming, past}=allMyStays();
-  const stayRow = s=>{const r=room(s.roomId)||{};return `
-      <div class="bk-row">
-        <span style="font-size:20px">${r.emoji||'🏰'}</span>
-        ${s.pending?`<span class="badge request">⏳ REQUESTED</span>`:''}
-        <span class="name">${esc(r.name||s.roomId)} <span style="color:var(--ink2);font-weight:400;font-size:12.5px">· ${esc(s.guestName)} · code ${esc(s.code)}</span></span>
-        <span class="dates">${fmt(s.start)} → ${fmt(s.end)} · ${nightsBetween(s.start,s.end)}n</span>
-        <button class="btn ghost sm" data-act="addIcs" data-arg="${esc(s.code)}">📅 iCal</button>
-        <button class="btn ghost sm" data-act="addGcal" data-arg="${esc(s.code)}">📆 Google</button>
-        <button class="btn danger sm" data-act="manageByCode" data-arg="${esc(s.code)}">Manage</button>
-      </div>`};
-  const pastRow = s=>{const r=room(s.roomId)||{};return `
-      <div class="bk-row" style="opacity:.78">
-        <span style="font-size:20px">${r.emoji||'🏰'}</span>
-        <span class="name">${esc(r.name||s.roomId)} <span style="color:var(--ink2);font-weight:400;font-size:12.5px">· ${esc(s.guestName)}</span></span>
-        <span class="dates">${fmt(s.start)} → ${fmt(s.end)}</span>
-        <button class="btn sm" data-act="bookAgain" data-arg="${esc(s.code)}">🔁 Book again</button>
-      </div>`};
-  const showCard = ACCT || upcoming.length || past.length;
-  const stayCard = !showCard ? '' : `<div class="kcard" style="margin-top:26px">
-    <h3>🧳 Your stays<span class="spacer"></span>
-      ${ACCT
-        ? `<span style="font-size:13px;color:var(--ink2);font-weight:400">✉️ ${esc(ACCT.email)}</span>
-           <button class="btn ghost sm" data-act="signOut">Sign out</button>`
-        : `<button class="btn sm" data-act="openSignIn">🗝️ Sign in / create key</button>`}
-    </h3>
-    <div class="bk-list">${upcoming.length ? upcoming.map(stayRow).join('')
-      : (ACCT ? `<div class="empty">No upcoming stays — the chambers await.</div>` : '')}</div>
-    ${past.length?`<div style="font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--ink2);text-transform:uppercase;margin-top:12px">Past sojourns</div>
-      <div class="bk-list" style="margin-top:6px">${past.map(pastRow).join('')}</div>`:''}
-    ${ACCT
-      ? (ACCT_STAYS===null?`<div style="font-size:12px;color:var(--ink2);margin-top:8px">Consulting the ledger for thy stays…</div>`:'')
-      : `<div style="font-size:12px;color:var(--ink2);margin-top:8px">Remembered on this device only. Sign in with thy castle key to see every stay — past and future — on any device.</div>`}
-  </div>`;
+/* ---------------- guest views: the gate (no account) or home (signed in) ---------------- */
+function guestView(){ return ACCT ? homeView() : gateView(); }
+function gateView(){ return gateHTML(); }
+
+function homeView(){
+  const stays=ACCT_STAYS;
+  const current = stays ? stays.filter(s=>s.status!=='past').sort((x,y)=>x.start<y.start?-1:1) : [];
+  const past = stays ? stays.filter(s=>s.status==='past').sort((x,y)=>x.start<y.start?1:-1).slice(0,5) : [];
+  let html=`<div class="home-top">
+    <div><h2>Welcome back, ${esc((ACCT.name||'traveler').split(' ')[0])}.</h2>
+      <div class="signed">Signed in as ${esc(ACCT.phoneDisplay||formatPhone(ACCT.phone))} · emails go to ${esc(ACCT.email)}</div></div>
+    <button class="btn ghost sm" data-act="signOut" style="white-space:nowrap">Leave the keep</button>
+  </div>
+  <div class="sechead">Thy stays <span></span></div>`;
+  if(stays===null) html+= ACCT_STAYS_ERR
+    ? `<div class="note pend" style="margin-top:10px"><span class="ic">⚠️</span><div>${esc(ACCT_STAYS_ERR)} <button class="linkbtn" data-act="retryStays">Try again</button></div></div>`
+    : `<div class="empty" style="margin-top:10px">Consulting the ledger for thy stays…</div>`;
+  else if(!current.length) html+=`<div class="empty" style="margin-top:10px">No upcoming stays — the chambers await.</div>`;
+  else html+=current.map(stayCardHTML).join('');
+  if(past.length) html+=`<div class="sechead">Past visits <span></span></div>`+past.map(pastCardHTML).join('');
+  html+=`<div class="sechead">Book another chamber <span></span></div>`+bookingSectionHTML();
+  return html;
+}
+
+// date-first search + the six chamber cards (shared by home; keepers book from their own view)
+function bookingSectionHTML(){
   const q = (SQ.start && SQ.end) ? SQ : null;
   const freeCount = q ? S.rooms.filter(r=>!r.closed && rangeFree(r.id,q.start,q.end)).length : 0;
   const nQ = q ? nightsBetween(q.start,q.end) : 0;
-  const searchCard = `<div class="kcard" style="margin-top:${showCard?'18':'26'}px">
-    <h3>🔭 When art thou staying?<span class="spacer"></span>
-      ${q ? `<button class="btn sm" data-act="openSearch">${fmt(q.start)} → ${fmt(q.end)} · change</button>
-             <button class="btn ghost sm" data-act="clearSearch">✕ Clear</button>`
-          : `<button class="btn sm" data-act="openSearch" ${S.placeholder?'disabled':''}>📅 Pick your dates</button>`}
+  const searchCard = q ? `<div class="kcard" style="margin-top:12px">
+    <h3>🔭 ${fmt(q.start)} → ${fmt(q.end)}<span class="spacer"></span>
+      <button class="btn sm" data-act="openSearch">Change dates</button>
+      <button class="btn ghost sm" data-act="clearSearch">✕ Clear</button>
     </h3>
-    <div style="font-size:13px;color:var(--ink2);margin-top:6px">${q
-      ? `<b style="color:var(--ink)">${freeCount} of ${S.rooms.length}</b> chambers free for ${nQ} night${nQ>1?'s':''}, ${fmt(q.start)} → ${fmt(q.end)}.`
-      : 'Enter your dates to see every free chamber at once — or browse below and pick dates per chamber.'}</div>
-  </div>`;
-  return stayCard + searchCard + `<div class="rooms">` + S.rooms.map(r=>{
+    <div style="font-size:13px;color:var(--ink2);margin-top:6px"><b style="color:var(--ink)">${freeCount} of ${S.rooms.length}</b> chambers free for ${nQ} night${nQ>1?'s':''}, ${fmt(q.start)} → ${fmt(q.end)}.</div>
+  </div>`
+  : `<button class="btn gold search-go" data-act="openSearch" ${S.placeholder?'disabled':''}>📅 Pick dates, then choose a chamber</button>
+     <div style="font-size:13px;color:var(--ink2);margin-top:8px;text-align:center">Or browse below and pick dates per chamber.</div>`;
+  return searchCard + `<div class="rooms" style="margin-top:16px">` + S.rooms.map(r=>{
     const avail = q && !r.closed ? rangeFree(r.id, q.start, q.end) : null;
     const chip = S.placeholder ? `<span class="chip" style="background:#f0ede4;color:#8a8474">Checking…</span>`
       : r.closed ? `<span class="chip closed">Closed</span>`
@@ -868,37 +1090,43 @@ function guestView(){
     </div>`;
   }).join('') + `</div>`;
 }
-
 /* ---------------- calendar ---------------- */
+function reqMode(){ return !!BK && (BK.mode==='request' || (BK.guest && BK.type==='request')); } // blocks become "ask nicely" nights
+function maxIso(a,b){ return a>b?a:b; }
 function monthGrid(base, roomId){
   const y=base.getFullYear(), m=base.getMonth();
   const first=new Date(y,m,1), startDow=first.getDay(), dim=new Date(y,m+1,0).getDate();
-  const isReq = BK && BK.mode==='request';
+  const isReq = reqMode();
   const isUnb = BK && BK.mode==='unblock';
-  const occ=occupiedSet(roomId, isReq), today=todayIso();
+  const gEdit = BK && BK.guest;                       // a guest editing their own stay
+  const locked = gEdit && BK.locked;                  // checked in: check-in fixed, only checkout/chamber move
+  const occ=occupiedSet(roomId, isReq), today=gEdit ? castleToday() : todayIso(); // a guest's stay is judged by the castle's clock, like the backend does
   const blks = isReq ? blockSet(roomId) : null;
+  const mine = gEdit && roomId===BK.origRoom ? {s:BK.origStart, e:BK.origEnd} : null; // thy current nights, reclaimable
   let cells='';
   for(let i=0;i<startDow;i++) cells+=`<button class="blank" tabindex="-1"></button>`;
   for(let day=1; day<=dim; day++){
     const ds=iso(new Date(y,m,day));
     const cls=[];
-    if(ds<today) cls.push('off');
+    if(locked && ds===BK.start) cls.push('fixed');
+    else if(ds<today) cls.push('off');
     else if(isUnb && (ds<BK.blockStart || ds>BK.blockEnd)) cls.push('off'); // only this block's window
     else if(occ.has(ds)){
       cls.push('booked');
       // a booked date can still serve as a check-out day if every night before it (from start) is free
-      if(BK && BK.start && !BK.end && ds>BK.start && rangeFree(roomId,BK.start,ds,isReq)) cls.push('edge-ok');
+      if(BK && BK.start && (locked || !BK.end) && ds>BK.start && rangeFree(roomId, locked?maxIso(BK.start,today):BK.start, ds, isReq)) cls.push('edge-ok');
     }
     else if(isReq && blks.has(ds)) cls.push('reqable'); // blocked, but a guest may ask nicely
     if(ds===today) cls.push('today');
     if(BK){
       if(ds===BK.start||ds===BK.end) cls.push('sel');
       else if(BK.start&&BK.end&&ds>BK.start&&ds<BK.end) cls.push('range');
+      else if(mine && ds>=mine.s && ds<mine.e && !cls.includes('off')) cls.push('mine');
     }
     cells+=`<button class="${cls.join(' ')}" data-act="pickDate" data-arg="${ds}">${day}</button>`;
   }
   const mname=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
-  return `<div class="cal"><div class="mhead">${mname}</div>
+  return `<div class="cal ${gEdit?'single':''}"><div class="mhead">${mname}</div>
     <div class="dow"><div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div>
     <div class="days">${cells}</div></div>`;
 }
@@ -920,6 +1148,7 @@ function bookModalHTML(){
   const isReq = BK.mode==='request';
   const isUnb = BK.mode==='unblock';
   const forGuest = !isBlock && !isSearch && !isEdit && !isUnb && UIS.view==='keeper' && sess; // keeper booking on a guest's behalf
+  const asAcct = !isBlock && !isSearch && !isEdit && !isUnb && !forGuest && ACCT;             // a signed-in guest booking for themselves
   const myRooms = isEdit && sess ? S.rooms.filter(rm=>sess.role==='admin'||sess.rooms.includes(rm.id)) : [];
   let summary='';
   if(BK.start&&BK.end){
@@ -943,6 +1172,8 @@ function bookModalHTML(){
       ? 'Blocking dates — guests will not be able to book these nights.'
       : forGuest
       ? 'Booking on behalf of a guest — pass them the confirmation code when it appears.'
+      : asAcct
+      ? `Pick a check-in day, then a check-out day. Booking as <b>${esc(ACCT.name)}</b> — the confirmation goes to ${esc(ACCT.email)}.`
       : 'Pick a check-in day, then a check-out day.'}${!isBlock&&!isSearch&&(r.capacity||1)>1?` This chamber hosts up to ${r.capacity} parties a night — dates only show as taken when it&rsquo;s full.`:''}${r.dark&&!isBlock?' The management is not responsible for anything you hear after midnight.':''}</div>
     ${isEdit && myRooms.length>1 ? `<div class="field"><label>Chamber</label>
       <select id="bk-room" onchange="ACT.editRoom(this.value)" style="width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:16px">
@@ -959,19 +1190,23 @@ function bookModalHTML(){
       ${isReq?`<span><i style="background:repeating-linear-gradient(45deg,#fdf3dd,#fdf3dd 3px,#f7e8c3 3px,#f7e8c3 6px)"></i> Blocked — requestable</span>`:''}
       <span><i class="l-sel"></i> Your selection</span>
     </div>
-    ${BK.mode==='book' && blockSet(BK.roomId).size ? `<div style="text-align:center;margin-top:6px">
+    ${BK.mode==='book' && !forGuest && blockSet(BK.roomId).size ? `<div style="text-align:center;margin-top:6px">
       <button class="btn ghost sm" data-act="toRequestMode">🙏 Dates crossed out? Request them instead</button></div>` : ''}
     ${isReq ? `<div style="text-align:center;margin-top:6px">
       <button class="btn ghost sm" data-act="toBookMode">← Back to regular booking</button></div>` : ''}
     ${summary}
-    ${isSearch||isUnb?'':`<div class="field">
-      <label>${isBlock?'Reason (optional)':isEdit?(BK.type==='block'?'Reason':'Guest&rsquo;s name'):forGuest?'Guest&rsquo;s name':'Your name'}</label>
+    ${isBlock||isEdit||forGuest?`<div class="field">
+      <label>${isBlock?'Reason (optional)':isEdit?(BK.type==='block'?'Reason':'Guest&rsquo;s name'):'Guest&rsquo;s name'}</label>
       <input id="bk-name" placeholder="${isBlock?'e.g. Family visit, repairs, royal decree…':'e.g. Sir Reginald of the Couch'}" value="${esc(BK.name||'')}">
-    </div>`}
-    ${isSearch||isBlock||isEdit||isUnb?'':`<div class="field">
-      <label>${forGuest?'Guest&rsquo;s email (optional)':'Email (optional)'}</label>
-      <input id="bk-email" type="email" placeholder="${isReq?'Strongly advised — how the verdict reaches you':'Gets the confirmation code by email'}" value="${esc(BK.email||'')}">
-    </div>`}
+    </div>`:''}
+    ${forGuest?`<div class="field">
+      <label>Guest&rsquo;s mobile (optional, recommended)</label>
+      <input id="bk-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="(555) 123-4567 — ties the stay to their castle key" value="${esc(BK.phone||'')}">
+    </div>
+    <div class="field">
+      <label>Guest&rsquo;s email (optional)</label>
+      <input id="bk-email" type="email" placeholder="${isReq?'Strongly advised — how the verdict reaches them':'Gets the confirmation code by email'}" value="${esc(BK.email||'')}">
+    </div>`:''}
     <div class="mrow">
       <button class="btn ghost" data-act="closeModal">Never mind</button>
       <button class="btn ${isBlock||isEdit||isUnb?'':'gold'}" data-act="${isSearch?'doSearch':isBlock?'doBlock':isEdit?'doEdit':isReq?'doRequest':isUnb?'doUnblock':'doBook'}" ${BK.start&&BK.end?'':'disabled'}>
@@ -979,13 +1214,137 @@ function bookModalHTML(){
     </div>`;
 }
 function redrawBookModal(){
+  if(BK && BK.guest){ modalEl.innerHTML=editStayHTML(); return; }
   const nameEl=document.getElementById('bk-name');
   if(nameEl) BK.name=nameEl.value;
   const emailEl=document.getElementById('bk-email');
   if(emailEl) BK.email=emailEl.value;
+  const phoneEl=document.getElementById('bk-phone');
+  if(phoneEl) BK.phone=phoneEl.value;
   modalEl.innerHTML=bookModalHTML();
 }
 
+/* ---------------- guest "Change thy stay" modal ---------------- */
+// availability of chamber r over nights [from,to) ignoring this stay's own nights (client-side mirror of the server's checks)
+function roomAvail(r, from, to, forRequest){
+  const cap=r.capacity||1;
+  let blocked=false, maxG=0, takenFrom=null, takenTo=null;
+  let d=from;
+  while(d<to){
+    let g=0, blk=false;
+    for(const b of S.bookings){
+      if(b.roomId!==r.id || b.type==='request' || (BK && b.id===BK.bookingId)) continue;
+      if(!(b.start<=d && d<b.end)) continue;
+      if(b.type==='block') blk=true; else g++;
+    }
+    if(blk && !forRequest) blocked=true;
+    if(g>maxG) maxG=g;
+    if(g>=cap){ if(!takenFrom) takenFrom=d; takenTo=addDays(d,1); }
+    d=addDays(d,1);
+  }
+  return {blocked, taken:!!takenFrom, takenFrom, takenTo, minFree:Math.max(0,cap-maxG), cap};
+}
+function editStayHTML(){
+  const st=BK.stay, t=castleToday(), locked=BK.locked, isReq=BK.type==='request';
+  const cur=room(BK.origRoom)||{emoji:st.roomEmoji||'🏰', name:st.roomName||st.roomId};
+  const nr=room(BK.roomId)||cur;
+  const b1=UIS.calBase, atStart=b1<=calNavLimits();
+  const oN=nightsBetween(st.start,st.end);
+  const from = BK.start ? (locked ? maxIso(BK.start,t) : BK.start) : null;
+  const win = BK.start && BK.end ? {from, to:BK.end} : null;
+  const changed = BK.start && BK.end && !(BK.roomId===BK.origRoom && BK.start===st.start && BK.end===st.end);
+  const grid = S.rooms.map(r=>{
+    const isCur=r.id===BK.origRoom, isSel=r.id===BK.roomId;
+    let cls=[], sub='';
+    if(r.closed){ cls.push('closedc'); sub='Closed'; }
+    else if(!win){ cls.push(isCur?'cur':'wait'); sub=isCur?'Thy current':'Pick dates first'; }
+    else{
+      const av=roomAvail(r, win.from, win.to, isReq);
+      if(av.blocked){ cls.push('blocked'); sub='Blocked'; }
+      else if(av.taken){ cls.push('taken'); sub='Taken '+fmt(av.takenFrom)+'–'+fmt(av.takenTo); }
+      else if(isCur){ cls.push('cur'); sub='Thy current'+(isSel?' ✓':''); }
+      else if(av.cap>1){ sub=av.minFree+' of '+av.cap+' spots free'; }
+      else sub='Free ✓';
+    }
+    if(r.dark) cls.push('dark');
+    const selectable = !cls.some(c=>c==='taken'||c==='blocked'||c==='closedc'||c==='wait');
+    if(isSel) cls.push('sel');
+    return `<button type="button" class="${cls.join(' ')}" ${selectable?`data-act="editStayRoom" data-arg="${r.id}"`:'disabled'}
+      aria-label="${esc(r.name)}, ${esc(sub)}${isSel?', selected':''}"><span class="e">${r.emoji}</span><span class="n">${esc(r.name)}</span><span class="s">${esc(sub)}</span></button>`;
+  }).join('');
+  let summary='';
+  if(BK.start&&BK.end){
+    const n=nightsBetween(BK.start,BK.end);
+    summary = locked
+      ? `<div class="sel-summary">${BK.roomId===BK.origRoom?'Staying in':'Moving to'} <b>${nr.emoji} ${esc(nr.name)}</b> · checkout ${BK.end===st.end?`stays <b>${fmtFull(BK.end)}</b>`:`<b>${fmtFull(st.end)}</b> → <b>${fmtFull(BK.end)}</b>`} · ${n} night${n>1?'s':''} in all</div>`
+      : `<div class="sel-summary">New: <b>${nr.emoji} ${esc(nr.name)}</b> · <b>${fmtFull(BK.start)}</b> → <b>${fmtFull(BK.end)}</b> · ${n} night${n>1?'s':''}</div>`;
+  }else if(BK.start){
+    summary=`<div class="sel-summary">Check-in <b>${fmtFull(BK.start)}</b> — now pick a check-out day</div>`;
+  }
+  const lockNote = isReq
+    ? `<div class="note lock"><span class="ic">🔐</span><div>A front door code is issued if the keeper approves the request.</div></div>`
+    : st.doorCode ? (locked
+      ? `<div class="note lock"><span class="ic">🔐</span><div>Your door code <b class="mono">${esc(st.doorCode)}</b> keeps working. Switching chambers doesn’t change it (same front door), and a later checkout simply extends it.</div></div>`
+      : `<div class="note lock"><span class="ic">🔐</span><div>Your door code <b class="mono">${esc(st.doorCode)}</b> does not change — every chamber uses the same front door. It will work on the new dates only.</div></div>`)
+    : '';
+  return `<button class="x" data-act="closeModal">✕</button>
+    <h2>✏️ Change thy ${isReq?'request':'stay'}</h2>
+    <div class="sub">${cur.emoji} ${esc(cur.name)} · ${locked ? 'checked in since '+fmtFull(st.start) : 'reserved for '+esc(st.guestName||ACCT.name)+' · code '+esc(st.code)}</div>
+    ${locked
+      ? `<div class="note ok"><span class="ic" style="font-size:18px">🛏️</span><div><b>You’re checked in,</b> so your check-in date can’t change. You can switch chambers for the remaining nights, or move your checkout (today or later).</div></div>`
+      : `<div class="sel-summary">Currently <b>${cur.emoji} ${esc(cur.name)}</b> · <b>${fmtFull(st.start)}</b> → <b>${fmtFull(st.end)}</b> · ${oN} night${oN>1?'s':''}</div>
+         <p style="font-size:13.5px;color:var(--ink2);line-height:1.45;margin-top:10px">${isReq
+           ? 'Pick new dates, a different chamber, or both. This stays a request — blocked nights can still be asked for; nights booked by other guests cannot.'
+           : 'Pick new dates, a different chamber, or both. Your current nights are free to reuse; nights booked by other guests are not.'}</p>`}
+    <div class="ehead"><div class="t">${locked?'Chamber from tonight':'Chamber'}</div>
+      <small>${win ? (locked ? fmt(win.from)+' → '+fmt(win.to) : 'for '+fmt(win.from)+' → '+fmt(win.to)) : 'pick dates below'}</small></div>
+    <div class="chgrid">${grid}</div>
+    <div class="ehead"><div class="t">${locked?'Checkout':'Dates'}</div></div>
+    <div class="cal-nav">
+      <button data-act="calPrev" ${atStart?'disabled':''}>‹</button>
+      <button data-act="calNext">›</button>
+    </div>
+    <div class="cal-wrap">${monthGrid(b1,BK.roomId)}</div>
+    <div class="legend">${locked
+      ? `<span><i class="l-fixed"></i> Check-in (fixed)</span><span><i class="l-today"></i> Today</span><span><i class="l-booked"></i> Another guest</span><span><i class="l-sel"></i> New checkout</span>`
+      : `<span><i class="l-free"></i> Free</span><span><i class="l-mine"></i> Thy current nights</span><span><i class="l-booked"></i> Another guest</span>${isReq?`<span><i style="background:repeating-linear-gradient(45deg,#fdf3dd,#fdf3dd 3px,#f7e8c3 3px,#f7e8c3 6px)"></i> Blocked — requestable</span>`:''}<span><i class="l-sel"></i> New dates</span>`}
+    </div>
+    ${summary}
+    ${lockNote}
+    <div class="mrow">
+      <button class="btn ghost" data-act="closeModal">Retreat</button>
+      <button class="btn" data-act="doEditStay" ${changed?'':'disabled'}>✅ ${locked?'Confirm changes':isReq?'Update request':'Confirm new dates'}</button>
+    </div>
+    <div class="edit-foot">${locked
+      ? (BK.start<t ? `Leaving early? <button class="linkbtn" data-act="editStayToday">Set checkout to today</button>. Your code works until midnight tonight.` : 'Your code works until midnight on your checkout day.')
+      : isReq ? 'The keeper will see the updated request. Your confirmation code stays '+esc(st.code)+'.'
+      : 'You’ll get an email with a new calendar invite. Your confirmation code stays '+esc(st.code)+'.'}</div>`;
+}
+// after a successful editStay — the EditPending mockup when the lock is catching up, the short version otherwise
+function editDoneHTML(ns, old){
+  const emoji=ns.roomEmoji||(room(ns.roomId)||{}).emoji||'🏰', name=ns.roomName||(room(ns.roomId)||{}).name||ns.roomId;
+  const n=ns.nights||nightsBetween(ns.start,ns.end);
+  const datesChanged = ns.start!==old.start || ns.end!==old.end, roomChanged = ns.roomId!==old.roomId;
+  const what = datesChanged && roomChanged ? 'stay is' : roomChanged ? 'chamber is' : 'dates are';
+  const isReq=ns.type==='request'||ns.status==='request';
+  let lock='';
+  if(isReq) lock=`<div class="note ok"><span class="ic">🙏</span><div>Still a request — the chamber’s keeper will approve or decline the new dates and you’ll get an email either way.</div></div>`;
+  else if(ns.lockSync==='pending') lock=`<div class="note pend"><span class="ic" style="font-size:22px">⏳</span><div>
+      <b>One thing is still pending: the front door lock.</b> It was offline when we tried to move your code to the new dates. We keep retrying and will email you as soon as it’s done. Wes and the keeper have been alerted.
+      <div class="more">Until then, your code <b class="mono">${esc(ns.doorCode||'')}</b> opens the door on the <i>old</i> dates only (${fmt(old.start)} → ${fmt(old.end)}).</div></div></div>`;
+  else if(ns.doorCode) lock=`<div class="note ok"><span class="ic">🔐</span><div>Your door code <b class="mono">${esc(ns.doorCode)}</b> now works on the new dates.</div></div>`;
+  return `<button class="x" data-act="closeModal">✕</button>
+    <h2>✅ Thy ${what} changed</h2>
+    <div class="sub">${emoji} ${esc(name)} · ${fmtFull(ns.start)} → ${fmtFull(ns.end)} · ${n} night${n>1?'s':''}</div>
+    <div class="conf-code"><div class="lbl">Confirmation code · unchanged</div>${esc(ns.code)}</div>
+    ${lock}
+    ${apiUrl()?`<p style="font-size:13.5px;color:var(--ink2);line-height:1.5;margin-top:12px">📧 We’ve emailed the new details to <b style="color:var(--ink)">${esc(ACCT.email)}</b>${isReq?'.':', with a calendar invite that replaces the old one.'}</p>`:''}
+    <div class="mrow" style="justify-content:center">
+      <button class="btn ghost" data-act="addIcs" data-arg="${esc(ns.id)}">📅 Apple / Outlook</button>
+      <button class="btn ghost" data-act="addGcal" data-arg="${esc(ns.id)}">📆 Google Calendar</button>
+    </div>
+    <div class="mrow"><button class="btn" data-act="closeModal">Huzzah!</button></div>`;
+}
 /* ---------------- keeper view ---------------- */
 function keeperCalHTML(myRooms){
   if(!UIS.kcalBase){ const n=new Date(); UIS.kcalBase=new Date(n.getFullYear(), n.getMonth(), 1); }
@@ -1146,7 +1505,7 @@ function keeperView(){
             : `<div class="inline-form"><input id="seam-key" type="password" placeholder="seam_…">
                <button class="btn sm" data-act="seamConnect">🔗 Connect</button></div>`}</div>
         <div class="setting"><h4>Castle address 🌐</h4>
-          <p>The public link to this site. Guest emails use it for &ldquo;Manage thy stay&rdquo; and the door-lock video buttons. ${S.siteUrl?`<b>Currently:</b> ${esc(S.siteUrl)}`:'<b>Not set</b> — email buttons stay hidden until it is.'}</p>
+          <p>The public link to this site. Guest emails use it for the &ldquo;View or change this stay&rdquo; and door-lock video buttons. ${S.siteUrl?`<b>Currently:</b> ${esc(S.siteUrl)}`:'<b>Not set</b> — email buttons stay hidden until it is.'}</p>
           <div class="inline-form"><input id="site-url" placeholder="https://you.github.io/wes-castle" value="${esc(S.siteUrl||'')}">
           <button class="btn sm" data-act="saveSiteUrl">Save</button></div></div>
         <div class="setting"><h4>Royal ledger (backend URL)</h4>
@@ -1161,8 +1520,14 @@ function keeperView(){
 /* ---------------- render ---------------- */
 function render(){
   document.getElementById('demo-banner').style.display = apiUrl() ? 'none' : 'block';
-  document.getElementById('main').innerHTML =
-    (UIS.view==='keeper' && sess) ? keeperView() : guestView();
+  const main=document.getElementById('main');
+  if(UIS.view==='keeper' && sess) main.innerHTML=keeperView();
+  else if(ACCT) main.innerHTML=homeView();
+  else{
+    // the gate holds half-typed forms: background polls must not wipe them, so only redraw when the form itself changes
+    const f=main.querySelector('form[data-form]');
+    if(!(f && f.dataset.form===gateKey())) main.innerHTML=gateView();
+  }
   if(UIS.view==='keeper' && sess && sess.role==='admin' && !KD && !KDloading) loadKeeperDetails();
 }
 // The Crown's view of keeper PINs & notify addresses; fetched on demand and re-fetched after every save.
@@ -1177,14 +1542,20 @@ async function loadKeeperDetails(){
 
 /* ---------------- actions ---------------- */
 const ACT = {
-  closeModal(){ closeModal(); },
+  closeModal(){ dismissModal(); },
+  retryStays(){ ACCT_STAYS_ERR=null; render(); loadAcctStays(false); },
 
   openBook(id){
+    if(UIS.view!=='keeper' && !ACCT){ ACT.needKey(); return; }
     const now=new Date();
     UIS.calBase=new Date(now.getFullYear(), now.getMonth(), 1);
-    const me = (UIS.view!=='keeper' && ACCT) ? ACCT : null;
-    BK={roomId:id, mode:'book', start:null, end:null, name:me?me.name:'', email:me?me.email:''};
+    BK={roomId:id, mode:'book', start:null, end:null, name:'', email:''};
     openModal(bookModalHTML());
+  },
+  needKey(){ // every booking path funnels here without an account
+    UIS.view='guest'; UIS.gate=UIS.gate==='reset'?'signin':UIS.gate; render();
+    toast('Forge a castle key (or sign in) to book a chamber. 🗝️');
+    window.scrollTo({top:0, behavior:'smooth'});
   },
   openBlock(id){
     const now=new Date();
@@ -1205,11 +1576,11 @@ const ACT = {
   },
   clearSearch(){ SQ={start:null, end:null}; render(); },
   bookRange(id){
+    if(UIS.view!=='keeper' && !ACCT){ ACT.needKey(); return; }
     if(!SQ.start||!SQ.end) return ACT.openBook(id);
     const d=fromIso(SQ.start);
     UIS.calBase=new Date(d.getFullYear(), d.getMonth(), 1);
-    const me = (UIS.view!=='keeper' && ACCT) ? ACCT : null;
-    BK={roomId:id, mode:'book', start:SQ.start, end:SQ.end, name:me?me.name:'', email:me?me.email:''};
+    BK={roomId:id, mode:'book', start:SQ.start, end:SQ.end, name:'', email:''};
     openModal(bookModalHTML());
   },
   calPrev(){ UIS.calBase=new Date(UIS.calBase.getFullYear(), UIS.calBase.getMonth()-1, 1); redrawBookModal(); },
@@ -1217,7 +1588,14 @@ const ACT = {
 
   pickDate(ds){
     if(!BK) return;
-    if(ds<todayIso()) return;
+    const today=BK.guest ? castleToday() : todayIso();
+    if(BK.guest && BK.locked){ // checked in: check-in is fixed, pick a checkout today or later
+      if(ds<=BK.start || ds<today) return;
+      if(rangeFree(BK.roomId, maxIso(BK.start,today), ds, reqMode())) BK.end=ds;
+      else toast('Another guest holds a night before that date — pick an earlier checkout.', true);
+      redrawBookModal(); return;
+    }
+    if(ds<today) return;
     if(BK.mode==='unblock'){ // selection lives inside this block's window only
       if(ds<BK.blockStart || ds>BK.blockEnd) return;
       if(!BK.start || (BK.start && BK.end)){
@@ -1228,7 +1606,7 @@ const ACT = {
       }
       redrawBookModal(); return;
     }
-    const isReq = BK.mode==='request';
+    const isReq = reqMode();
     const occ=occupiedSet(BK.roomId, isReq);
     if(!BK.start || (BK.start && BK.end)){
       if(occ.has(ds)) return;
@@ -1248,33 +1626,53 @@ const ACT = {
   },
 
   async doBook(){
-    const name=document.getElementById('bk-name').value.trim();
-    if(!name){ toast('The royal ledger requires a name.', true); return; }
-    const email=(document.getElementById('bk-email')?.value||'').trim();
-    if(email && !email.includes('@')){ toast('That email looks off — fix it or leave it blank.', true); return; }
+    if(!BK) return;
+    const keeper = UIS.view==='keeper' && sess;
+    let name, email='', phone='';
+    if(keeper){
+      name=document.getElementById('bk-name').value.trim();
+      if(!name){ toast('The royal ledger requires a name.', true); return; }
+      email=(document.getElementById('bk-email')?.value||'').trim();
+      if(email && !email.includes('@')){ toast('That email looks off — fix it or leave it blank.', true); return; }
+      phone=(document.getElementById('bk-phone')?.value||'').trim();
+      if(phone && !normalizePhone(phone)){ toast('That mobile number looks off — fix it or leave it blank.', true); return; }
+    }else{
+      if(!ACCT){ closeModal(); ACT.needKey(); return; }
+      name=ACCT.name; email=ACCT.email;
+    }
+    const {roomId, start:s, end:e}=BK; // snapshot: the modal may be dismissed while the decree travels
     const done=pending('⏳ Claiming…');
-    const r=await api('book', {roomId:BK.roomId, start:BK.start, end:BK.end, guestName:name, guestEmail:email});
-    if(!r.ok){ done(); toast(r.error, true); return; }
-    const rm=room(BK.roomId), n=nightsBetween(BK.start,BK.end);
-    const s=BK.start, e=BK.end; closeModal();
-    addStay({code:r.code, roomId:rm.id, guestName:name, start:s, end:e, email});
+    const r=await api('book', keeper
+      ? {pin:sess.pin, roomId, start:s, end:e, guestName:name, guestEmail:email, guestPhone:phone}
+      : {token:ACCT.token, roomId, start:s, end:e});
+    done();
+    if(!r.ok){ toast(r.error, true); if(!keeper && /sign in/i.test(r.error||'')) { dropAcct(); closeModal(); UIS.gate='signin'; render(); } return; }
+    const rm=room(roomId), n=nightsBetween(s,e);
+    closeModal();
     // show it on the calendar instantly; the background refresh reconciles ids
-    S.bookings.push({id:'tmp'+Date.now(), roomId:rm.id, type:'guest', guestName:name, start:s, end:e});
-    if(ACCT && ACCT_STAYS && email.toLowerCase()===ACCT.email)
-      ACCT_STAYS.push({roomId:rm.id, guestName:name, start:s, end:e, code:r.code});
+    S.bookings.push({id:r.id||'tmp'+Date.now(), roomId:rm.id, type:'guest', guestName:name, start:s, end:e});
+    const stay = r.stay || {id:r.id||r.code, code:r.code, roomId:rm.id, roomName:rm.name, roomEmoji:rm.emoji, type:'guest', guestName:name,
+      start:s, end:e, nights:n, rev:1, doorCode:r.doorCode||'', lockSync:r.lockSync||'none', lockWant:null,
+      status: s<=castleToday() ? 'active' : 'upcoming'};
+    if(!keeper){ ACCT_STAYS=(ACCT_STAYS||[]).filter(x=>x.id!==stay.id).concat(stay); }
     render();
-    if(ACCT) loadAcctStays();
+    if(!keeper) loadAcctStays(true);
+    const pendingLock = (r.lockSync||stay.lockSync)==='pending';
     openModal(`<button class="x" data-act="closeModal">✕</button>
       <h2>🎉 The chamber is thine!</h2>
       <div class="sub">${esc(name)} · ${rm.emoji} ${esc(rm.name)} · ${fmtFull(s)} → ${fmtFull(e)} (${n} night${n>1?'s':''})</div>
-      <p style="font-size:14.5px">Guard this confirmation code — it manages your stay from any device. This device will also remember it for you.${email&&apiUrl()?` 📧 A copy is on its way to <b>${esc(email)}</b>.`:''}</p>
+      <p style="font-size:14.5px">${keeper
+        ? 'Pass the guest this confirmation code — it identifies the stay in the ledger.'
+        : 'Your confirmation code — this stay now lives under <b>Thy stays</b> on your home screen, where you can change or cancel it.'}${email&&apiUrl()?` 📧 A copy is on its way to <b>${esc(email)}</b>.`:''}</p>
       <div class="conf-code">${esc(r.code)}</div>
-      ${r.doorCode?`<div class="sel-summary">🔐 Door code: <b style="font-size:18px;letter-spacing:2px">${esc(r.doorCode)}</b> — works on the keypad all day, from check-in day through checkout day.
-        <div style="margin-top:8px"><button class="btn ghost sm" data-act="lockHelp">🎬 How the door lock works</button></div></div>`:''}
-      <div class="mrow" style="justify-content:center">
-        <button class="btn ghost" data-act="addIcs" data-arg="${esc(r.code)}">📅 Apple / Outlook</button>
-        <button class="btn ghost" data-act="addGcal" data-arg="${esc(r.code)}">📆 Google Calendar</button>
-      </div>
+      ${r.doorCode ? (pendingLock
+        ? `<div class="note pend"><span class="ic">⏳</span><div>Front door code <b class="mono">${esc(r.doorCode)}</b> — <b>the lock is catching up.</b> It was offline when we tried to set your code; the castle keeps retrying and will email you as soon as it works on the keypad. Wes and the keeper have been alerted.</div></div>`
+        : `<div class="sel-summary">🔐 Door code: <b style="font-size:18px;letter-spacing:2px">${esc(r.doorCode)}</b> — works on the keypad all day, from check-in day through checkout day.
+        <div style="margin-top:8px"><button class="btn ghost sm" data-act="lockHelp">🎬 How the door lock works</button></div></div>`) : ''}
+      ${keeper?'':`<div class="mrow" style="justify-content:center">
+        <button class="btn ghost" data-act="addIcs" data-arg="${esc(stay.id)}">📅 Apple / Outlook</button>
+        <button class="btn ghost" data-act="addGcal" data-arg="${esc(stay.id)}">📆 Google Calendar</button>
+      </div>`}
       <p style="font-size:13px;color:var(--ink2)">Check-in is whenever you show up. Check-out is before the King starts vacuuming pointedly.</p>
       <div class="mrow"><button class="btn" data-act="closeModal">Huzzah!</button></div>`);
     refresh(true);
@@ -1294,29 +1692,27 @@ const ACT = {
   toRequestMode(){ if(!BK) return; BK.mode='request'; BK.start=null; BK.end=null; redrawBookModal(); },
   toBookMode(){ if(!BK) return; BK.mode='book'; BK.start=null; BK.end=null; redrawBookModal(); },
   async doRequest(){
-    const name=document.getElementById('bk-name').value.trim();
-    if(!name){ toast('The royal ledger requires a name.', true); return; }
-    const email=(document.getElementById('bk-email')?.value||'').trim();
-    if(email && !email.includes('@')){ toast('That email looks off — fix it or leave it blank.', true); return; }
+    if(!ACCT){ closeModal(); ACT.needKey(); return; }
+    const name=ACCT.name, email=ACCT.email;
     const rm=room(BK.roomId), s=BK.start, e=BK.end, n=nightsBetween(s,e);
     const done=pending('🙏 Sending…');
-    const r=await api('requestBook', {roomId:rm.id, start:s, end:e, guestName:name, guestEmail:email});
+    const r=await api('requestBook', {token:ACCT.token, roomId:rm.id, start:s, end:e});
     if(!r.ok){ done(); toast(/Unknown decree|does not recognize that PIN/.test(r.error||'')
       ? 'The castle’s backend is out of date — redeploy it (see SETUP.md).'
       : r.error, true); return; }
     closeModal();
-    addStay({code:r.code, roomId:rm.id, guestName:name, start:s, end:e, email, pending:true});
-    S.bookings.push({id:'tmp'+Date.now(), roomId:rm.id, type:'request', guestName:name, start:s, end:e});
-    if(ACCT && ACCT_STAYS && email.toLowerCase()===ACCT.email)
-      ACCT_STAYS.push({roomId:rm.id, guestName:name, start:s, end:e, code:r.code, pending:true});
+    S.bookings.push({id:r.id||'tmp'+Date.now(), roomId:rm.id, type:'request', guestName:name, start:s, end:e});
+    const stay = r.stay || {id:r.id||r.code, code:r.code, roomId:rm.id, roomName:rm.name, roomEmoji:rm.emoji, type:'request', guestName:name,
+      start:s, end:e, nights:n, rev:1, doorCode:'', lockSync:'none', lockWant:null, status:'request'};
+    ACCT_STAYS=(ACCT_STAYS||[]).filter(x=>x.id!==stay.id).concat(stay);
     render();
-    if(ACCT) loadAcctStays();
+    loadAcctStays(true);
     openModal(`<button class="x" data-act="closeModal">✕</button>
       <h2>🙏 Thy request is with the Crown!</h2>
       <div class="sub">${esc(name)} · ${rm.emoji} ${esc(rm.name)} · ${fmtFull(s)} → ${fmtFull(e)} (${n} night${n>1?'s':''})</div>
-      <p style="font-size:14.5px">The Crown and the chamber&rsquo;s keeper have been alerted. ${email?`Word of their verdict flies to <b>${esc(email)}</b>.`:'Check back under &ldquo;My stays&rdquo; for the verdict.'}</p>
+      <p style="font-size:14.5px">The Crown and the chamber&rsquo;s keeper have been alerted. ${apiUrl()?`Word of their verdict flies to <b>${esc(email)}</b>.`:'Check back under &ldquo;Thy stays&rdquo; for the verdict.'}</p>
       <div class="conf-code">${esc(r.code)}</div>
-      <p style="font-size:13px;color:var(--ink2)">This code tracks or withdraws the request — and becomes your booking code if approved.</p>
+      <p style="font-size:13px;color:var(--ink2)">This code tracks the request — and becomes your booking code if approved. You can change or withdraw it from your home screen.</p>
       <div class="mrow"><button class="btn" data-act="closeModal">So be it</button></div>`);
     refresh(true);
   },
@@ -1391,122 +1787,179 @@ const ACT = {
       <div class="mrow"><button class="btn" data-act="closeModal">Got it</button></div>`);
   },
 
-  openManage(){
-    openModal(`<button class="x" data-act="closeModal">✕</button>
-      <h2>📜 Find my reservation</h2>
-      <div class="sub">Enter the confirmation code from when you booked — view your stay, add it to your calendar, or cancel it.</div>
-      <div class="field"><label>Confirmation code</label>
-        <input id="find-code" placeholder="WC-XXXX" style="text-transform:uppercase"></div>
-      <div class="mrow">
-        <button class="btn ghost" data-act="closeModal">Retreat</button>
-        <button class="btn" data-act="doFind">🔎 Find it</button>
-      </div>`);
-    const el=document.getElementById('find-code');
-    el.focus();
-    el.addEventListener('keydown',e=>{ if(e.key==='Enter') ACT.doFind(); });
+  /* ----- the gate: create key / sign in / reset ----- */
+  gateMode(mode){
+    stashGate();
+    UIS.gate=mode; UIS.gateStep=1; UIS.resetSentTo=null;
+    document.getElementById('main').innerHTML=gateView();
+    const first=document.querySelector('#main form input:not([value]), #main form input[value=""]');
+    if(first) first.focus();
   },
-  async doFind(codeArg){
-    const code=(typeof codeArg==='string'&&codeArg ? codeArg : document.getElementById('find-code')?.value||'').trim();
-    if(!code){ toast('Enter your confirmation code.', true); return; }
-    const done=pending('🔎 Searching…');
-    const r=await api('findByCode',{code});
-    done();
-    if(!r.ok){
-      // older backends without findByCode fall through to the PIN gate or unknown-action
-      toast(/Unknown decree|does not recognize that PIN/.test(r.error||'')
-        ? 'The castle’s backend is out of date — redeploy it (see SETUP.md).'
-        : r.error, true);
+  async gateSubmit(kind, f){
+    const q=n=>f.querySelector(`input[name="${n}"]`);
+    const phoneEl=q('username'), raw=phoneEl?phoneEl.value:'';
+    const phone=normalizePhone(raw);
+    const outdated = r => /Unknown decree|does not recognize that PIN/.test(r.error||'') ? 'The castle’s backend is out of date — redeploy it (see SETUP.md).' : r.error;
+    if(kind==='signup'){
+      const name=q('name').value.trim(), email=q('email').value.trim(), password=q('password').value;
+      if(!name||name.length>80){ toast('Tell us your name.', true); q('name').focus(); return; }
+      if(!phone){ toast('Enter a mobile number like (555) 123-4567.', true); phoneEl.focus(); return; }
+      if(!email.includes('@')){ toast('Enter the email where confirmations should go.', true); q('email').focus(); return; }
+      if(password.length<8){ toast('Use at least 8 characters — your iPhone can suggest one.', true); q('password').focus(); return; }
+      phoneEl.value=phone; UIS.gatePhone=phone; UIS.gateName=name; UIS.gateEmail=email; // canonical username for Apple Passwords
+      const done=pending('⏳ Forging…');
+      const r=await api('signup',{name, phone, email, password});
+      if(!r.ok){ done(); toast(outdated(r), true); if(/Sign in instead/.test(r.error||'')){ ACT.gateMode('signin'); } return; }
+      acctIn(r, 'Thy castle key is forged! 🗝️');
       return;
     }
-    MG=r.booking;
-    openModal(manageHTML());
-  },
-  manageByCode(code){ ACT.doFind(code); },
-
-  /* ----- guest accounts ----- */
-  openSignIn(){ openModal(authModalHTML('signin', ACCT?ACCT.email:'')); document.getElementById('au-email').focus(); },
-  authMode(mode){
-    const em=document.getElementById('au-email')?.value||'';
-    openModal(authModalHTML(mode, em));
-  },
-  async doSignIn(){
-    const email=document.getElementById('au-email').value.trim();
-    const password=document.getElementById('au-pass').value;
-    if(!email||!password){ toast('Email and password, if it please thee.', true); return; }
-    const done=pending('⏳ Unlocking…');
-    const r=await api('signin',{email,password});
-    if(!r.ok){ done(); toast(/Unknown decree|does not recognize that PIN/.test(r.error||'')
-      ? 'The castle’s backend is out of date — redeploy it (see SETUP.md).'
-      : r.error, true); return; }
-    acctIn(r, 'The gate opens — welcome back! 🗝️');
-  },
-  async doSignUp(){
-    const name=document.getElementById('au-name').value.trim();
-    const email=document.getElementById('au-email').value.trim();
-    const password=document.getElementById('au-pass').value;
-    if(!email.includes('@')){ toast('Enter a real email address.', true); return; }
-    if(password.length<6){ toast('Passwords need at least 6 characters.', true); return; }
-    const done=pending('⏳ Forging…');
-    const r=await api('signup',{name, email, password});
-    if(!r.ok){ done(); toast(/Unknown decree|does not recognize that PIN/.test(r.error||'')
-      ? 'The castle’s backend is out of date — redeploy it (see SETUP.md).'
-      : r.error, true); return; }
-    acctIn(r, 'Thy castle key is forged! 🗝️');
-  },
-  async doResetStart(){
-    const email=document.getElementById('au-email').value.trim();
-    if(!email.includes('@')){ toast('Enter thy email first.', true); return; }
-    const done=pending('🐦 Flying…');
-    const r=await api('resetStart',{email});
-    done();
-    if(!r.ok){ toast(/Unknown decree|does not recognize that PIN/.test(r.error||'')
-      ? 'The castle’s backend is out of date — redeploy it (see SETUP.md).'
-      : r.error, true); return; }
-    toast(r.demoCode ? 'Demo raven whispers: thy code is '+r.demoCode : 'Code sent — check thy email. 🐦');
-    document.getElementById('au-code')?.focus();
-  },
-  async doResetFinish(){
-    const email=document.getElementById('au-email').value.trim();
-    const code=document.getElementById('au-code').value.trim();
-    const password=document.getElementById('au-pass').value;
-    if(!code||password.length<6){ toast('The code and a new password (6+ characters), please.', true); return; }
-    const done=pending('⏳…');
-    const r=await api('resetFinish',{email, code, password});
-    if(!r.ok){ done(); toast(r.error, true); return; }
-    acctIn(r, 'New password set — the gate opens. 🗝️');
+    if(kind==='signin'){
+      const password=q('password').value;
+      if(!phone){ toast('Enter a mobile number like (555) 123-4567.', true); phoneEl.focus(); return; }
+      if(!password){ toast('Enter thy password, if it please thee.', true); q('password').focus(); return; }
+      phoneEl.value=phone; UIS.gatePhone=phone;
+      const done=pending('⏳ Unlocking…');
+      const r=await api('signin',{phone, password});
+      if(!r.ok){ done(); toast(outdated(r), true); return; }
+      acctIn(r, 'The gate opens — welcome back! 🗝️');
+      return;
+    }
+    if(kind==='reset1'){
+      if(!phone){ toast('Enter a mobile number like (555) 123-4567.', true); phoneEl.focus(); return; }
+      phoneEl.value=phone; UIS.gatePhone=phone;
+      const done=pending('🐦 Flying…');
+      const r=await api('resetStart',{phone});
+      done();
+      if(!r.ok){ toast(outdated(r), true); return; }
+      UIS.resetSentTo=r.sentTo||null; UIS.gateStep=2;
+      document.getElementById('main').innerHTML=gateView();
+      toast(r.demoCode ? 'Demo raven whispers: thy code is '+r.demoCode
+        : r.sentTo ? 'Code sent to '+r.sentTo+' — check thy email. 🐦'
+        : 'If a key exists for that number, a reset code is on its way to its email. 🐦');
+      document.getElementById('rs-code')?.focus();
+      return;
+    }
+    if(kind==='reset2'){
+      const code=q('one-time-code').value.trim(), password=q('password').value;
+      if(!phone){ toast('Enter a mobile number like (555) 123-4567.', true); phoneEl.focus(); return; }
+      if(!/^\d{6}$/.test(code)){ toast('Enter the 6-digit code from the email.', true); q('one-time-code').focus(); return; }
+      if(password.length<8){ toast('Use at least 8 characters — your iPhone can suggest one.', true); q('password').focus(); return; }
+      phoneEl.value=phone; UIS.gatePhone=phone;
+      const done=pending('⏳…');
+      const r=await api('resetFinish',{phone, code, password});
+      if(!r.ok){ done(); toast(outdated(r), true); return; }
+      acctIn(r, 'New password set — the gate opens. 🗝️');
+    }
   },
   signOut(){
-    ACCT=null; ACCT_STAYS=null; localStorage.removeItem(LS_ACCT);
-    render(); toast('Signed out. Thy stays remain safe in the ledger.');
+    dropAcct(); UIS.gate='signin'; UIS.gateStep=1;
+    closeModal(); render(); toast('Signed out. Thy stays remain safe in the ledger.');
+    window.scrollTo({top:0, behavior:'smooth'});
   },
   acctLink(){
-    if(ACCT || allMyStays().upcoming.length || allMyStays().past.length){
-      UIS.view='guest'; render(); window.scrollTo({top:0, behavior:'smooth'});
-    }
-    else ACT.openSignIn();
+    UIS.view='guest';
+    if(!ACCT){ UIS.gate='signin'; UIS.gateStep=1; }
+    render(); window.scrollTo({top:0, behavior:'smooth'});
   },
-  bookAgain(code){
-    const st=(ACCT_STAYS||[]).concat(myStays()).find(s=>s.code===code);
+
+  /* ----- thy stays: change / cancel / calendar ----- */
+  bookAgain(id){
+    const st=stayById(id);
     if(!st) return;
     ACT.openBook(st.roomId);
-    if(BK){ BK.name=st.guestName||''; BK.email=(ACCT&&ACCT.email)||st.email||''; redrawBookModal(); }
   },
-  async doCancel(code){
-    code = code || (MG&&MG.code);
-    if(!code) return;
-    if(!confirm('Cancel this reservation? The dates become bookable again.')) return;
-    const st=stayFor(code); // capture before the modal closes
+  calMenu(id){
+    const st=stayById(id); if(!st){ toast('Reservation details not found.', true); return; }
+    openModal(`<button class="x" data-act="closeModal">✕</button>
+      <h2>📅 Add to thy calendar</h2>
+      <div class="sub">${esc(st.roomName||(room(st.roomId)||{}).name||st.roomId)} · ${fmtFull(st.start)} → ${fmtFull(st.end)}</div>
+      <div class="mrow" style="justify-content:center">
+        <button class="btn ghost" data-act="addIcs" data-arg="${esc(st.id)}">📅 Apple / Outlook</button>
+        <button class="btn ghost" data-act="addGcal" data-arg="${esc(st.id)}">📆 Google Calendar</button>
+      </div>
+      <div class="mrow"><button class="btn" data-act="closeModal">Done</button></div>`);
+  },
+  openEditStay(id){
+    const st=stayById(id); if(!st) return;
+    if(st.status==='past'){ toast("Past stays can't change.", true); return; }
+    const t=castleToday(), locked=st.status==='active';
+    const anchor = locked ? t : st.start;
+    const d0=fromIso(anchor);
+    UIS.calBase=new Date(d0.getFullYear(), d0.getMonth(), 1);
+    BK={guest:true, mode:'edit', bookingId:st.id, stay:st, type:st.type, locked,
+        roomId:st.roomId, origRoom:st.roomId, origStart:st.start, origEnd:st.end, start:st.start, end:st.end};
+    openModal(editStayHTML());
+  },
+  editStayRoom(roomId){
+    if(!BK || !BK.guest) return;
+    BK.roomId=roomId;
+    // a chamber switch may make the chosen checkout impossible — re-check the nights
+    if(BK.start && BK.end){
+      const from = BK.locked ? maxIso(BK.start, castleToday()) : BK.start;
+      if(!rangeFree(roomId, from, BK.end, reqMode())){ if(!BK.locked) BK.end=null; toast('That chamber has another guest on those nights — pick different dates.', true); }
+    }
+    redrawBookModal();
+  },
+  editStayToday(){
+    if(!BK || !BK.guest || !BK.locked) return;
+    const t=castleToday();
+    if(t<=BK.start) return;
+    BK.end=t; redrawBookModal();
+  },
+  async doEditStay(){
+    if(!BK || !BK.guest || !BK.start || !BK.end || !ACCT) return;
+    const st=BK.stay;
+    if(BK.roomId===BK.origRoom && BK.start===st.start && BK.end===st.end){ toast('Nothing changed yet — pick new dates or a different chamber.', true); return; }
+    const done=pending('⏳ Changing…');
+    const payload={token:ACCT.token, id:st.id, roomId:BK.roomId, start:BK.start, end:BK.end, rev:st.rev};
+    const r=await api('editStay', payload);
+    if(!r.ok){
+      done(); toast(/Unknown decree/.test(r.error||'') ? 'The castle’s backend is out of date — redeploy it (see SETUP.md).' : r.error, true);
+      if(/changed elsewhere|isn't yours|Sign in/i.test(r.error||'')) closeModal();
+      refresh(true); loadAcctStays(true);
+      return;
+    }
+    const old={roomId:st.roomId, start:st.start, end:st.end};
+    const ns = r.stay || {...st, roomId:BK.roomId, start:BK.start, end:BK.end, nights:nightsBetween(BK.start,BK.end), rev:(st.rev||1)+1};
+    if(!ns.roomName){ const rm=room(ns.roomId)||{}; ns.roomName=rm.name; ns.roomEmoji=rm.emoji; }
+    ACCT_STAYS=(ACCT_STAYS||[]).map(s=>s.id===ns.id?ns:s);
+    const b=S.bookings.find(x=>x.id===st.id); if(b){ b.roomId=ns.roomId; b.start=ns.start; b.end=ns.end; }
+    closeModal(); render();
+    if(r.unchanged){ toast('Nothing changed.'); return; }
+    openModal(editDoneHTML(ns, old));
+    refresh(true); loadAcctStays(true);
+  },
+  openCancelStay(id){
+    const st=stayById(id); if(!st) return;
+    if(st.status==='active'){ toast("You're checked in — change your checkout to today instead.", true); return; }
+    if(st.status==='past'){ toast("Past stays can't be cancelled.", true); return; }
+    const isReq=st.status==='request';
+    const name=st.roomName||(room(st.roomId)||{}).name||st.roomId, emoji=st.roomEmoji||(room(st.roomId)||{}).emoji||'🏰';
+    openModal(`<button class="x" data-act="closeModal">✕</button>
+      <h2>${isReq?'🙏 Withdraw this request?':'Cancel this stay?'}</h2>
+      <div class="sub">${emoji} ${esc(name)} · ${fmtFull(st.start)} → ${fmtFull(st.end)} · code ${esc(st.code)}</div>
+      <p style="font-size:14.5px">${isReq
+        ? 'The keeper will be told you no longer need those nights. You can always ask again.'
+        : 'The nights become bookable for other guests'+(st.doorCode?', and your door code stops working':'')+'. This cannot be undone — but you can always book again.'}</p>
+      <div class="mrow">
+        <button class="btn ghost" data-act="closeModal">Keep it</button>
+        <button class="btn danger" data-act="doCancelStay" data-arg="${esc(st.id)}">${isReq?'Yes, withdraw it':'Yes, cancel it'}</button>
+      </div>`);
+  },
+  async doCancelStay(id){
+    const st=stayById(id); if(!st || !ACCT) return;
     const done=pending('⏳ Cancelling…');
-    const r=await api('cancelByCode',{code});
-    if(!r.ok){ done(); toast(r.error, true); return; }
-    removeStay(code);
-    if(ACCT_STAYS) ACCT_STAYS=ACCT_STAYS.filter(s=>s.code!==code);
-    if(st) S.bookings=S.bookings.filter(b=>!(b.roomId===st.roomId&&b.start===st.start&&b.end===st.end));
-    closeModal(); render(); toast('Reservation cancelled. The chamber sighs with relief.');
-    refresh(true);
+    const r=await api('cancelStay',{token:ACCT.token, id:st.id});
+    if(!r.ok){ done(); toast(r.error, true); refresh(true); loadAcctStays(true); return; }
+    ACCT_STAYS=(ACCT_STAYS||[]).filter(s=>s.id!==st.id);
+    S.bookings=S.bookings.filter(b=>b.id!==st.id && !(b.roomId===st.roomId&&b.start===st.start&&b.end===st.end&&b.guestName===st.guestName));
+    closeModal(); render();
+    toast(st.status==='request' ? 'Request withdrawn. The raven departs.' : 'Reservation cancelled. The chamber sighs with relief.'
+      + (r.revokeConfirmed===false ? ' (The door lock is catching up — Wes has been alerted.)' : ''));
+    refresh(true); loadAcctStays(true);
   },
-  addIcs(code){
-    const st=stayFor(code); if(!st){ toast('Reservation details not found.', true); return; }
+  addIcs(id){
+    const st=stayById(id); if(!st){ toast('Reservation details not found.', true); return; }
     const blob=new Blob([buildIcs(st)],{type:'text/calendar;charset=utf-8'});
     const a=document.createElement('a');
     a.href=URL.createObjectURL(blob); a.download='wes-castle-'+st.code+'.ics';
@@ -1514,13 +1967,13 @@ const ACT = {
     setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
     toast('Calendar file downloaded — open it and the stay lands in your calendar. 📅');
   },
-  addGcal(code){
-    const st=stayFor(code); if(!st){ toast('Reservation details not found.', true); return; }
-    const r=room(st.roomId)||{name:st.roomId};
+  addGcal(id){
+    const st=stayById(id); if(!st){ toast('Reservation details not found.', true); return; }
+    const r=room(st.roomId)||{name:st.roomName||st.roomId};
     const u='https://calendar.google.com/calendar/render?action=TEMPLATE'
       +'&text='+encodeURIComponent('🏰 Wes’s Castle — '+r.name)
       +'&dates='+st.start.replace(/-/g,'')+'/'+st.end.replace(/-/g,'')
-      +'&details='+encodeURIComponent('Guest: '+st.guestName+'\nConfirmation code: '+st.code);
+      +'&details='+encodeURIComponent('Guest: '+st.guestName+'\nConfirmation code: '+st.code+(st.doorCode?'\nFront door code: '+st.doorCode:''));
     window.open(u,'_blank');
   },
 
@@ -1593,15 +2046,18 @@ const ACT = {
     redrawBookModal();
   },
   async doEdit(){
+    if(!BK) return;
     const name=document.getElementById('bk-name').value.trim();
+    const {bookingId, roomId, start, end}=BK; // snapshot: the modal may be dismissed while the decree travels
     const done=pending('💾 Saving…');
-    const r=await api('editBooking',{pin:sess.pin, bookingId:BK.bookingId, roomId:BK.roomId, start:BK.start, end:BK.end, guestName:name});
-    if(!r.ok){ done(); toast(/Unknown decree/.test(r.error||'')
+    const r=await api('editBooking',{pin:sess.pin, bookingId, roomId, start, end, guestName:name});
+    done();
+    if(!r.ok){ toast(/Unknown decree/.test(r.error||'')
       ? 'The castle’s backend is out of date — redeploy it (see SETUP.md).'
       : r.error, true); return; }
-    const b=S.bookings.find(x=>x.id===BK.bookingId);
-    if(b){ b.roomId=BK.roomId; b.start=BK.start; b.end=BK.end; if(name) b.guestName=name; }
-    closeModal(); render(); toast('Reservation updated. ✏️');
+    const b=S.bookings.find(x=>x.id===bookingId);
+    if(b){ b.roomId=roomId; b.start=start; b.end=end; if(name) b.guestName=name; }
+    closeModal(); render(); toast('Reservation updated. ✏️'+(r.lockSync==='pending' ? ' The door lock is catching up — Wes has been alerted.' : ''));
     refresh(true);
   },
   async toggleClosed(id){
@@ -1736,7 +2192,7 @@ const ACT = {
     done();
     if(!r.ok){ toast(r.error, true); return; }
     S.seam={set:false, lockName:''};
-    render(); toast('Lock disconnected. The castle returns to metal keys.');
+    render(); toast('Lock disconnected. The castle returns to metal keys.'+(r.liveCodes ? ` ${r.liveCodes} door code${r.liveCodes>1?'s':''} remain on the lock and can only be revoked or moved once Seam is reconnected.` : ''));
   },
   saveApiUrl(){
     const u=document.getElementById('api-url-in').value.trim();
@@ -1796,13 +2252,24 @@ ACT.installDismiss = function(){
   hideInstallBar();
 };
 
+/* the gate's real <form>s submit here (Enter key, Apple Passwords autofill, the button) */
+document.addEventListener('submit', e=>{
+  const f=e.target.closest('form[data-form]');
+  if(!f) return;
+  e.preventDefault();
+  ACT._el=f.querySelector('button[type="submit"]');
+  ACT.gateSubmit(f.dataset.form, f);
+});
+
 /* ---------------- boot ---------------- */
 // PWA: register only over http(s) — double-clicking the file locally still works
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol))
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 setTimeout(showInstallBar, 600); // iOS never fires beforeinstallprompt — show the pointer on load
-if(location.hash.toLowerCase()==='#lockhelp') setTimeout(()=>ACT.lockHelp(), 400); // emails link straight to the demo
-if(location.hash.toLowerCase()==='#createkey' && !ACCT) setTimeout(()=>openModal(authModalHTML('signup','')), 400); // email "create a castle key" button
+const bootHash=location.hash.toLowerCase();
+if(bootHash==='#lockhelp') setTimeout(()=>ACT.lockHelp(), 400); // emails link straight to the demo
+if(bootHash==='#createkey' && !ACCT) UIS.gate='signup';       // email "create a castle key" button → the gate, create-key form
+if(bootHash==='#signin' && !ACCT) UIS.gate='signin';
 // instant first paint: last known ledger from cache, or placeholder cards —
 // the live ledger (5s+ round trip) hydrates in when it answers
 try{
@@ -1814,10 +2281,13 @@ if(!S.rooms.length){
 }
 render();
 refresh();
-loadAcctStays();
-// background tabs don't poll (each poll is a handful of database reads); focus re-syncs immediately
+loadAcctStays(true);
+// background tabs don't poll (each poll is a handful of database reads); focus re-syncs immediately —
+// and re-asks the ledger for thy stays so a pending door-lock sync clears as soon as the lock is back
 setInterval(()=>{ if(document.visibilityState==='visible' && !veil.classList.contains('open')) refresh(true); }, 60000);
-window.addEventListener('focus', ()=>{ if(!veil.classList.contains('open')) refresh(true); });
+function resync(){ if(!veil.classList.contains('open')) refresh(true); loadAcctStays(true); }
+window.addEventListener('focus', resync);
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') resync(); });
 </script>
 </body>
 </html>
