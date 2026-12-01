@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>Wes's Castle — Book Thy Chamber</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>">
 <meta name="theme-color" content="#4c2a85">
@@ -14,6 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Wes's Castle">
 <style>
 :root{
+  color-scheme:light;
   --parch:#f6f1e6; --card:#fffdf7; --ink:#2b2338; --ink2:#6b6078; --line:#e6dcc6;
   --purple:#4c2a85; --purple-deep:#38206b; --gold:#c9a227; --gold-soft:#f3e8c9;
   --green:#2e7d4f; --red:#b3402f; --radius:14px;
@@ -22,17 +24,19 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--parch);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right); /* notch zones in landscape (P2-16) */
   background-image:radial-gradient(circle at 15% 10%, rgba(201,162,39,.07), transparent 40%),radial-gradient(circle at 85% 90%, rgba(76,42,133,.06), transparent 40%);}
 h1,h2,h3,.serif{font-family:Georgia,'Iowan Old Style','Times New Roman',serif}
 button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,select{font:inherit;color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px 80px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px calc(80px + env(safe-area-inset-bottom))}
 
 /* ---------- header ---------- */
-header{text-align:center;padding:44px 16px 8px}
+header{text-align:center;padding:calc(44px + env(safe-area-inset-top)) 16px 8px}
 .crest{font-size:56px;line-height:1;filter:drop-shadow(0 4px 10px rgba(76,42,133,.25))}
 h1{font-size:clamp(34px,6vw,52px);letter-spacing:.5px;color:var(--purple-deep);margin-top:6px}
 .tagline{font-family:Georgia,serif;font-style:italic;color:var(--ink2);font-size:18px;margin-top:4px}
+body.signed .tagline{display:none}
 .rule{width:180px;margin:20px auto 0;border:none;border-top:2px solid var(--gold);position:relative}
 .rule::after{content:'⚜️';position:absolute;left:50%;top:-13px;transform:translateX(-50%);background:var(--parch);padding:0 10px;font-size:14px}
 .demo-banner{max-width:640px;margin:18px auto 0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:13.5px;color:#6d5410;text-align:center}
@@ -45,7 +49,7 @@ h1{font-size:clamp(34px,6vw,52px);letter-spacing:.5px;color:var(--purple-deep);m
 .room .emoji{font-size:38px;line-height:1}
 .room h3{font-size:23px;color:var(--purple-deep)}
 .room .tag{color:var(--ink2);font-size:14.5px;flex:1}
-.room .rate{font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.2px}
+.room .rate{font-size:13px;color:#8a6a0f;font-weight:600;letter-spacing:.2px}
 .room .keeper{font-size:12.5px;color:var(--ink2)}
 .room .keeper b{color:var(--ink)}
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;letter-spacing:.3px}
@@ -53,7 +57,7 @@ h1{font-size:clamp(34px,6vw,52px);letter-spacing:.5px;color:var(--purple-deep);m
 .chip.busy{background:#fdeceb;color:var(--red)}
 .chip.closed{background:#eee9f7;color:var(--purple)}
 .room .toprow{display:flex;justify-content:space-between;align-items:flex-start}
-.btn{background:var(--purple);color:#fff;border-radius:10px;padding:10px 18px;font-weight:600;font-size:15px;transition:background .15s}
+.btn{background:var(--purple);color:#fff;border-radius:10px;padding:10px 18px;font-weight:600;font-size:15px;transition:background .15s;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 .btn:hover{background:var(--purple-deep)}
 .btn.gold{background:var(--gold);color:#3d2e05}.btn.gold:hover{background:#b28e1d}
 .btn.ghost{background:transparent;color:var(--purple);border:1.5px solid var(--purple)}
@@ -67,7 +71,8 @@ h1{font-size:clamp(34px,6vw,52px);letter-spacing:.5px;color:var(--purple-deep);m
 .room.dungeon .keeper{color:#a99cc4}.room.dungeon .keeper b{color:#e8e2f4}
 .room.closed-room{opacity:.65}
 .room.dim{opacity:.55}
-.room.closed-room::after{content:'CLOSED BY ORDER OF THE CROWN';position:absolute;top:18px;right:-44px;transform:rotate(35deg);background:var(--purple);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:1px;padding:4px 48px}
+.room.closed-room::after{content:'CLOSED';position:absolute;top:22px;right:-52px;transform:rotate(35deg);background:var(--purple);color:#fff;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:4px 72px}
+.room.closed-room .toprow .chip{visibility:hidden} /* the ribbon states it; keep the row's height */
 
 /* ---------- footer ---------- */
 footer{margin-top:56px;text-align:center;color:var(--ink2);font-size:13.5px}
@@ -76,35 +81,40 @@ footer button{color:var(--purple);font-weight:600;font-size:13.5px}
 footer button:hover{text-decoration:underline}
 
 /* ---------- modal ---------- */
-.veil{position:fixed;inset:0;background:rgba(30,22,46,.55);z-index:90;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:5vh 14px 120px;pointer-events:none;opacity:0;transition:opacity .18s} /* bottom room so a modal's last button can scroll clear of the install bar */
+.veil{position:fixed;inset:0;background:rgba(30,22,46,.55);z-index:90;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:5vh 14px calc(120px + env(safe-area-inset-bottom));pointer-events:none;opacity:0;transition:opacity .18s} /* bottom room so a modal's last button can scroll clear of the install bar */
 .veil.open{display:flex;pointer-events:auto;opacity:1}
 .modal{background:var(--card);border-radius:18px;max-width:680px;width:100%;padding:28px;box-shadow:0 24px 80px rgba(20,12,40,.4);position:relative;animation:pop .22s ease}
 @keyframes pop{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
-.modal .x{position:absolute;top:14px;right:16px;font-size:22px;color:var(--ink2);padding:4px 8px;border-radius:8px}
+.modal .x{position:absolute;top:8px;right:8px;font-size:22px;color:var(--ink2);min-width:44px;min-height:44px;display:grid;place-items:center;padding:0;border-radius:8px}
 .modal .x:hover{background:rgba(0,0,0,.06)}
-.modal h2{color:var(--purple-deep);font-size:26px;margin-bottom:2px}
+.modal h2{color:var(--purple-deep);font-size:26px;margin-bottom:2px;padding-right:44px}
 .modal .sub{color:var(--ink2);font-size:14px;margin-bottom:16px}
 .field{margin:14px 0}
 .field label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:5px;letter-spacing:.3px;text-transform:uppercase}
 .field input{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
 .field input:focus{outline:none;border-color:var(--purple)}
+.field .help{font-size:12.5px;color:var(--ink2);margin-top:5px;line-height:1.4}
+.field input[aria-invalid="true"]{border-color:var(--red)}
+.ferr{color:var(--red);font-size:13px;margin-top:5px;line-height:1.4;font-weight:600}
+.btn:focus-visible,.days button:focus-visible,.tp-cell:focus-visible,.cal-nav button:focus-visible,.modal .x:focus-visible,.linkbtn:focus-visible,footer button:focus-visible,#install-bar button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tp-cell:focus-visible{z-index:4}
 .mrow{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 
 /* ---------- calendar ---------- */
 .cal-wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin:10px 0 4px}
 .cal{flex:1;min-width:260px;max-width:300px}
 .cal .mhead{display:flex;align-items:center;justify-content:center;gap:8px;font-family:Georgia,serif;font-size:17px;font-weight:700;color:var(--purple-deep);margin-bottom:8px}
-.cal-nav{display:flex;justify-content:space-between;margin-bottom:-30px;position:relative;z-index:2}
-.cal-nav button{width:34px;height:34px;border-radius:50%;font-size:18px;color:var(--purple);border:1.5px solid var(--line);background:#fff}
+.cal-nav{display:flex;justify-content:space-between;margin-bottom:-38px;position:relative;z-index:2}
+.cal-nav button{width:44px;height:44px;border-radius:50%;font-size:18px;color:var(--purple);border:1.5px solid var(--line);background:#fff}
 .cal-nav button:hover:not(:disabled){border-color:var(--purple)}
 .cal-nav button:disabled{opacity:.3;cursor:default}
 .dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.dow div{text-align:center;font-size:11px;font-weight:700;color:var(--ink2);padding:4px 0}
+.dow div{text-align:center;font-size:12px;font-weight:700;color:var(--ink2);padding:4px 0}
 .days button{aspect-ratio:1;border-radius:9px;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;position:relative}
 .days button:hover:not(.off):not(.booked){background:rgba(76,42,133,.1)}
 .days .blank{visibility:hidden}
 .days .off{color:#c9c2b4;cursor:default;text-decoration:line-through;text-decoration-color:#d8d2c4}
-.days .booked{color:#cf8f85;cursor:not-allowed;background:repeating-linear-gradient(45deg,#fdf0ee,#fdf0ee 3px,#fae3e0 3px,#fae3e0 6px)}
+.days .booked{color:#a85a4e;cursor:not-allowed;background:repeating-linear-gradient(45deg,#fdf0ee,#fdf0ee 3px,#fae3e0 3px,#fae3e0 6px)}
 .days .booked.edge-ok{cursor:pointer}
 .days .reqable{color:#9a6b00;background:repeating-linear-gradient(45deg,#fdf3dd,#fdf3dd 3px,#f7e8c3 3px,#f7e8c3 6px)}
 .days .reqable:hover{background:#f3e0a8}
@@ -116,6 +126,7 @@ footer button:hover{text-decoration:underline}
 .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
 .legend .l-free{background:#fff;border:1.5px solid var(--line)}
 .legend .l-booked{background:repeating-linear-gradient(45deg,#fdf0ee,#fdf0ee 3px,#fae3e0 3px,#fae3e0 6px)}
+.legend .l-req{background:repeating-linear-gradient(45deg,#fdf3dd,#fdf3dd 3px,#f7e8c3 3px,#f7e8c3 6px);border:1px solid #e3c266}
 .legend .l-sel{background:var(--purple)}
 .sel-summary{text-align:center;background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:10px;font-size:14.5px;margin-top:12px}
 .sel-summary b{color:var(--purple-deep)}
@@ -142,6 +153,9 @@ table.owners{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5p
 table.owners th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink2);padding:6px 8px;border-bottom:1.5px solid var(--line)}
 table.owners td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
 table.owners input{padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;width:100%;max-width:150px;background:#fff}
+.kmore{margin-top:4px;font-size:13.5px;color:var(--ink2)}
+.kmore summary{cursor:pointer;color:var(--purple);font-weight:600;padding:9px 0;list-style-position:inside}
+.kmore p{margin-top:2px;line-height:1.5}
 .settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
 .setting{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}
 .setting h4{font-size:14px;margin-bottom:8px}
@@ -150,31 +164,39 @@ table.owners input{padding:7px 9px;border:1.5px solid var(--line);border-radius:
 .inline-form input{flex:1;min-width:120px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
 
 /* ---------- keeper tape chart ---------- */
-.tape{overflow-x:auto;padding-bottom:4px;margin-top:12px}
-.tp-grid{display:grid;min-width:880px}
+.tape{overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px;margin-top:12px;-webkit-overflow-scrolling:touch}
+.tp-grid{display:grid;min-width:880px;--tp-room:152px}
 .tp-th{font-size:10px;text-align:center;color:var(--ink2);padding:2px 0 4px;font-weight:700;line-height:1.15}
-.tp-th span{display:block;font-size:8px;opacity:.65}
+.tp-th span{display:block;font-size:9px;opacity:1;color:#8a8099}
 .tp-th.wk{background:#f3eee1;border-radius:4px 4px 0 0}
 .tp-room{font-size:12.5px;font-weight:600;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid var(--line);display:flex;align-items:center;gap:5px;height:36px;
   position:sticky;left:0;background:var(--card);z-index:3;border-right:1.5px solid var(--line)}
+.tp-room span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tp-corner{position:sticky;left:0;background:var(--card);z-index:3;border-right:1.5px solid var(--line)}
-.tp-cell[data-act="calDayBook"]:hover::after{content:'+';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--purple);font-weight:800;font-size:15px}
-.tp-cell{height:36px;border-top:1px solid var(--line);border-left:1px solid #f0ead9;position:relative}
+.tp-cell{height:36px;border-top:1px solid var(--line);border-left:1px solid #f0ead9;position:relative;display:block;width:100%;padding:0;margin:0;appearance:none;-webkit-appearance:none;font:inherit;color:inherit;text-align:left;border-radius:0}
 .tp-cell.wk{background:#faf6ec}
 .tp-cell.past{background:#f4efe3}
 .tp-cell[data-act="calDayBook"]{cursor:pointer}
-.tp-cell[data-act="calDayBook"]:hover{background:#ece5f8}
 .tp-cell.has{cursor:pointer;border-left-color:transparent}
+/* mouse-only affordances (P2-3): the hover '+' and tints never fire on touch, so a faint dot marks bookable days there */
+@media (hover:hover){
+  .tp-cell[data-act="calDayBook"]:hover::after{content:'+';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--purple);font-weight:800;font-size:15px}
+  .tp-cell[data-act="calDayBook"]:hover{background:#ece5f8}
+  .tp-cell.has:hover{filter:brightness(.94)}
+}
+@media (hover:none){
+  .tp-cell[data-act="calDayBook"]::before{content:'';position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:rgba(76,42,133,.22)}
+}
 .tp-cell.guest{background:#cfe8d9}
 .tp-cell.multi{background:#a9d8bf}
 .tp-cell.block{background:#ddd3f0}
 .tp-cell.request{background:repeating-linear-gradient(45deg,#f7e8c3,#f7e8c3 4px,#fdf3dd 4px,#fdf3dd 8px)}
-.tp-cell.has:hover{filter:brightness(.94)}
 .tp-cell.capL{border-radius:9px 0 0 9px}
 .tp-cell.capR{border-radius:0 9px 9px 0}
 .tp-cell.capL.capR{border-radius:9px}
 .tp-cell.tp-today,.tp-th.tp-today{background-image:linear-gradient(rgba(201,162,39,.14),rgba(201,162,39,.14))}
-.tp-name{position:absolute;left:5px;top:50%;transform:translateY(-50%);font-size:10.5px;font-weight:700;white-space:nowrap;z-index:2;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.65);pointer-events:none}
+.tp-name{position:absolute;left:5px;top:50%;transform:translateY(-50%);font-size:10.5px;font-weight:700;white-space:nowrap;z-index:2;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.65);pointer-events:none;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 10px)} /* clipped to its own bar via an inline max-width (P2-3) */
+.tp-cell.request .tp-name{z-index:3}
 
 /* ---------- door lock demo ("the short film") ---------- */
 .lockdemo{display:flex;gap:26px;align-items:center;justify-content:center;background:#241b33;border-radius:14px;padding:22px;margin:14px 0;flex-wrap:wrap}
@@ -211,7 +233,7 @@ table.owners input{padding:7px 9px;border:1.5px solid var(--line);border-radius:
 .ld-steps{margin:12px 0 0;padding-left:20px;font-size:14px;line-height:1.7}
 
 /* ---------- install banner ---------- */
-#install-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(130%);
+#install-bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(130%);
   width:min(560px,calc(100vw - 24px));background:var(--purple-deep);color:#fff;border-radius:14px;
   padding:12px 14px;display:flex;align-items:center;gap:12px;
   box-shadow:0 12px 40px rgba(20,12,40,.45);z-index:150;transition:transform .35s ease}
@@ -220,18 +242,24 @@ table.owners input{padding:7px 9px;border:1.5px solid var(--line);border-radius:
 #install-bar .ib-txt{flex:1;font-size:13px;line-height:1.4}
 #install-bar .ib-txt b{font-size:14px}
 #install-bar .ib-txt .ib-sub{color:#cfc3e8;display:block}
-#install-bar .ib-x{color:#cfc3e8;font-size:16px;padding:4px 7px;border-radius:8px}
+#install-bar .ib-x{color:#cfc3e8;font-size:18px;width:44px;height:44px;min-width:44px;display:grid;place-items:center;padding:0;border-radius:8px;margin:-6px -4px -6px 0}
+.veil.open ~ #install-bar{transform:translateX(-50%) translateY(130%)} /* never under an open calendar (P2-5) */
 #install-bar .ib-x:hover{background:rgba(255,255,255,.12)}
 #install-bar svg{vertical-align:-3px}
 
 /* ---------- toast ---------- */
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:12px;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .25s ease;z-index:200;max-width:92vw;text-align:center}
-#toast.show{transform:translateX(-50%) translateY(0)}
+#toast{position:fixed;bottom:calc(24px + var(--ib-h,0px) + env(safe-area-inset-bottom));left:12px;right:12px;width:auto;max-width:560px;margin:0 auto;transform:translateY(calc(100% + 32px + var(--ib-h,0px)));visibility:hidden;background:var(--ink);color:#fff;padding:12px 22px;border-radius:12px;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .25s ease,visibility 0s linear .25s;z-index:200;text-align:center}
+#toast.show{visibility:visible;transition:transform .25s ease;transform:none}
 #toast.err{background:var(--red)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .modal{animation:none}
+  .room:hover{transform:none}
+}
 
 /* ---------- gate (create key / sign in / reset) ---------- */
 .btn{min-height:44px}
-.btn.sm{min-height:0}
+.btn.sm{min-height:40px;padding:8px 12px}
 .gate{max-width:440px;margin:26px auto 0}
 .gate form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
 .gate h2{font-size:22px;color:var(--purple-deep)}
@@ -247,6 +275,7 @@ table.owners input{padding:7px 9px;border:1.5px solid var(--line);border-radius:
 .gate .foot{text-align:center;font-size:12.5px;color:var(--ink2);line-height:1.45;margin-top:14px}
 .gate .foot button{color:var(--purple);font-weight:600}
 .gate .foot button:hover{text-decoration:underline}
+.gate .row2 button,.gate .foot button,.gate .alt,footer button{min-height:44px;padding:10px 8px}
 
 /* ---------- guest home ---------- */
 .home-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:22px}
@@ -262,7 +291,7 @@ table.owners input{padding:7px 9px;border:1.5px solid var(--line);border-radius:
 .stay .top .nm{font-family:Georgia,serif;font-size:19px;font-weight:700;color:var(--purple-deep)}
 .stay .top .grow{flex:1;min-width:0}
 .stay .dates{font-size:13.5px;color:var(--ink2)}
-.stay .fine{font-size:12px;color:var(--ink2)}
+.stay .fine{font-size:13px;color:var(--ink2)}
 .stay p{font-size:13px;color:var(--ink2);line-height:1.45}
 .chip{white-space:nowrap}
 .chip.in{background:#e3f2e9;color:var(--green)}
@@ -272,7 +301,7 @@ table.owners input{padding:7px 9px;border:1.5px solid var(--line);border-radius:
 .dcode b{font-family:ui-monospace,Menlo,monospace;font-size:22px;letter-spacing:3px;color:var(--purple-deep)}
 .dcode small{font-size:12px;color:#6d5410;line-height:1.3;display:block}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
-.actions .btn{padding:8px 12px;font-size:13px;border-radius:8px;min-height:36px}
+.actions .btn{padding:10px 14px;font-size:13px;border-radius:8px;min-height:44px}
 .note{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45}
 .note .ic{font-size:20px;line-height:1}
 .note.pend{background:#fdf3dd;border:1px solid #f0d58a;color:#5c4300;font-size:13.5px;line-height:1.5;padding:12px}
@@ -280,7 +309,7 @@ table.owners input{padding:7px 9px;border:1.5px solid var(--line);border-radius:
 .note.ok{background:#e3f2e9;border:1px solid #bfe0cc;color:#1f5c38}
 .note.lock{background:#faf6ec;border:1px solid var(--line)}
 .mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:2px;color:var(--purple-deep)}
-.conf-code .lbl{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#6d5410;font-weight:700;margin-bottom:2px}
+.conf-code .lbl{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:#6d5410;font-weight:700;margin-bottom:2px}
 .linkbtn{color:var(--purple);font-weight:600}
 .linkbtn:hover{text-decoration:underline}
 .search-go{width:100%;min-height:46px;font-size:15px;border-radius:10px;margin-top:12px}
@@ -293,7 +322,7 @@ table.owners input{padding:7px 9px;border:1.5px solid var(--line);border-radius:
 .chgrid button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:10px;background:#fff;border:1.5px solid var(--line);color:var(--ink);min-height:44px;text-align:center}
 .chgrid button .e{font-size:22px;line-height:1}
 .chgrid button .n{font-size:12.5px;font-weight:700;line-height:1.2}
-.chgrid button .s{font-size:11px;line-height:1.2;color:var(--green)}
+.chgrid button .s{font-size:12.5px;line-height:1.2;color:var(--green)}
 .chgrid button.cur{border-style:dashed;border-color:var(--purple)}
 .chgrid button.cur .s{color:var(--purple)}
 .chgrid button.dark{background:#241b33;color:#e8e2f4;border-color:#3d2f57}
@@ -314,8 +343,80 @@ table.owners input{padding:7px 9px;border:1.5px solid var(--line);border-radius:
 .edit-foot{font-size:12px;color:var(--ink2);text-align:center;margin-top:10px;line-height:1.45}
 @media (max-width:640px){
   .modal{padding:22px 18px}
-  header{padding-top:30px}
+  .modal h2{font-size:23px}
   .cal{max-width:100%}
+  .cal-wrap .cal+.cal{display:none} /* keeper modals: one month at a time on phones, ‹ › page (P2-7) */
+  /* header: compact crest, title and tagline (P2-13) */
+  header{padding:calc(18px + env(safe-area-inset-top)) 16px 4px}
+  .crest{font-size:40px}
+  h1{font-size:30px}
+  .tagline{font-size:15px}
+  .rule{margin-top:12px}
+  /* modal footers: one full-width button per line, the primary last and nearest the thumb; calendar pairs 2-up (P2-10) */
+  .mrow{flex-direction:column;align-items:stretch}
+  .mrow .btn{width:100%}
+  .mrow.pair{display:grid;grid-template-columns:1fr 1fr}
+  /* keeper bar: text full width, button on its own right-aligned line (P2-15) */
+  .keeper-bar{padding:12px 16px}
+  .keeper-bar .who{flex:1 1 220px}
+  .keeper-bar .btn{margin-left:auto}
+  /* card headers: title on line 1, actions as one even row below (P2-1, P2-2) */
+  .kcard{padding:16px}
+  .kcard h3 .spacer{flex-basis:100%;height:0}
+  .kcard h3 .btn{flex:1 1 auto;text-align:center}
+  /* booking rows: badge + name / dates / one even action row (P2-4) */
+  .bk-row .dates{flex-basis:100%;margin-top:-4px}
+  .bk-row .btn{flex:1 1 auto;text-align:center}
+  /* admin tables → stacked labelled cards (P1-1) */
+  .owners-wrap{overflow-x:visible!important}
+  table.owners,table.owners tbody{display:block}
+  table.owners tr:first-child{display:none}
+  table.owners tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;background:#fff}
+  table.owners.names tr{grid-template-columns:76px 1fr}
+  table.owners.names td.save{grid-column:1/-1}
+  table.owners td{display:block;padding:0;border:0;min-width:0}
+  table.owners td[data-label]::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2);margin-bottom:3px}
+  table.owners td.full{grid-column:1/-1}
+  table.owners td.title{grid-column:1/-1;font-weight:700;font-size:15px;font-family:Georgia,serif;color:var(--purple-deep)}
+  table.owners td.save{display:flex;justify-content:flex-end;align-items:flex-end}
+  table.owners input{max-width:none!important;font-size:16px;padding:9px 10px}
+  /* settings cards: full-width input, buttons share the row below (P3-9) */
+  .inline-form input{flex-basis:100%}
+  .owners-wrap{overscroll-behavior-x:contain}
+  .inline-form .btn{flex:1}
+  /* tape chart: narrower frozen column so 7 days fit, taller cells and headers (P2-3) */
+  .tp-grid{--tp-room:104px;min-width:0;width:max-content}
+  .tp-room{font-size:12px;padding:0 6px;height:40px}
+  .tp-cell{height:40px}
+  .tp-th{font-size:11px}
+  .tp-th span{font-size:9px}
+  .tp-name{font-size:11px}
+  /* install banner: one line, bigger ✕ (P2-5) */
+  #install-bar{padding:10px 12px;gap:10px;border-radius:12px}
+  #install-bar .ib-icon{font-size:22px}
+  #install-bar .ib-txt b,#install-bar .ib-txt .ib-sub{display:inline}
+  #install-bar .ib-txt b{font-size:13.5px}
+  #install-bar .ib-txt .ib-more{display:none} /* the share sheet names the option itself */
+  /* home: the shortcut button must not squeeze the greeting (P3-5) */
+  .home-top .btn{white-space:nowrap}
+  /* door-lock demo (P3-8) */
+  .lockdemo{gap:14px;padding:16px}
+  .ld-cap{width:min(100%,260px)}
+  .ld-side{min-width:0}
+  .ld-lock{font-size:44px}
+}
+@media (max-width:480px){
+  /* stay cards: the status chip drops under the title instead of squeezing it (P2-12) */
+  .stay:not(.past) .top{flex-wrap:wrap}
+  .stay:not(.past) .top .grow{flex:1 1 calc(100% - 44px)}
+  .stay:not(.past) .top .chip{order:3;margin-left:44px}
+}
+@media (max-width:360px){
+  .kcard h3{font-size:18px}
+  .days button{aspect-ratio:auto;min-height:40px} /* 7 columns in 320px: keep the day cells 40px tall without widening them */
+  .tp-grid{--tp-room:76px}
+  .tp-room{font-size:11px;padding:0 4px}
+  table.owners.names tr{grid-template-columns:64px 1fr}
 }
 </style>
 </head>
@@ -334,7 +435,7 @@ table.owners input{padding:7px 9px;border:1.5px solid var(--line);border-radius:
 <div class="wrap">
   <div id="main"></div>
   <footer>
-    <div class="links">
+    <div class="links" id="foot-links">
       <button data-act="acctLink">👤 My stays</button>
       <button data-act="openKeeper">🗝️ Keeper&rsquo;s Entrance</button>
     </div>
@@ -410,8 +511,14 @@ function formatPhone(e164){
   return s;
 }
 
+const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])$/;
 function apiUrl(){
-  const u = (localStorage.getItem(LS_API) || API_URL || '').trim();
+  const saved = (localStorage.getItem(LS_API) || '').trim();
+  if (saved) return saved; // the Crown pasted a backend URL on this device: always honoured
+  const u = (API_URL || '').trim();
+  // A copy served from localhost (a preview of the shipped file) must never write to the live ledger:
+  // demo mode, unless the backend itself is local (functions/scripts/dev-server.js rewrites API_URL).
+  if (u && LOCAL_HOST.test(location.hostname) && !/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/.test(u)) return '';
   if (u) return u;
   return /\.(web\.app|firebaseapp\.com)$/.test(location.hostname) ? '/api' : ''; // same-origin on Firebase Hosting
 }
@@ -507,6 +614,7 @@ const Local = {
       adminNotifySet:(d.adminNotify||'').includes('@'),
       seam:{set:false, lockName:''},
       siteUrl:d.siteUrl||'',
+      helpPhone:d.helpPhone||'',
       rooms:d.rooms.map(r=>({id:r.id,name:r.name,emoji:r.emoji,tag:r.tag,rate:r.rate,dark:!!r.dark,closed:!!r.closed,ownerName:r.ownerName||'',ownerNotifySet:(r.ownerNotify||'').includes('@'),capacity:r.capacity||1})),
       bookings:d.bookings.map(b=>({id:b.id,roomId:b.roomId,type:b.type,guestName:b.guestName,start:b.start,end:b.end}))});
     if(action==='state') return pub();
@@ -723,6 +831,9 @@ const Local = {
     if(action==='setSiteUrl'){
       d.siteUrl=(p.value||'').trim(); this.save(d); return {ok:true};
     }
+    if(action==='setHelpPhone'){
+      d.helpPhone=String(p.value||'').trim().slice(0,40); this.save(d); return {ok:true, helpPhone:d.helpPhone};
+    }
     if(action==='keeperDetails'){
       return {ok:true, keepers:d.rooms.map(r=>({id:r.id, ownerName:r.ownerName||'', ownerPin:r.ownerPin||'', ownerNotify:r.ownerNotify||''}))};
     }
@@ -770,14 +881,14 @@ function adoptState(r){
   S = {rooms: r.rooms.map(rm=>{
     const m = SEED_ROOMS.find(x=>x.id===rm.id) || {};
     return {...rm, name:rm.name||m.name, emoji:rm.emoji||m.emoji, tag:rm.tag||m.tag, rate:rm.rate||m.rate, dark:rm.dark!==undefined?!!rm.dark:!!m.dark};
-  }), bookings: r.bookings, adminNotifySet: !!r.adminNotifySet, seam: r.seam||{set:false, lockName:''}, siteUrl: r.siteUrl||''};
+  }), bookings: r.bookings, adminNotifySet: !!r.adminNotifySet, seam: r.seam||{set:false, lockName:''}, siteUrl: r.siteUrl||'', helpPhone: String(r.helpPhone||'')};
 }
 // silent=true → background poll: never bother the user about a blip
 async function refresh(silent){
   const r = await api('state');
   if(r.ok){
     adoptState(r);
-    try{ localStorage.setItem(LS_CACHE, JSON.stringify({rooms:r.rooms, bookings:r.bookings, adminNotifySet:!!r.adminNotifySet})); }catch(e){}
+    try{ localStorage.setItem(LS_CACHE, JSON.stringify({rooms:r.rooms, bookings:r.bookings, adminNotifySet:!!r.adminNotifySet, helpPhone:r.helpPhone||''})); }catch(e){}
     render();
   }
   else if(!silent) toast(r.error||'Failed to load.', true);
@@ -823,6 +934,14 @@ function carveLocalBlocks(roomId,start,end){ // optimistic mirror of the server'
   });
 }
 function occupiedTonight(roomId){ return occupiedSet(roomId).has(todayIso()); }
+function helpLine(){ return S.helpPhone ? ` If the keypad refuses your code, call <b>${esc(S.helpPhone)}</b>.` : ''; } // the Crown's help line (Royal decrees)
+/* calendars open on the current month: tonight is always bookable, and monthGrid drops the all-past
+   leading weeks, so a nearly finished month costs one row (P2-7) rather than hiding today behind ‹ */
+function calStartMonth(d){
+  d = d || new Date();
+  return new Date(d.getFullYear(), d.getMonth(), 1);
+}
+function scrollTop(){ window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
 
 /* ---------------- guest account + stays (from the ledger via myStays) + calendar export ---------------- */
 function castleToday(){ return ACCT_TODAY || todayIso(); }
@@ -836,7 +955,7 @@ function acctIn(r, msg){
   saveAcct(); ACCT_STAYS=null; UIS.view='guest'; UIS.gateStep=1;
   closeModal(); render(); toast(msg);
   loadAcctStays(true);
-  window.scrollTo({top:0, behavior:'smooth'});
+  scrollTop();
 }
 let staysLoading=false;
 async function loadAcctStays(silent){
@@ -930,10 +1049,12 @@ function gateHTML(){
         <p class="lead">Every guest needs a key (an account). Use it to see your stays and door codes, and to change or cancel a booking from any device.</p></div>
       <div class="field"><label for="su-name">Your name</label>
         <input id="su-name" name="name" type="text" autocomplete="name" value="${esc(UIS.gateName||'')}" required></div>
-      <div class="field"><label for="su-phone">Mobile phone (you’ll sign in with this)</label>
-        <input id="su-phone" ${PHONE_ATTRS} value="${ph}" required></div>
-      <div class="field"><label for="su-email">Email (for confirmations and door codes)</label>
-        <input id="su-email" name="email" type="email" autocomplete="email" value="${esc(UIS.gateEmail||'')}" placeholder="you@example.com" required></div>
+      <div class="field"><label for="su-phone">Mobile phone</label>
+        <input id="su-phone" ${PHONE_ATTRS} value="${ph}" required>
+        <div class="help">You’ll sign in with this.</div></div>
+      <div class="field"><label for="su-email">Email</label>
+        <input id="su-email" name="email" type="email" autocomplete="email" value="${esc(UIS.gateEmail||'')}" placeholder="you@example.com" required>
+        <div class="help">For confirmations and door codes.</div></div>
       <div class="field"><label for="su-pass">Password</label>
         <input id="su-pass" name="password" type="password" autocomplete="new-password" minlength="8" required>
         <div class="help">Your iPhone can suggest a strong password and save it to Apple Passwords.</div></div>
@@ -967,7 +1088,8 @@ function stayCardHTML(s){
         : active ? 'Front door code · works until midnight '+fmtFull(s.end)
         : 'Front door code · works '+fmtFull(s.start)+' through '+fmtFull(s.end)}</small></div></div>` : '';
   const pendingBox = !isReq && s.lockSync==='pending' ? `<div class="note pend"><span class="ic">⏳</span><div>
-      <b>One thing is still pending: the front door lock.</b> It was offline when we tried to set your code for these dates. We keep retrying and will email you as soon as it’s done. Wes and the keeper have been alerted.</div></div>` : '';
+      <b>One thing is still pending: the front door lock.</b> It was offline when we tried to set your code for these dates. We keep retrying and will email you as soon as it’s done. Wes and the keeper have been alerted.${helpLine()}</div></div>` : '';
+  const today=castleToday();
   const actions = isReq ? `
       <p>These dates are blocked, so this is a request. The chamber’s keeper will approve or decline and you’ll get an email either way. A door code is issued if approved.</p>
       <div class="actions">
@@ -979,9 +1101,11 @@ function stayCardHTML(s){
         <button class="btn" data-act="openEditStay" data-arg="${esc(s.id)}">✏️ Change stay</button>
         <button class="btn ghost" data-act="calMenu" data-arg="${esc(s.id)}">📅 Calendar</button>
         <button class="btn ghost" data-act="lockHelp">🎬 Lock help</button>
-        <button class="btn danger" disabled title="You’re checked in — change your checkout to today instead.">Cancel</button>
       </div>
-      <div class="fine">Leaving early? You’re checked in, so instead of cancelling, change your checkout to today.</div>`
+      <div class="note lock" style="font-size:13px"><span class="ic">🛏️</span><div><b>Checked in, so this stay can’t be cancelled</b> — but you can leave early.
+        ${s.start<today
+          ? `<button class="linkbtn" data-act="checkoutToday" data-arg="${esc(s.id)}" style="min-height:44px;padding:8px 0">🏃 Set checkout to today →</button>`
+          : 'You arrived today, so the earliest checkout is tomorrow — use <b>Change stay</b>.'}</div></div>`
     : `
       <div class="actions">
         <button class="btn" data-act="openEditStay" data-arg="${esc(s.id)}">✏️ Change stay</button>
@@ -990,7 +1114,7 @@ function stayCardHTML(s){
       </div>`;
   return `<section class="stay" aria-label="${esc(name)}, ${isReq?'awaiting approval':active?'checked in':'upcoming'}">
     <div class="top"><span class="emo">${emoji}</span><div class="grow"><div class="nm">${esc(name)}</div>
-      <div class="dates">${fmtFull(s.start)} → ${fmtFull(s.end)} · ${n} night${n>1?'s':''}</div></div>${chip}</div>
+      <div class="dates">${fmtFull(s.start)} → ${fmtFull(s.end)}</div><div class="fine">${n} night${n>1?'s':''}</div></div>${chip}</div>
     ${codeBox}${pendingBox}${actions}
     <div class="fine">Confirmation code ${esc(s.code)}</div>
   </section>`;
@@ -1042,7 +1166,7 @@ function homeView(){
   let html=`<div class="home-top">
     <div><h2>Welcome back, ${esc((ACCT.name||'traveler').split(' ')[0])}.</h2>
       <div class="signed">Signed in as ${esc(ACCT.phoneDisplay||formatPhone(ACCT.phone))} · emails go to ${esc(ACCT.email)}</div></div>
-    <button class="btn ghost sm" data-act="signOut" style="white-space:nowrap">Leave the keep</button>
+    ${current.length>=2 ? `<button class="btn gold sm" data-act="openSearch" aria-label="Book another chamber" ${S.placeholder?'disabled':''}>📅 Book another</button>` : ''}
   </div>
   <div class="sechead">Thy stays <span></span></div>`;
   if(stays===null) html+= ACCT_STAYS_ERR
@@ -1071,7 +1195,7 @@ function bookingSectionHTML(){
      <div style="font-size:13px;color:var(--ink2);margin-top:8px;text-align:center">Or browse below and pick dates per chamber.</div>`;
   return searchCard + `<div class="rooms" style="margin-top:16px">` + S.rooms.map(r=>{
     const avail = q && !r.closed ? rangeFree(r.id, q.start, q.end) : null;
-    const chip = S.placeholder ? `<span class="chip" style="background:#f0ede4;color:#8a8474">Checking…</span>`
+    const chip = S.placeholder ? `<span class="chip" style="background:#f0ede4;color:var(--ink2)">Checking…</span>`
       : r.closed ? `<span class="chip closed">Closed</span>`
       : q ? (avail ? `<span class="chip free">✓ Free for your dates</span>` : `<span class="chip busy">✗ Taken those nights</span>`)
       : occupiedTonight(r.id) ? `<span class="chip busy">Occupied tonight</span>`
@@ -1103,8 +1227,10 @@ function monthGrid(base, roomId){
   const occ=occupiedSet(roomId, isReq), today=gEdit ? castleToday() : todayIso(); // a guest's stay is judged by the castle's clock, like the backend does
   const blks = isReq ? blockSet(roomId) : null;
   const mine = gEdit && roomId===BK.origRoom ? {s:BK.origStart, e:BK.origEnd} : null; // thy current nights, reclaimable
-  let cells='';
-  for(let i=0;i<startDow;i++) cells+=`<button class="blank" tabindex="-1"></button>`;
+  const canReq = canOfferRequest();                   // a guest booking: block-only nights become "tap to request" (P2-14)
+  const occReq = canReq ? occupiedSet(roomId, true) : null;
+  const cells=[]; // [html, keep] — a week row whose every day is past is dropped (P2-7)
+  for(let i=0;i<startDow;i++) cells.push([`<button class="blank" tabindex="-1"></button>`, false]);
   for(let day=1; day<=dim; day++){
     const ds=iso(new Date(y,m,day));
     const cls=[];
@@ -1112,9 +1238,12 @@ function monthGrid(base, roomId){
     else if(ds<today) cls.push('off');
     else if(isUnb && (ds<BK.blockStart || ds>BK.blockEnd)) cls.push('off'); // only this block's window
     else if(occ.has(ds)){
-      cls.push('booked');
-      // a booked date can still serve as a check-out day if every night before it (from start) is free
-      if(BK && BK.start && (locked || !BK.end) && ds>BK.start && rangeFree(roomId, locked?maxIso(BK.start,today):BK.start, ds, isReq)) cls.push('edge-ok');
+      if(canReq && !occReq.has(ds)) cls.push('reqable'); // taken only by a keeper's block — a tap turns this into a request
+      else{
+        cls.push('booked');
+        // a booked date can still serve as a check-out day if every night before it (from start) is free
+        if(BK && BK.start && (locked || !BK.end) && ds>BK.start && rangeFree(roomId, locked?maxIso(BK.start,today):BK.start, ds, isReq)) cls.push('edge-ok');
+      }
     }
     else if(isReq && blks.has(ds)) cls.push('reqable'); // blocked, but a guest may ask nicely
     if(ds===today) cls.push('today');
@@ -1123,13 +1252,20 @@ function monthGrid(base, roomId){
       else if(BK.start&&BK.end&&ds>BK.start&&ds<BK.end) cls.push('range');
       else if(mine && ds>=mine.s && ds<mine.e && !cls.includes('off')) cls.push('mine');
     }
-    cells+=`<button class="${cls.join(' ')}" data-act="pickDate" data-arg="${ds}">${day}</button>`;
+    const keep = ds>=today || cls.includes('fixed') || cls.includes('sel');
+    cells.push([`<button class="${cls.join(' ')}" data-act="pickDate" data-arg="${ds}" aria-label="${fmtFull(ds)}">${day}</button>`, keep]);
   }
+  while(cells.length%7) cells.push([`<button class="blank" tabindex="-1"></button>`, false]);
+  const rows=[]; for(let i=0;i<cells.length;i+=7) rows.push(cells.slice(i,i+7));
+  while(rows.length>1 && !rows[0].some(c=>c[1])) rows.shift(); // leading all-past weeks go; the week holding today stays
+  const grid=rows.map(r=>r.map(c=>c[0]).join('')).join('');
   const mname=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
   return `<div class="cal ${gEdit?'single':''}"><div class="mhead">${mname}</div>
     <div class="dow"><div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div>
-    <div class="days">${cells}</div></div>`;
+    <div class="days">${grid}</div></div>`;
 }
+// a signed-in guest booking for themselves (not a keeper, not a search) may turn blocked nights into a request
+function canOfferRequest(){ return !!BK && BK.mode==='book' && !BK.guest && !(UIS.view==='keeper' && sess) && !!ACCT; }
 function rangeFree(roomId,start,end,forRequest){ // all nights in [start,end) free
   const occ=occupiedSet(roomId, forRequest);
   let d=start; while(d<end){ if(occ.has(d)) return false; d=addDays(d,1); }
@@ -1157,7 +1293,8 @@ function bookModalHTML(){
   }else if(BK.start){
     summary=`<div class="sel-summary">Check-in <b>${fmtFull(BK.start)}</b> — now pick a check-out day</div>`;
   }
-  return `<button class="x" data-act="closeModal">✕</button>
+  const offerReq = canOfferRequest() && blockSet(BK.roomId).size>0;
+  return `<button class="x" data-act="closeModal" aria-label="Close">✕</button>
     <h2>${r.emoji} ${esc(r.name)}</h2>
     <div class="sub">${isSearch
       ? 'Choose check-in and check-out — then the chambers will show who&rsquo;s free.'
@@ -1180,18 +1317,18 @@ function bookModalHTML(){
         ${myRooms.map(rm=>`<option value="${rm.id}" ${rm.id===BK.roomId?'selected':''}>${rm.emoji} ${esc(rm.name)}</option>`).join('')}
       </select></div>`:''}
     <div class="cal-nav">
-      <button data-act="calPrev" ${atStart?'disabled':''}>‹</button>
-      <button data-act="calNext">›</button>
+      <button data-act="calPrev" aria-label="Previous month" ${atStart?'disabled':''}>‹</button>
+      <button data-act="calNext" aria-label="Next month">›</button>
     </div>
     <div class="cal-wrap">${monthGrid(b1,BK.roomId)}${monthGrid(b2,BK.roomId)}</div>
     <div class="legend">
       <span><i class="l-free"></i> Available</span>
       <span><i class="l-booked"></i> Taken</span>
-      ${isReq?`<span><i style="background:repeating-linear-gradient(45deg,#fdf3dd,#fdf3dd 3px,#f7e8c3 3px,#f7e8c3 6px)"></i> Blocked — requestable</span>`:''}
+      ${isReq?`<span><i class="l-req"></i> Blocked — requestable</span>`:offerReq?`<span><i class="l-req"></i> Blocked — tap to request</span>`:''}
       <span><i class="l-sel"></i> Your selection</span>
     </div>
-    ${BK.mode==='book' && !forGuest && blockSet(BK.roomId).size ? `<div style="text-align:center;margin-top:6px">
-      <button class="btn ghost sm" data-act="toRequestMode">🙏 Dates crossed out? Request them instead</button></div>` : ''}
+    ${offerReq ? `<div style="text-align:center;margin-top:6px">
+      <button class="btn ghost sm" data-act="toRequestMode">🙏 Dates blocked? Request them instead</button></div>` : ''}
     ${isReq ? `<div style="text-align:center;margin-top:6px">
       <button class="btn ghost sm" data-act="toBookMode">← Back to regular booking</button></div>` : ''}
     ${summary}
@@ -1200,17 +1337,19 @@ function bookModalHTML(){
       <input id="bk-name" placeholder="${isBlock?'e.g. Family visit, repairs, royal decree…':'e.g. Sir Reginald of the Couch'}" value="${esc(BK.name||'')}">
     </div>`:''}
     ${forGuest?`<div class="field">
-      <label>Guest&rsquo;s mobile (optional, recommended)</label>
-      <input id="bk-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="(555) 123-4567 — ties the stay to their castle key" value="${esc(BK.phone||'')}">
+      <label for="bk-phone">Guest&rsquo;s mobile (recommended)</label>
+      <input id="bk-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="(555) 123-4567" value="${esc(BK.phone||'')}">
+      <div class="help">Ties the stay to their castle key so it shows under &ldquo;My stays&rdquo;.</div>
     </div>
     <div class="field">
-      <label>Guest&rsquo;s email (optional)</label>
-      <input id="bk-email" type="email" placeholder="${isReq?'Strongly advised — how the verdict reaches them':'Gets the confirmation code by email'}" value="${esc(BK.email||'')}">
+      <label for="bk-email">Guest&rsquo;s email (optional)</label>
+      <input id="bk-email" type="email" autocomplete="off" placeholder="guest@example.com" value="${esc(BK.email||'')}">
+      <div class="help">${isReq?'Strongly advised — it&rsquo;s how the verdict reaches them.':'Gets the confirmation code by email.'}</div>
     </div>`:''}
     <div class="mrow">
       <button class="btn ghost" data-act="closeModal">Never mind</button>
       <button class="btn ${isBlock||isEdit||isUnb?'':'gold'}" data-act="${isSearch?'doSearch':isBlock?'doBlock':isEdit?'doEdit':isReq?'doRequest':isUnb?'doUnblock':'doBook'}" ${BK.start&&BK.end?'':'disabled'}>
-        ${isSearch?'🔭 Show available chambers':isBlock?'🚫 Block these dates':isEdit?'💾 Save changes':isReq?'🙏 Send request':isUnb?'✂️ Release these dates':forGuest?'📅 Book this guest':'🏰 Claim this chamber'}</button>
+        ${isSearch?'🔭 Show available chambers':isBlock?'🚫 Block these dates':isEdit?'💾 Save changes':isReq?'🙏 Send request':isUnb?'✂️ Release dates':forGuest?'📅 Book this guest':'🏰 Claim this chamber'}</button>
     </div>`;
 }
 function redrawBookModal(){
@@ -1287,7 +1426,7 @@ function editStayHTML(){
       ? `<div class="note lock"><span class="ic">🔐</span><div>Your door code <b class="mono">${esc(st.doorCode)}</b> keeps working. Switching chambers doesn’t change it (same front door), and a later checkout simply extends it.</div></div>`
       : `<div class="note lock"><span class="ic">🔐</span><div>Your door code <b class="mono">${esc(st.doorCode)}</b> does not change — every chamber uses the same front door. It will work on the new dates only.</div></div>`)
     : '';
-  return `<button class="x" data-act="closeModal">✕</button>
+  return `<button class="x" data-act="closeModal" aria-label="Close">✕</button>
     <h2>✏️ Change thy ${isReq?'request':'stay'}</h2>
     <div class="sub">${cur.emoji} ${esc(cur.name)} · ${locked ? 'checked in since '+fmtFull(st.start) : 'reserved for '+esc(st.guestName||ACCT.name)+' · code '+esc(st.code)}</div>
     ${locked
@@ -1301,8 +1440,8 @@ function editStayHTML(){
     <div class="chgrid">${grid}</div>
     <div class="ehead"><div class="t">${locked?'Checkout':'Dates'}</div></div>
     <div class="cal-nav">
-      <button data-act="calPrev" ${atStart?'disabled':''}>‹</button>
-      <button data-act="calNext">›</button>
+      <button data-act="calPrev" aria-label="Previous month" ${atStart?'disabled':''}>‹</button>
+      <button data-act="calNext" aria-label="Next month">›</button>
     </div>
     <div class="cal-wrap">${monthGrid(b1,BK.roomId)}</div>
     <div class="legend">${locked
@@ -1316,7 +1455,9 @@ function editStayHTML(){
       <button class="btn" data-act="doEditStay" ${changed?'':'disabled'}>✅ ${locked?'Confirm changes':isReq?'Update request':'Confirm new dates'}</button>
     </div>
     <div class="edit-foot">${locked
-      ? (BK.start<t ? `Leaving early? <button class="linkbtn" data-act="editStayToday">Set checkout to today</button>. Your code works until midnight tonight.` : 'Your code works until midnight on your checkout day.')
+      ? (BK.start<t && BK.end!==t ? `Leaving early? <button class="linkbtn" data-act="editStayToday" style="min-height:44px;padding:8px 4px">Set checkout to today</button>. Your code works until midnight tonight.`
+         : BK.end===t ? 'Checkout set to today — your code works until midnight tonight.'
+         : 'Your code works until midnight on your checkout day.')
       : isReq ? 'The keeper will see the updated request. Your confirmation code stays '+esc(st.code)+'.'
       : 'You’ll get an email with a new calendar invite. Your confirmation code stays '+esc(st.code)+'.'}</div>`;
 }
@@ -1330,28 +1471,42 @@ function editDoneHTML(ns, old){
   let lock='';
   if(isReq) lock=`<div class="note ok"><span class="ic">🙏</span><div>Still a request — the chamber’s keeper will approve or decline the new dates and you’ll get an email either way.</div></div>`;
   else if(ns.lockSync==='pending') lock=`<div class="note pend"><span class="ic" style="font-size:22px">⏳</span><div>
-      <b>One thing is still pending: the front door lock.</b> It was offline when we tried to move your code to the new dates. We keep retrying and will email you as soon as it’s done. Wes and the keeper have been alerted.
+      <b>One thing is still pending: the front door lock.</b> It was offline when we tried to move your code to the new dates. We keep retrying and will email you as soon as it’s done. Wes and the keeper have been alerted.${helpLine()}
       <div class="more">Until then, your code <b class="mono">${esc(ns.doorCode||'')}</b> opens the door on the <i>old</i> dates only (${fmt(old.start)} → ${fmt(old.end)}).</div></div></div>`;
   else if(ns.doorCode) lock=`<div class="note ok"><span class="ic">🔐</span><div>Your door code <b class="mono">${esc(ns.doorCode)}</b> now works on the new dates.</div></div>`;
-  return `<button class="x" data-act="closeModal">✕</button>
+  return `<button class="x" data-act="closeModal" aria-label="Close">✕</button>
     <h2>✅ Thy ${what} changed</h2>
     <div class="sub">${emoji} ${esc(name)} · ${fmtFull(ns.start)} → ${fmtFull(ns.end)} · ${n} night${n>1?'s':''}</div>
     <div class="conf-code"><div class="lbl">Confirmation code · unchanged</div>${esc(ns.code)}</div>
     ${lock}
     ${apiUrl()?`<p style="font-size:13.5px;color:var(--ink2);line-height:1.5;margin-top:12px">📧 We’ve emailed the new details to <b style="color:var(--ink)">${esc(ACCT.email)}</b>${isReq?'.':', with a calendar invite that replaces the old one.'}</p>`:''}
-    <div class="mrow" style="justify-content:center">
+    <div class="mrow pair" style="justify-content:center">
       <button class="btn ghost" data-act="addIcs" data-arg="${esc(ns.id)}">📅 Apple / Outlook</button>
       <button class="btn ghost" data-act="addGcal" data-arg="${esc(ns.id)}">📆 Google Calendar</button>
     </div>
     <div class="mrow"><button class="btn" data-act="closeModal">Huzzah!</button></div>`;
 }
 /* ---------------- keeper view ---------------- */
+// The tape chart scrolls sideways on phones (about 7 of 30 days fit). Keep the keeper's position across
+// re-renders (polls, toasts), and when a month is first shown open it on today, with one day of context,
+// clear of the sticky chamber column.
+function tapeScrollSave(){ const t=document.querySelector('.tape'); return t ? {key:UIS.kcalBase&&iso(UIS.kcalBase), left:t.scrollLeft} : null; }
+function tapeScrollRestore(prev){
+  const t=document.querySelector('.tape'); if(!t) return;
+  const key=UIS.kcalBase&&iso(UIS.kcalBase);
+  if(prev && prev.key===key){ t.scrollLeft=prev.left; return; }
+  const th=t.querySelector('.tp-th.tp-today'), corner=t.querySelector('.tp-corner');
+  if(!th){ t.scrollLeft=0; return; }
+  const tr=t.getBoundingClientRect(), hr=th.getBoundingClientRect(), cw=corner?corner.getBoundingClientRect().width:0;
+  t.scrollLeft=Math.max(0, Math.round(hr.left - tr.left + t.scrollLeft - cw - hr.width));
+}
 function keeperCalHTML(myRooms){
   if(!UIS.kcalBase){ const n=new Date(); UIS.kcalBase=new Date(n.getFullYear(), n.getMonth(), 1); }
   const base=UIS.kcalBase, y=base.getFullYear(), m=base.getMonth();
   const dim=new Date(y,m+1,0).getDate(), today=todayIso();
   const mname=base.toLocaleDateString(undefined,{month:'long',year:'numeric'});
-  const cols=`grid-template-columns:152px repeat(${dim},minmax(30px,1fr))`;
+  const cols=`grid-template-columns:var(--tp-room,152px) repeat(${dim},minmax(30px,1fr))`;
+  const monthEnd=iso(new Date(y,m+1,1)); // first day of next month (exclusive)
   const DOW=['Su','Mo','Tu','We','Th','Fr','Sa'];
   let head=`<div class="tp-grid" style="${cols}"><div class="tp-corner"></div>`;
   for(let day=1;day<=dim;day++){
@@ -1361,14 +1516,17 @@ function keeperCalHTML(myRooms){
   head+='</div>';
   let rows='';
   for(const r of myRooms){
-    let cells='';
+    let cells='', lastPrime=null;
     for(let day=1;day<=dim;day++){
       const dt=new Date(y,m,day), ds=iso(dt), dow=dt.getDay();
       const items=S.bookings.filter(b=>b.roomId===r.id && b.start<=ds && ds<b.end);
       const baseCls=`${dow===0||dow===6?'wk':''} ${ds===today?'tp-today':''}`;
       if(!items.length){
+        lastPrime=null;
         const clickable = ds>=today && !r.closed;
-        cells+=`<div class="tp-cell ${baseCls} ${ds<today?'past':''}" ${clickable?`data-act="calDayBook" data-arg="${r.id}|${ds}"`:''}></div>`;
+        cells+= clickable
+          ? `<button type="button" class="tp-cell ${baseCls}" data-act="calDayBook" data-arg="${r.id}|${ds}" aria-label="Book ${esc(r.name)}, ${fmtFull(ds)}"></button>`
+          : `<div class="tp-cell ${baseCls} ${ds<today?'past':''}"></div>`;
       }else{
         // requests take display priority (they need the keeper's eye), then stacked guests
         const prime = items.find(x=>x.type==='request') || items[0];
@@ -1379,9 +1537,13 @@ function keeperCalHTML(myRooms){
         // to the month edge means the stay continues beyond it
         const capL=prime.start===ds;
         const capR=addDays(ds,1)===prime.end;
-        const label=(capL||day===1)?`<span class="tp-name">${!capL&&day===1?'… ':''}${esc(prime.guestName)}${items.length>1?' +'+(items.length-1):''}</span>`:'';
+        // the label is clipped to the nights its bar covers inside this month (P2-3)
+        const span=nightsBetween(ds, prime.end<monthEnd?prime.end:monthEnd);
+        const label=(capL||day===1||prime.id!==lastPrime)?`<span class="tp-name" style="max-width:calc(${span}*100% - 10px)">${!capL&&day===1?'… ':''}${esc(prime.guestName)}${items.length>1?' +'+(items.length-1):''}</span>`:'';
+        lastPrime=prime.id;
         const title=items.map(x=>`${x.type==='block'?'⛔':x.type==='request'?'🙏':'👤'} ${x.guestName}: ${fmt(x.start)} → ${fmt(x.end)}`).join('\n');
-        cells+=`<div class="tp-cell has ${kind} ${capL?'capL':''} ${capR?'capR':''} ${ds===today?'tp-today':''}" title="${esc(title)}" data-act="openEdit" data-arg="${prime.id}">${label}</div>`;
+        const act = items.length>1 ? `data-act="tapePick" data-arg="${ds}|${items.map(x=>x.id).join(',')}"` : `data-act="openEdit" data-arg="${prime.id}"`;
+        cells+=`<button type="button" class="tp-cell has ${kind} ${capL?'capL':''} ${capR?'capR':''} ${ds===today?'tp-today':''}" title="${esc(title)}" ${act} aria-label="${esc(r.name)}, ${fmtFull(ds)}: ${esc(title.replace(/\n/g,'; '))}. ${items.length>1?'Choose a stay to edit':'Edit'}">${label}</button>`;
       }
     }
     rows+=`<div class="tp-grid" style="${cols}">
@@ -1389,9 +1551,9 @@ function keeperCalHTML(myRooms){
   }
   return `<div class="kcard" style="margin-top:18px">
     <h3>🗓️ ${mname}<span class="spacer"></span>
-      <button class="btn ghost sm" data-act="kcalNav" data-arg="-1">‹</button>
-      <button class="btn ghost sm" data-act="kcalNav" data-arg="0">Today</button>
-      <button class="btn ghost sm" data-act="kcalNav" data-arg="1">›</button>
+      <button class="btn ghost sm" data-act="kcalNav" data-arg="-1" aria-label="Previous month">‹</button>
+      <button class="btn ghost sm" data-act="kcalNav" data-arg="0" aria-label="This month">Today</button>
+      <button class="btn ghost sm" data-act="kcalNav" data-arg="1" aria-label="Next month">›</button>
     </h3>
     <div class="tape">${head}${rows}</div>
     <div class="legend" style="justify-content:flex-start;margin-top:10px">
@@ -1399,7 +1561,7 @@ function keeperCalHTML(myRooms){
       <span><i style="background:#a9d8bf"></i> Several guests</span>
       <span><i style="background:#ddd3f0"></i> Block</span>
       <span><i style="background:repeating-linear-gradient(45deg,#f7e8c3,#f7e8c3 4px,#fdf3dd 4px,#fdf3dd 8px)"></i> Request</span>
-      <span style="color:var(--ink2)">· Click a stay to edit — click an empty day to book</span>
+      <span style="color:var(--ink2)">· Tap a stay to edit — tap an empty day to book</span>
     </div>
   </div>`;
 }
@@ -1460,28 +1622,31 @@ function keeperView(){
   if(sess.role==='admin'){
     html += `<div class="kcard"><h3>🏷️ Chamber names</h3>
       <p style="color:var(--ink2);font-size:13.5px;margin-top:4px">Rename a chamber whenever the mood strikes. The new name appears on the guest cards, in the calendar, and in every email the castle sends from then on. Existing reservations simply follow the chamber.</p>
-      <div style="overflow-x:auto"><table class="owners">
+      <div class="owners-wrap" style="overflow-x:auto"><table class="owners names">
         <tr><th>Icon</th><th>Name</th><th>Description</th><th>Rate</th><th></th></tr>
         ${S.rooms.map(r=>`<tr>
-          <td><input id="rm-emoji-${r.id}" value="${esc(r.emoji||'')}" maxlength="8" style="max-width:56px;text-align:center"></td>
-          <td><input id="rm-name-${r.id}" value="${esc(r.name||'')}" maxlength="40" placeholder="Chamber name"></td>
-          <td><input id="rm-tag-${r.id}" value="${esc(r.tag||'')}" maxlength="120" placeholder="Queen bed · en suite"></td>
-          <td><input id="rm-rate-${r.id}" value="${esc(r.rate||'')}" maxlength="40" placeholder="Free" style="max-width:120px"></td>
-          <td><button class="btn sm" data-act="saveRoomInfo" data-arg="${r.id}">Save</button></td>
+          <td data-label="Icon"><input id="rm-emoji-${r.id}" value="${esc(r.emoji||'')}" maxlength="8" style="max-width:56px;text-align:center" aria-label="Icon"></td>
+          <td data-label="Name"><input id="rm-name-${r.id}" value="${esc(r.name||'')}" maxlength="40" placeholder="Chamber name" aria-label="Name"></td>
+          <td class="full" data-label="Description"><input id="rm-tag-${r.id}" value="${esc(r.tag||'')}" maxlength="120" placeholder="Queen bed · en suite" aria-label="Description"></td>
+          <td class="full" data-label="Rate"><input id="rm-rate-${r.id}" value="${esc(r.rate||'')}" maxlength="40" placeholder="Free" style="max-width:120px" aria-label="Rate"></td>
+          <td class="save"><button class="btn sm" data-act="saveRoomInfo" data-arg="${r.id}">Save</button></td>
         </tr>`).join('')}
       </table></div></div>`;
 
     html += `<div class="kcard"><h3>👥 Chamber keepers</h3>
-      <p style="color:var(--ink2);font-size:13.5px;margin-top:4px">Assign a keeper to a chamber: give them a name and a PIN. Their PIN unlocks full booking &amp; release rights for that chamber only. Clear the name to remove them. <b>Notify</b> is where they hear of bookings &amp; cancellations — an email, or a carrier text address like <i>5551234567@vtext.com</i>; leave it empty to turn their notifications off. As the Crown you see every keeper&rsquo;s current PIN and address here — edit the field and Save. <b>Spots</b> = how many bookings the chamber hosts per night (set the Media Room to 4 to let guests share it).</p>
-      <div style="overflow-x:auto"><table class="owners">
+      <p style="color:var(--ink2);font-size:13.5px;margin-top:4px">Give a chamber a keeper: a name, a PIN that unlocks that chamber only, and where to notify them.</p>
+      <details class="kmore"><summary>How keepers work</summary>
+        <p>Their PIN grants full booking &amp; release rights for that chamber only; clear the name to remove them. <b>Notify</b> is where they hear of bookings &amp; cancellations — an email, or a carrier text address like <i>5551234567@vtext.com</i>; leave it empty to turn their notifications off. As the Crown you see every keeper&rsquo;s current PIN and address here — edit the field and Save. <b>Spots</b> = how many bookings the chamber hosts per night (set the Media Room to 4 to let guests share it).</p>
+      </details>
+      <div class="owners-wrap" style="overflow-x:auto"><table class="owners keepers">
         <tr><th>Chamber</th><th>Keeper</th><th>PIN</th><th>Notify</th><th>Spots</th><th></th></tr>
         ${S.rooms.map(r=>{ const k=KD&&KD[r.id]; return `<tr>
-          <td>${r.emoji} ${esc(r.name)}</td>
-          <td><input id="own-name-${r.id}" value="${esc(r.ownerName||'')}" placeholder="—"></td>
-          <td><input id="own-pin-${r.id}" value="${k?esc(k.ownerPin):''}" placeholder="${KD?'set a PIN':'loading…'}" autocomplete="off" style="max-width:110px;font-family:monospace"></td>
-          <td><input id="own-notify-${r.id}" value="${k?esc(k.ownerNotify):''}" placeholder="${KD?'email or 555…@vtext.com':'loading…'}" autocomplete="off"></td>
-          <td><input id="own-cap-${r.id}" type="number" min="1" max="20" value="${r.capacity||1}" style="max-width:64px"></td>
-          <td><button class="btn sm" data-act="saveOwner" data-arg="${r.id}" ${KD?'':'disabled'}>Save</button></td>
+          <td class="title">${r.emoji} ${esc(r.name)}</td>
+          <td data-label="Keeper"><input id="own-name-${r.id}" value="${esc(r.ownerName||'')}" placeholder="—" aria-label="Keeper"></td>
+          <td data-label="PIN"><input id="own-pin-${r.id}" value="${k?esc(k.ownerPin):''}" placeholder="${KD?'set a PIN':'loading…'}" inputmode="numeric" autocomplete="off" style="max-width:110px;font-family:monospace" aria-label="PIN"></td>
+          <td class="full" data-label="Notify"><input id="own-notify-${r.id}" type="email" value="${k?esc(k.ownerNotify):''}" placeholder="${KD?'email or 555…@vtext.com':'loading…'}" autocomplete="off" aria-label="Notify"></td>
+          <td data-label="Spots"><input id="own-cap-${r.id}" type="number" min="1" max="20" value="${r.capacity||1}" style="max-width:64px" aria-label="Spots"></td>
+          <td class="save"><button class="btn sm" data-act="saveOwner" data-arg="${r.id}" ${KD?'':'disabled'}>Save</button></td>
         </tr>`;}).join('')}
       </table></div></div>`;
 
@@ -1489,11 +1654,11 @@ function keeperView(){
       <div class="settings-grid">
         <div class="setting"><h4>Change the Crown&rsquo;s PIN</h4>
           <p>The master key to everything. Guard it like the good silverware.</p>
-          <div class="inline-form"><input id="new-admin-pin" type="password" placeholder="New admin PIN">
+          <div class="inline-form"><input id="new-admin-pin" type="password" inputmode="numeric" autocomplete="off" enterkeyhint="go" placeholder="New admin PIN">
           <button class="btn sm" data-act="saveAdminPin">Save</button></div></div>
         <div class="setting"><h4>Notify the Crown 📯</h4>
           <p>Where you hear of every booking, block &amp; cancellation. Comma-separate multiple addresses; for texts try your carrier&rsquo;s gateway (Verizon: number@vtext.com). ${S.adminNotifySet?'<b>Currently on.</b> Saving replaces the address; save empty to turn off.':'<b>Currently off.</b>'}</p>
-          <div class="inline-form"><input id="admin-notify" placeholder="you@gmail.com, 5551234567@vtext.com">
+          <div class="inline-form"><input id="admin-notify" inputmode="email" autocomplete="off" placeholder="you@gmail.com">
           <button class="btn sm" data-act="saveAdminNotify">Save</button>
           <button class="btn ghost sm" data-act="testNotify">📨 Send test</button></div></div>
         <div class="setting"><h4>Door lock 🔐 (Seam × Yale)</h4>
@@ -1504,13 +1669,17 @@ function keeperView(){
             ? `<div class="inline-form"><button class="btn danger sm" data-act="seamDisconnect">Disconnect</button></div>`
             : `<div class="inline-form"><input id="seam-key" type="password" placeholder="seam_…">
                <button class="btn sm" data-act="seamConnect">🔗 Connect</button></div>`}</div>
+        <div class="setting"><h4>Help line 📞</h4>
+          <p>Who a guest calls when the keypad refuses their code. Shown in the pending-lock notice on their home screen and in the castle&rsquo;s emails. ${S.helpPhone?'<b>Currently '+esc(S.helpPhone)+'.</b>':'<b>Not set.</b>'}</p>
+          <div class="inline-form"><input id="help-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="(555) 867-5309 or “text Wes: 555-…”" value="${esc(S.helpPhone||'')}" maxlength="40" aria-label="Help line">
+          <button class="btn sm" data-act="saveHelpPhone">Save</button></div></div>
         <div class="setting"><h4>Castle address 🌐</h4>
-          <p>The public link to this site. Guest emails use it for the &ldquo;View or change this stay&rdquo; and door-lock video buttons. ${S.siteUrl?`<b>Currently:</b> ${esc(S.siteUrl)}`:'<b>Not set</b> — email buttons stay hidden until it is.'}</p>
+          <p>The public link to this site. Guest emails use it for the &ldquo;View or change this stay&rdquo; and door-lock video buttons.${S.siteUrl?'':' <b>Not set</b> — email buttons stay hidden until it is.'}</p>
           <div class="inline-form"><input id="site-url" placeholder="https://you.github.io/wes-castle" value="${esc(S.siteUrl||'')}">
           <button class="btn sm" data-act="saveSiteUrl">Save</button></div></div>
         <div class="setting"><h4>Royal ledger (backend URL)</h4>
           <p>${apiUrl()?'Connected — all devices share the same calendar.':'Not connected — running in demo mode on this device. Paste your castle backend URL (https://YOUR-PROJECT.web.app/api) to go live.'}</p>
-          <div class="inline-form"><input id="api-url-in" placeholder="https://YOUR-PROJECT.web.app/api" value="${esc(localStorage.getItem(LS_API)||'')}">
+          <div class="inline-form"><input id="api-url-in" placeholder="https://…web.app/api" value="${esc(localStorage.getItem(LS_API)||'')}">
           <button class="btn sm" data-act="saveApiUrl">Save</button></div></div>
       </div></div>`;
   }
@@ -1520,8 +1689,9 @@ function keeperView(){
 /* ---------------- render ---------------- */
 function render(){
   document.getElementById('demo-banner').style.display = apiUrl() ? 'none' : 'block';
+  document.body.classList.toggle('signed', !!ACCT || (UIS.view==='keeper' && !!sess)); // the hero tagline carries no information once inside
   const main=document.getElementById('main');
-  if(UIS.view==='keeper' && sess) main.innerHTML=keeperView();
+  if(UIS.view==='keeper' && sess){ const tp=tapeScrollSave(); main.innerHTML=keeperView(); tapeScrollRestore(tp); }
   else if(ACCT) main.innerHTML=homeView();
   else{
     // the gate holds half-typed forms: background polls must not wipe them, so only redraw when the form itself changes
@@ -1529,6 +1699,12 @@ function render(){
     if(!(f && f.dataset.form===gateKey())) main.innerHTML=gateView();
   }
   if(UIS.view==='keeper' && sess && sess.role==='admin' && !KD && !KDloading) loadKeeperDetails();
+  // the footer's account line: sign-out lives here, away from the top of the home screen (P3-4)
+  const guestHome = !!ACCT && !(UIS.view==='keeper' && sess);
+  document.getElementById('foot-links').innerHTML = `<button data-act="acctLink">👤 My stays</button>
+      <button data-act="openKeeper">🗝️ Keeper&rsquo;s Entrance</button>${guestHome?`
+      <button data-act="signOut">🚪 Leave the keep</button>`:''}`;
+  syncInstallBar(); // only a signed-in guest sees the install pointer — never the gate, never keeper mode (P2-5)
 }
 // The Crown's view of keeper PINs & notify addresses; fetched on demand and re-fetched after every save.
 async function loadKeeperDetails(){
@@ -1547,25 +1723,22 @@ const ACT = {
 
   openBook(id){
     if(UIS.view!=='keeper' && !ACCT){ ACT.needKey(); return; }
-    const now=new Date();
-    UIS.calBase=new Date(now.getFullYear(), now.getMonth(), 1);
+    UIS.calBase=calStartMonth();
     BK={roomId:id, mode:'book', start:null, end:null, name:'', email:''};
     openModal(bookModalHTML());
   },
   needKey(){ // every booking path funnels here without an account
     UIS.view='guest'; UIS.gate=UIS.gate==='reset'?'signin':UIS.gate; render();
     toast('Forge a castle key (or sign in) to book a chamber. 🗝️');
-    window.scrollTo({top:0, behavior:'smooth'});
+    scrollTop();
   },
   openBlock(id){
-    const now=new Date();
-    UIS.calBase=new Date(now.getFullYear(), now.getMonth(), 1);
+    UIS.calBase=calStartMonth();
     BK={roomId:id, mode:'block', start:null, end:null, name:''};
     openModal(bookModalHTML());
   },
   openSearch(){
-    const base = SQ.start ? fromIso(SQ.start) : new Date();
-    UIS.calBase=new Date(base.getFullYear(), base.getMonth(), 1);
+    UIS.calBase = SQ.start ? new Date(fromIso(SQ.start).getFullYear(), fromIso(SQ.start).getMonth(), 1) : calStartMonth();
     BK={roomId:null, mode:'search', start:SQ.start, end:SQ.end, name:''};
     openModal(bookModalHTML());
   },
@@ -1605,6 +1778,15 @@ const ACT = {
         else BK.end=ds;
       }
       redrawBookModal(); return;
+    }
+    if(canOfferRequest() && occupiedSet(BK.roomId,false).has(ds) && !occupiedSet(BK.roomId,true).has(ds)){
+      // a keeper's block, not another guest: this booking becomes a request, the tapped night selected
+      BK.mode='request';
+      if(BK.start && !BK.end && ds>BK.start && rangeFree(BK.roomId, BK.start, ds, true)) BK.end=ds;
+      else { BK.start=ds; BK.end=null; }
+      redrawBookModal();
+      toast('Those nights are blocked — this becomes a request the keeper can approve. 🙏');
+      return;
     }
     const isReq = reqMode();
     const occ=occupiedSet(BK.roomId, isReq);
@@ -1658,7 +1840,7 @@ const ACT = {
     render();
     if(!keeper) loadAcctStays(true);
     const pendingLock = (r.lockSync||stay.lockSync)==='pending';
-    openModal(`<button class="x" data-act="closeModal">✕</button>
+    openModal(`<button class="x" data-act="closeModal" aria-label="Close">✕</button>
       <h2>🎉 The chamber is thine!</h2>
       <div class="sub">${esc(name)} · ${rm.emoji} ${esc(rm.name)} · ${fmtFull(s)} → ${fmtFull(e)} (${n} night${n>1?'s':''})</div>
       <p style="font-size:14.5px">${keeper
@@ -1666,10 +1848,10 @@ const ACT = {
         : 'Your confirmation code — this stay now lives under <b>Thy stays</b> on your home screen, where you can change or cancel it.'}${email&&apiUrl()?` 📧 A copy is on its way to <b>${esc(email)}</b>.`:''}</p>
       <div class="conf-code">${esc(r.code)}</div>
       ${r.doorCode ? (pendingLock
-        ? `<div class="note pend"><span class="ic">⏳</span><div>Front door code <b class="mono">${esc(r.doorCode)}</b> — <b>the lock is catching up.</b> It was offline when we tried to set your code; the castle keeps retrying and will email you as soon as it works on the keypad. Wes and the keeper have been alerted.</div></div>`
+        ? `<div class="note pend"><span class="ic">⏳</span><div>Front door code <b class="mono">${esc(r.doorCode)}</b> — <b>the lock is catching up.</b> It was offline when we tried to set your code; the castle keeps retrying and will email you as soon as it works on the keypad. Wes and the keeper have been alerted.${helpLine()}</div></div>`
         : `<div class="sel-summary">🔐 Door code: <b style="font-size:18px;letter-spacing:2px">${esc(r.doorCode)}</b> — works on the keypad all day, from check-in day through checkout day.
         <div style="margin-top:8px"><button class="btn ghost sm" data-act="lockHelp">🎬 How the door lock works</button></div></div>`) : ''}
-      ${keeper?'':`<div class="mrow" style="justify-content:center">
+      ${keeper?'':`<div class="mrow pair" style="justify-content:center">
         <button class="btn ghost" data-act="addIcs" data-arg="${esc(stay.id)}">📅 Apple / Outlook</button>
         <button class="btn ghost" data-act="addGcal" data-arg="${esc(stay.id)}">📆 Google Calendar</button>
       </div>`}
@@ -1707,7 +1889,7 @@ const ACT = {
     ACCT_STAYS=(ACCT_STAYS||[]).filter(x=>x.id!==stay.id).concat(stay);
     render();
     loadAcctStays(true);
-    openModal(`<button class="x" data-act="closeModal">✕</button>
+    openModal(`<button class="x" data-act="closeModal" aria-label="Close">✕</button>
       <h2>🙏 Thy request is with the Crown!</h2>
       <div class="sub">${esc(name)} · ${rm.emoji} ${esc(rm.name)} · ${fmtFull(s)} → ${fmtFull(e)} (${n} night${n>1?'s':''})</div>
       <p style="font-size:14.5px">The Crown and the chamber&rsquo;s keeper have been alerted. ${apiUrl()?`Word of their verdict flies to <b>${esc(email)}</b>.`:'Check back under &ldquo;Thy stays&rdquo; for the verdict.'}</p>
@@ -1736,31 +1918,52 @@ const ACT = {
     closeModal(); render(); toast('Dates released — the rest of the block stands. ✂️');
     refresh(true);
   },
-  async approveReq(id){
+  // keeper verdicts & releases confirm in a styled modal (never the browser's confirm() sheet)
+  confirmKeeper({title, b, body, verb, act, danger}){
+    const rm=room(b.roomId)||{};
+    openModal(`<button class="x" data-act="closeModal" aria-label="Close">✕</button>
+      <h2>${title}</h2>
+      <div class="sub">${rm.emoji||'🏰'} ${esc(rm.name||b.roomId)} · <b>${esc(b.guestName)}</b> · ${fmtFull(b.start)} → ${fmtFull(b.end)}</div>
+      <p style="font-size:14.5px">${body}</p>
+      <div class="mrow">
+        <button class="btn ghost" data-act="closeModal">Keep it</button>
+        <button class="btn ${danger?'danger':''}" data-act="${act}" data-arg="${esc(b.id)}">${verb}</button>
+      </div>`);
+  },
+  approveReq(id){
+    const b=S.bookings.find(x=>x.id===id); if(!b) return;
+    ACT.confirmKeeper({title:'✅ Approve this request?', b, act:'doApproveReq', verb:'Yes, approve it',
+      body:'The guest is booked and the block parted around them'+(S.seam&&S.seam.set?', and a door code is issued':'')+'. They are told the good news.'});
+  },
+  async doApproveReq(id){
     const b=S.bookings.find(x=>x.id===id);
-    const done=pending('✅…');
+    const done=pending('⏳ Approving…');
     const r=await api('approveRequest',{pin:sess.pin, bookingId:id});
     if(!r.ok){ done(); toast(/Unknown decree/.test(r.error||'')
       ? 'The castle’s backend is out of date — redeploy it (see SETUP.md).'
       : r.error, true); return; }
     if(b){ b.type='guest'; carveLocalBlocks(b.roomId, b.start, b.end); }
-    render(); toast('Approved — the guest is booked and the block parted around them. ✅');
+    closeModal(); render(); toast('Approved — the guest is booked and the block parted around them. ✅');
     refresh(true);
   },
-  async denyReq(id){
-    if(!confirm('Deny this request? The guest will be told the dates remain unavailable.')) return;
-    const done=pending('❌…');
+  denyReq(id){
+    const b=S.bookings.find(x=>x.id===id); if(!b) return;
+    ACT.confirmKeeper({title:'❌ Deny this request?', b, act:'doDenyReq', verb:'Yes, deny it', danger:true,
+      body:'The guest is told the dates remain unavailable. The block stays as it is.'});
+  },
+  async doDenyReq(id){
+    const done=pending('⏳ Denying…');
     const r=await api('denyRequest',{pin:sess.pin, bookingId:id});
     if(!r.ok){ done(); toast(/Unknown decree/.test(r.error||'')
       ? 'The castle’s backend is out of date — redeploy it (see SETUP.md).'
       : r.error, true); return; }
     S.bookings=S.bookings.filter(x=>x.id!==id);
-    render(); toast('Request denied. The raven departs with the sad news.');
+    closeModal(); render(); toast('Request denied. The raven departs with the sad news.');
     refresh(true);
   },
 
   lockHelp(){
-    openModal(`<button class="x" data-act="closeModal">✕</button>
+    openModal(`<button class="x" data-act="closeModal" aria-label="Close">✕</button>
       <h2>🔐 How the door lock works</h2>
       <div class="sub">A ten-second tour of the front door keypad — it loops, watch it twice.</div>
       <div class="lockdemo">
@@ -1800,37 +2003,41 @@ const ACT = {
     const phoneEl=q('username'), raw=phoneEl?phoneEl.value:'';
     const phone=normalizePhone(raw);
     const outdated = r => /Unknown decree|does not recognize that PIN/.test(r.error||'') ? 'The castle’s backend is out of date — redeploy it (see SETUP.md).' : r.error;
+    clearFieldErrs(f);
+    const fail=(el,msg)=>{ fieldErr(el,msg); }; // the message lands under the field (and in the toast) — P2-9
+    // the ledger's own complaint goes under the field it is about
+    const serverFail=(r,fallbackEl)=>{ const msg=outdated(r)||'Something went wrong.'; const el=/number|phone/i.test(msg)?phoneEl:/email/i.test(msg)?q('email'):/characters|password|key does not fit/i.test(msg)?q('password'):/code/i.test(msg)?q('one-time-code'):/name/i.test(msg)?q('name'):null; fieldErr(el||fallbackEl, msg); };
     if(kind==='signup'){
       const name=q('name').value.trim(), email=q('email').value.trim(), password=q('password').value;
-      if(!name||name.length>80){ toast('Tell us your name.', true); q('name').focus(); return; }
-      if(!phone){ toast('Enter a mobile number like (555) 123-4567.', true); phoneEl.focus(); return; }
-      if(!email.includes('@')){ toast('Enter the email where confirmations should go.', true); q('email').focus(); return; }
-      if(password.length<8){ toast('Use at least 8 characters — your iPhone can suggest one.', true); q('password').focus(); return; }
+      if(!name||name.length>80){ fail(q('name'),'Tell us your name.'); return; }
+      if(!phone){ fail(phoneEl,'Enter a mobile number like (555) 123-4567.'); return; }
+      if(!email.includes('@')){ fail(q('email'),'Enter the email where confirmations should go.'); return; }
+      if(password.length<8){ fail(q('password'),'Use at least 8 characters — your iPhone can suggest one.'); return; }
       phoneEl.value=phone; UIS.gatePhone=phone; UIS.gateName=name; UIS.gateEmail=email; // canonical username for Apple Passwords
       const done=pending('⏳ Forging…');
       const r=await api('signup',{name, phone, email, password});
-      if(!r.ok){ done(); toast(outdated(r), true); if(/Sign in instead/.test(r.error||'')){ ACT.gateMode('signin'); } return; }
+      if(!r.ok){ done(); if(/Sign in instead/.test(r.error||'')){ toast(outdated(r), true); ACT.gateMode('signin'); } else serverFail(r, phoneEl); return; }
       acctIn(r, 'Thy castle key is forged! 🗝️');
       return;
     }
     if(kind==='signin'){
       const password=q('password').value;
-      if(!phone){ toast('Enter a mobile number like (555) 123-4567.', true); phoneEl.focus(); return; }
-      if(!password){ toast('Enter thy password, if it please thee.', true); q('password').focus(); return; }
+      if(!phone){ fail(phoneEl,'Enter a mobile number like (555) 123-4567.'); return; }
+      if(!password){ fail(q('password'),'Enter thy password, if it please thee.'); return; }
       phoneEl.value=phone; UIS.gatePhone=phone;
       const done=pending('⏳ Unlocking…');
       const r=await api('signin',{phone, password});
-      if(!r.ok){ done(); toast(outdated(r), true); return; }
+      if(!r.ok){ done(); serverFail(r, q('password')); return; }
       acctIn(r, 'The gate opens — welcome back! 🗝️');
       return;
     }
     if(kind==='reset1'){
-      if(!phone){ toast('Enter a mobile number like (555) 123-4567.', true); phoneEl.focus(); return; }
+      if(!phone){ fail(phoneEl,'Enter a mobile number like (555) 123-4567.'); return; }
       phoneEl.value=phone; UIS.gatePhone=phone;
       const done=pending('🐦 Flying…');
       const r=await api('resetStart',{phone});
       done();
-      if(!r.ok){ toast(outdated(r), true); return; }
+      if(!r.ok){ serverFail(r, phoneEl); return; }
       UIS.resetSentTo=r.sentTo||null; UIS.gateStep=2;
       document.getElementById('main').innerHTML=gateView();
       toast(r.demoCode ? 'Demo raven whispers: thy code is '+r.demoCode
@@ -1841,25 +2048,46 @@ const ACT = {
     }
     if(kind==='reset2'){
       const code=q('one-time-code').value.trim(), password=q('password').value;
-      if(!phone){ toast('Enter a mobile number like (555) 123-4567.', true); phoneEl.focus(); return; }
-      if(!/^\d{6}$/.test(code)){ toast('Enter the 6-digit code from the email.', true); q('one-time-code').focus(); return; }
-      if(password.length<8){ toast('Use at least 8 characters — your iPhone can suggest one.', true); q('password').focus(); return; }
+      if(!phone){ fail(phoneEl,'Enter a mobile number like (555) 123-4567.'); return; }
+      if(!/^\d{6}$/.test(code)){ fail(q('one-time-code'),'Enter the 6-digit code from the email.'); return; }
+      if(password.length<8){ fail(q('password'),'Use at least 8 characters — your iPhone can suggest one.'); return; }
       phoneEl.value=phone; UIS.gatePhone=phone;
       const done=pending('⏳…');
       const r=await api('resetFinish',{phone, code, password});
-      if(!r.ok){ done(); toast(outdated(r), true); return; }
+      if(!r.ok){ done(); serverFail(r, q('one-time-code')); return; }
       acctIn(r, 'New password set — the gate opens. 🗝️');
     }
   },
+  // signing out asks first — the button used to sit at the top of the home screen and fire instantly (P3-4)
   signOut(){
+    if(!ACCT) return;
+    openModal(`<button class="x" data-act="closeModal" aria-label="Close">✕</button>
+      <h2>🚪 Leave the keep?</h2>
+      <div class="sub">Signed in as ${esc(ACCT.phoneDisplay||formatPhone(ACCT.phone))}</div>
+      <p style="font-size:14.5px">Thy stays remain safe in the ledger. To return you’ll sign in with your mobile number and password.</p>
+      <div class="mrow">
+        <button class="btn ghost" data-act="closeModal">Stay</button>
+        <button class="btn" data-act="doSignOut">Yes, sign out</button>
+      </div>`);
+  },
+  doSignOut(){
     dropAcct(); UIS.gate='signin'; UIS.gateStep=1;
     closeModal(); render(); toast('Signed out. Thy stays remain safe in the ledger.');
-    window.scrollTo({top:0, behavior:'smooth'});
+    scrollTop();
   },
   acctLink(){
     UIS.view='guest';
     if(!ACCT){ UIS.gate='signin'; UIS.gateStep=1; }
-    render(); window.scrollTo({top:0, behavior:'smooth'});
+    render(); scrollTop();
+  },
+  // the stay card's "leave early" shortcut: the Change-stay modal with checkout already set to today (P3-3)
+  checkoutToday(id){
+    ACT.openEditStay(id);
+    if(!BK || !BK.guest || !BK.locked) return;
+    const t=castleToday();
+    if(t<=BK.start){ toast('You arrived today — the earliest checkout is tomorrow.', true); return; }
+    BK.end=t; UIS.calBase=new Date(fromIso(t).getFullYear(), fromIso(t).getMonth(), 1);
+    redrawBookModal();
   },
 
   /* ----- thy stays: change / cancel / calendar ----- */
@@ -1870,10 +2098,10 @@ const ACT = {
   },
   calMenu(id){
     const st=stayById(id); if(!st){ toast('Reservation details not found.', true); return; }
-    openModal(`<button class="x" data-act="closeModal">✕</button>
+    openModal(`<button class="x" data-act="closeModal" aria-label="Close">✕</button>
       <h2>📅 Add to thy calendar</h2>
       <div class="sub">${esc(st.roomName||(room(st.roomId)||{}).name||st.roomId)} · ${fmtFull(st.start)} → ${fmtFull(st.end)}</div>
-      <div class="mrow" style="justify-content:center">
+      <div class="mrow pair" style="justify-content:center">
         <button class="btn ghost" data-act="addIcs" data-arg="${esc(st.id)}">📅 Apple / Outlook</button>
         <button class="btn ghost" data-act="addGcal" data-arg="${esc(st.id)}">📆 Google Calendar</button>
       </div>
@@ -1883,7 +2111,7 @@ const ACT = {
     const st=stayById(id); if(!st) return;
     if(st.status==='past'){ toast("Past stays can't change.", true); return; }
     const t=castleToday(), locked=st.status==='active';
-    const anchor = locked ? t : st.start;
+    const anchor = locked ? st.end : st.start; // checked in: open on the month that holds the current checkout (P2-7)
     const d0=fromIso(anchor);
     UIS.calBase=new Date(d0.getFullYear(), d0.getMonth(), 1);
     BK={guest:true, mode:'edit', bookingId:st.id, stay:st, type:st.type, locked,
@@ -1935,7 +2163,7 @@ const ACT = {
     if(st.status==='past'){ toast("Past stays can't be cancelled.", true); return; }
     const isReq=st.status==='request';
     const name=st.roomName||(room(st.roomId)||{}).name||st.roomId, emoji=st.roomEmoji||(room(st.roomId)||{}).emoji||'🏰';
-    openModal(`<button class="x" data-act="closeModal">✕</button>
+    openModal(`<button class="x" data-act="closeModal" aria-label="Close">✕</button>
       <h2>${isReq?'🙏 Withdraw this request?':'Cancel this stay?'}</h2>
       <div class="sub">${emoji} ${esc(name)} · ${fmtFull(st.start)} → ${fmtFull(st.end)} · code ${esc(st.code)}</div>
       <p style="font-size:14.5px">${isReq
@@ -1979,18 +2207,17 @@ const ACT = {
 
   openKeeper(){
     if(sess){ UIS.view='keeper'; render(); return; }
-    openModal(`<button class="x" data-act="closeModal">✕</button>
+    openModal(`<button class="x" data-act="closeModal" aria-label="Close">✕</button>
+      <form data-form="keeper" novalidate>
       <h2>🗝️ Keeper&rsquo;s Entrance</h2>
       <div class="sub">Admins and chamber keepers only. Guests, kindly use the front gate.</div>
-      <div class="field"><label>PIN</label>
-        <input id="keeper-pin" type="password" placeholder="Speak, friend, and enter"></div>
+      <div class="field"><label for="keeper-pin">PIN</label>
+        <input id="keeper-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" enterkeyhint="go" placeholder="Speak, friend, and enter"></div>
       <div class="mrow">
-        <button class="btn ghost" data-act="closeModal">Retreat</button>
-        <button class="btn" data-act="doLogin">Enter the keep</button>
-      </div>`);
-    const el=document.getElementById('keeper-pin');
-    el.focus();
-    el.addEventListener('keydown',e=>{ if(e.key==='Enter') ACT.doLogin(); });
+        <button class="btn ghost" type="button" data-act="closeModal">Retreat</button>
+        <button class="btn" type="submit">Enter the keep</button>
+      </div></form>`);
+    document.getElementById('keeper-pin').focus();
   },
   async doLogin(){
     const pin=document.getElementById('keeper-pin').value.trim();
@@ -2001,7 +2228,7 @@ const ACT = {
     if(!r.ok){ toast(r.error, true); return; }
     sess={pin, role:r.role, name:r.name, rooms:r.rooms};
     sessionStorage.setItem(SS_SESS, JSON.stringify(sess));
-    closeModal(); UIS.view='keeper'; render();
+    closeModal(); UIS.view='keeper'; hideInstallBar(); render();
     toast(r.role==='admin' ? 'Welcome back, Your Majesty. 👑' : `The keys are yours, ${r.name}. 🗝️`);
   },
   logout(){
@@ -2009,14 +2236,17 @@ const ACT = {
     UIS.view='guest'; render();
   },
 
-  async unbook(id){
-    const b=S.bookings.find(x=>x.id===id);
-    if(!confirm(`Release "${b?b.guestName:''}" (${b?fmt(b.start)+' → '+fmt(b.end):''})? The dates become bookable again.`)) return;
+  unbook(id){
+    const b=S.bookings.find(x=>x.id===id); if(!b) return;
+    ACT.confirmKeeper({title:b.type==='block'?'✂️ Release this block?':'Release this stay?', b, act:'doUnbook', verb:'Yes, release it', danger:true,
+      body:b.type==='block' ? 'The nights become bookable for guests again.' : 'The guest&rsquo;s reservation is cancelled and the nights become bookable again. This cannot be undone.'});
+  },
+  async doUnbook(id){
     const done=pending('⏳ Releasing…');
     const r=await api('unbook',{pin:sess.pin, bookingId:id});
     if(!r.ok){ done(); toast(r.error, true); return; }
     S.bookings=S.bookings.filter(x=>x.id!==id);
-    render();
+    closeModal(); render();
     toast('Released. The chamber is free once more.');
     refresh(true);
   },
@@ -2024,6 +2254,24 @@ const ACT = {
     if(dir==='0'){ const n=new Date(); UIS.kcalBase=new Date(n.getFullYear(), n.getMonth(), 1); }
     else UIS.kcalBase=new Date(UIS.kcalBase.getFullYear(), UIS.kcalBase.getMonth()+Number(dir), 1);
     render();
+  },
+  // a day with several stays stacked: list them, each with its own Edit (P2-3)
+  tapePick(arg){
+    const [ds, idList]=arg.split('|');
+    const items=(idList||'').split(',').map(id=>S.bookings.find(b=>b.id===id)).filter(Boolean);
+    if(!items.length) return;
+    const rm=room(items[0].roomId)||{};
+    openModal(`<button class="x" data-act="closeModal" aria-label="Close">✕</button>
+      <h2>${rm.emoji||'🏰'} ${esc(rm.name||items[0].roomId)}</h2>
+      <div class="sub">${fmtFull(ds)} · ${items.length} stays share this night — pick one to edit.</div>
+      <div class="bk-list">${items.map(b=>`
+        <div class="bk-row" ${b.type==='request'?'style="border-color:#ecd9a8;background:#fffaf0"':''}>
+          <span class="badge ${b.type}">${b.type==='guest'?'GUEST':b.type==='block'?'BLOCK':'🙏 REQUEST'}</span>
+          <span class="name">${esc(b.guestName)}</span>
+          <span class="dates">${fmt(b.start)} → ${fmt(b.end)} · ${nightsBetween(b.start,b.end)}n</span>
+          <button class="btn ghost sm" data-act="openEdit" data-arg="${esc(b.id)}">✏️ Edit</button>
+        </div>`).join('')}</div>
+      <div class="mrow"><button class="btn ghost" data-act="closeModal">Never mind</button></div>`);
   },
   calDayBook(arg){
     const [roomId, ds]=arg.split('|');
@@ -2143,6 +2391,18 @@ const ACT = {
     }
     toast('Test sent to '+r.sent+' — check thy inbox (or phone). 📨');
   },
+  async saveHelpPhone(){
+    const v=document.getElementById('help-phone').value.trim();
+    const done=pending('⏳…');
+    const r=await api('setHelpPhone',{pin:sess.pin, value:v});
+    done();
+    if(!r.ok){ toast(/Unknown decree/.test(r.error||'')
+      ? 'The castle’s backend is out of date — redeploy it (see SETUP.md).'
+      : r.error, true); return; }
+    S.helpPhone=String(r.helpPhone!==undefined?r.helpPhone:v); render();
+    toast(S.helpPhone?'Help line proclaimed — guests with a stuck door code will see it. 📞':'Help line cleared.');
+    refresh(true);
+  },
   async saveSiteUrl(){
     const v=document.getElementById('site-url').value.trim();
     if(v && !/^https?:\/\//.test(v)){ toast('The castle address should start with https://', true); return; }
@@ -2167,7 +2427,7 @@ const ACT = {
       : r.error, true); return; }
     if(r.choose){ // more than one lock — let the Crown pick
       window._seamKey=key;
-      openModal(`<button class="x" data-act="closeModal">✕</button>
+      openModal(`<button class="x" data-act="closeModal" aria-label="Close">✕</button>
         <h2>🔐 Which door shall guests open?</h2>
         <div class="sub">Seam found ${r.choose.length} locks on thy account.</div>
         <div class="bk-list">${r.choose.map(l=>`
@@ -2185,14 +2445,22 @@ const ACT = {
     toast(`The castle now commands ${r.lockName}. Door codes flow automatically. 🔐`);
     refresh(true);
   },
-  async seamDisconnect(){
-    if(!confirm('Disconnect the door lock? Existing codes stay on the lock; new bookings will no longer get codes.')) return;
+  seamDisconnect(){
+    openModal(`<button class="x" data-act="closeModal" aria-label="Close">✕</button>
+      <h2>🔐 Disconnect the door lock?</h2>
+      <p style="font-size:14.5px;margin-top:8px">Existing codes stay on the lock; new bookings will no longer get door codes until it is reconnected.</p>
+      <div class="mrow">
+        <button class="btn ghost" data-act="closeModal">Keep it</button>
+        <button class="btn danger" data-act="doSeamDisconnect">Yes, disconnect</button>
+      </div>`);
+  },
+  async doSeamDisconnect(){
     const done=pending('⏳…');
     const r=await api('seamConnect',{pin:sess.pin, key:''});
     done();
     if(!r.ok){ toast(r.error, true); return; }
     S.seam={set:false, lockName:''};
-    render(); toast('Lock disconnected. The castle returns to metal keys.'+(r.liveCodes ? ` ${r.liveCodes} door code${r.liveCodes>1?'s':''} remain on the lock and can only be revoked or moved once Seam is reconnected.` : ''));
+    closeModal(); render(); toast('Lock disconnected. The castle returns to metal keys.'+(r.liveCodes ? ` ${r.liveCodes} door code${r.liveCodes>1?'s':''} remain on the lock and can only be revoked or moved once Seam is reconnected.` : ''));
   },
   saveApiUrl(){
     const u=document.getElementById('api-url-in').value.trim();
@@ -2216,8 +2484,12 @@ let deferredInstall=null;
 function isStandalone(){ return matchMedia('(display-mode: standalone)').matches || navigator.standalone===true; }
 function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1); }
 function installSnoozed(){ return Date.now() - (+localStorage.getItem(LS_INSTALL)||0) < 7*864e5; }
+function isIOSOtherBrowser(){ return /CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent); } // Chrome/Firefox/Edge/Opera on iOS: no Share bar at the bottom
 function showInstallBar(){
-  if(isStandalone() || installSnoozed() || document.getElementById('install-bar')) return;
+  if(!ACCT || (sess && UIS.view==='keeper')) return;  // only a signed-in guest on the home screen (P2-5)
+  if(isStandalone() || installSnoozed()) return;
+  const existing=document.getElementById('install-bar');
+  if(existing){ if(!existing._hiding) return; existing.remove(); }
   if(!/^https?:$/.test(location.protocol)) return;
   const ios = isIOS() && !deferredInstall;
   if(!deferredInstall && !ios) return; // browser offers no install path — stay quiet
@@ -2226,18 +2498,27 @@ function showInstallBar(){
   bar.id='install-bar';
   bar.innerHTML = ios
     ? `<span class="ib-icon">🏰</span>
-       <div class="ib-txt"><b>Add Wes&rsquo;s Castle to thy home screen</b>
-       <span class="ib-sub">Tap <b>Share</b> ${shareSvg} below, then <b>&ldquo;Add to Home Screen&rdquo;</b></span></div>
-       <button class="ib-x" data-act="installDismiss">✕</button>`
+       <div class="ib-txt"><b>Add to Home Screen</b>
+       <span class="ib-sub"> · ${isIOSOtherBrowser()
+         ? 'open the <b>⋯</b> menu<span class="ib-more"> (or Share), then <b>&ldquo;Add to Home Screen&rdquo;</b></span>'
+         : `tap <b>Share</b> ${shareSvg}<span class="ib-more"> below, then <b>&ldquo;Add to Home Screen&rdquo;</b></span>`}</span></div>
+       <button class="ib-x" data-act="installDismiss" aria-label="Dismiss">✕</button>`
     : `<span class="ib-icon">🏰</span>
-       <div class="ib-txt"><b>Get the Wes&rsquo;s Castle app</b>
-       <span class="ib-sub">Free, instant, always the live calendar.</span></div>
+       <div class="ib-txt"><b>Get the castle app</b>
+       <span class="ib-sub ib-more"> · free, always the live calendar</span></div>
        <button class="btn gold sm" data-act="installGo">⬇️ Install</button>
-       <button class="ib-x" data-act="installDismiss">✕</button>`;
+       <button class="ib-x" data-act="installDismiss" aria-label="Dismiss">✕</button>`;
   document.body.appendChild(bar);
+  document.body.style.setProperty('--ib-h', (bar.offsetHeight+14)+'px');
+  document.body.style.paddingBottom='calc('+(bar.offsetHeight+28)+'px + env(safe-area-inset-bottom))'; // nothing sits under it (P2-5)
+  document.body.classList.add('has-install-bar');
   requestAnimationFrame(()=>requestAnimationFrame(()=>bar.classList.add('show')));
 }
-function hideInstallBar(){ const b=document.getElementById('install-bar'); if(b){ b.classList.remove('show'); setTimeout(()=>b.remove(), 400); } }
+function hideInstallBar(){
+  document.body.classList.remove('has-install-bar'); document.body.style.paddingBottom=''; document.body.style.removeProperty('--ib-h'); // toast sits at the bottom again
+  const b=document.getElementById('install-bar'); if(b && !b._hiding){ b._hiding=true; b.classList.remove('show'); setTimeout(()=>b.remove(), 400); }
+}
+function syncInstallBar(){ if(ACCT && !(sess && UIS.view==='keeper')) showInstallBar(); else hideInstallBar(); }
 window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall=e; showInstallBar(); });
 window.addEventListener('appinstalled', ()=>{ deferredInstall=null; hideInstallBar(); toast('The castle now lives on thy home screen! 🏰'); });
 ACT.installGo = async function(){
@@ -2252,12 +2533,29 @@ ACT.installDismiss = function(){
   hideInstallBar();
 };
 
+/* ---------------- inline field errors on the gate forms (P2-9) ---------------- */
+function fieldErr(el, msg){
+  toast(msg, true); // still announced at the bottom — the inline note is the primary cue
+  if(!el) return;
+  el.setAttribute('aria-invalid','true');
+  const f=el.closest('.field')||el.parentElement;
+  let e=f.querySelector('.ferr');
+  if(!e){ e=document.createElement('div'); e.className='ferr'; e.setAttribute('role','alert'); el.insertAdjacentElement('afterend', e); }
+  e.textContent=msg; el.setAttribute('aria-describedby', e.id || (e.id='ferr-'+(el.id||Math.random().toString(36).slice(2))));
+  el.scrollIntoView({block:'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+  el.focus({preventScroll:true});
+}
+function clearFieldErr(el){ el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); const f=el.closest('.field')||el.parentElement; f.querySelectorAll('.ferr').forEach(x=>x.remove()); }
+function clearFieldErrs(f){ f.querySelectorAll('[aria-invalid]').forEach(clearFieldErr); f.querySelectorAll('.ferr').forEach(x=>x.remove()); }
+document.addEventListener('input', e=>{ const el=e.target; if(el.matches && el.matches('input[aria-invalid="true"]')) clearFieldErr(el); });
+
 /* the gate's real <form>s submit here (Enter key, Apple Passwords autofill, the button) */
 document.addEventListener('submit', e=>{
   const f=e.target.closest('form[data-form]');
   if(!f) return;
   e.preventDefault();
   ACT._el=f.querySelector('button[type="submit"]');
+  if(f.dataset.form==='keeper'){ ACT.doLogin(); return; } // the Keeper's Entrance PIN form
   ACT.gateSubmit(f.dataset.form, f);
 });
 

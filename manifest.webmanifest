@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "Wes's Castle",
   "short_name": "Wes's Castle",
   "description": "Book thy chamber — reservations for the six legendary bedrooms of Wes's Castle.",
@@ -8,7 +9,7 @@
   "background_color": "#f6f1e6",
   "theme_color": "#4c2a85",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
