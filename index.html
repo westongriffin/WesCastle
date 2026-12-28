@@ -211,21 +211,20 @@ table.owners input{padding:7px 9px;border:1.5px solid var(--line);border-radius:
 .ld-lockwrap{position:relative;width:70px;height:64px;margin:0 auto}
 .ld-cap{color:#cfc3e8;font-size:13px;margin-top:10px;min-height:38px;position:relative;width:170px}
 .ld-cap span{position:absolute;inset:0;opacity:0}
-/* 10s looping timeline: wake → 6 key presses → ✓ → unlock … then ✓ → lock */
+/* 10s looping timeline: wake → 4 key presses → ✓ → unlock … then ✓ → lock */
 @keyframes ldPress{0%,100%{background:#3a2d55;color:#cfc3e8;transform:none}50%{background:var(--gold);color:#241b33;transform:scale(.92)}}
 @keyframes ldPressOk{0%,100%{background:#3a2d55;color:#7fd49b;transform:none}50%{background:#2e7d4f;color:#fff;transform:scale(.92)}}
 .ld-k[data-seq]{animation:ldPress 10s infinite}
 .ld-k[data-seq="1"]{animation-delay:.8s}.ld-k[data-seq="2"]{animation-delay:1.4s}
 .ld-k[data-seq="3"]{animation-delay:2.0s}.ld-k[data-seq="4"]{animation-delay:2.6s}
-.ld-k[data-seq="5"]{animation-delay:3.2s}.ld-k[data-seq="6"]{animation-delay:3.8s}
-.ld-k.ok{animation:ldPressOk 10s infinite;animation-delay:4.6s}
-@keyframes ldClosed{0%,46%{opacity:1}50%,88%{opacity:0}92%,100%{opacity:1}}
-@keyframes ldOpen{0%,46%{opacity:0}50%,88%{opacity:1}92%,100%{opacity:0}}
+.ld-k.ok{animation:ldPressOk 10s infinite;animation-delay:3.4s}
+@keyframes ldClosed{0%,36%{opacity:1}40%,88%{opacity:0}92%,100%{opacity:1}}
+@keyframes ldOpen{0%,36%{opacity:0}40%,88%{opacity:1}92%,100%{opacity:0}}
 .ld-lock .closed{animation:ldClosed 10s infinite}
 .ld-lock .open{animation:ldOpen 10s infinite}
-@keyframes ldCap1{0%,44%{opacity:1}48%,100%{opacity:0}}
-@keyframes ldCap2{0%,46%{opacity:0}50%,72%{opacity:1}76%,100%{opacity:0}}
-@keyframes ldCap3{0%,74%{opacity:0}78%,96%{opacity:1}100%{opacity:0}}
+@keyframes ldCap1{0%,34%{opacity:1}38%,100%{opacity:0}}
+@keyframes ldCap2{0%,36%{opacity:0}40%,64%{opacity:1}68%,100%{opacity:0}}
+@keyframes ldCap3{0%,66%{opacity:0}70%,96%{opacity:1}100%{opacity:0}}
 .ld-cap .c1{animation:ldCap1 10s infinite}
 .ld-cap .c2{animation:ldCap2 10s infinite}
 .ld-cap .c3{animation:ldCap3 10s infinite}
@@ -511,6 +510,26 @@ function formatPhone(e164){
   return s;
 }
 
+/* Confirmation codes: new stays use WCXXXX (WC + 4 digits, no hyphen).
+   Legacy stays may still carry WC-XXXXXX. Display, calendar export, edit,
+   and cancel always use the stored code as-is so both formats keep working. */
+function newConfirmDigits(code){
+  const m=String(code||'').trim().toUpperCase().match(/^WC(\d{4})$/);
+  return m ? m[1] : '';
+}
+function confirmCodeNote(code, doorCode){
+  const digits=newConfirmDigits(code);
+  if(!digits) return '';
+  if(doorCode && String(doorCode)!==digits) return '';
+  return 'New stays use WC plus 4 digits. Those 4 digits are the front door PIN.';
+}
+function doorCodeKind(pin){
+  const s=String(pin||'');
+  if(/^\d{4}$/.test(s)) return '4-digit';
+  if(/^\d{6}$/.test(s)) return '6-digit';
+  return '';
+}
+
 const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])$/;
 function apiUrl(){
   const saved = (localStorage.getItem(LS_API) || '').trim();
@@ -542,7 +561,7 @@ const Local = {
             bookings: [] };
       // a couple of seed reservations so the calendar isn't lonely
       const t=todayIso();
-      d.bookings.push({id:'b1', roomId:'west', type:'guest', guestName:'Uncle Gary', start:addDays(t,3), end:addDays(t,6), code:'WC-DEMO', createdBy:'guest', createdAt:t, guestId:'', claimPhone:'', guestEmail:'', rev:1});
+      d.bookings.push({id:'b1', roomId:'west', type:'guest', guestName:'Uncle Gary', start:addDays(t,3), end:addDays(t,6), code:'WC-LEGACY', createdBy:'guest', createdAt:t, guestId:'', claimPhone:'', guestEmail:'', rev:1, doorCode:'654321'});
       d.bookings.push({id:'b2', roomId:'dungeon', type:'block', guestName:'Sealed for repairs (allegedly)', start:addDays(t,1), end:addDays(t,4), code:'', createdBy:'admin', createdAt:t});
       localStorage.setItem(LS_STATE, JSON.stringify(d));
     }
@@ -606,7 +625,18 @@ const Local = {
     const st=this.status(b,todayIso());
     return {id:b.id, code:b.code, roomId:b.roomId, roomName:rm.name||b.roomId, roomEmoji:rm.emoji||'🏰', type:b.type,
       guestName:b.guestName, start:b.start, end:b.end, nights:nightsBetween(b.start,b.end), rev:b.rev||1,
-      doorCode:'', lockSync:'none', lockWant:null, status:st};
+      doorCode:b.doorCode||'', lockSync:'none', lockWant:null, status:st};
+  },
+  mintStayCodes(d, withPin){
+    // Demo bookings mint WCXXXX + a matching 4-digit PIN, unique among stays already on this device.
+    for(let n=0;n<80;n++){
+      const pin=String(1000+Math.floor(Math.random()*9000));
+      const code='WC'+pin;
+      const taken=d.bookings.some(b=>String(b.code||'').toUpperCase()===code || String(b.doorCode||'')===pin);
+      if(!taken) return {code, doorCode:withPin?pin:''};
+    }
+    const pin=String(1000+(Date.now()%9000));
+    return {code:'WC'+pin, doorCode:withPin?pin:''};
   },
   handle(action,p){
     const d=this.db();
@@ -694,13 +724,15 @@ const Local = {
       if(this.bookConflict(d,room,p.start,p.end,null,isReq)) return {ok:false,error:
         isReq ? 'Other guests already hold those nights — a request cannot help there.'
         : (room.capacity||1)>1 ? 'The chamber is full for part of that range.' : 'Alas — someone claimed those nights first.'};
-      const code='WC-'+Math.random().toString(36).slice(2,6).toUpperCase();
+      const minted=this.mintStayCodes(d, !isReq);
+      const code=minted.code;
       const b={id:'b'+Date.now(), roomId:p.roomId, type:isReq?'request':'guest', guestName, start:p.start, end:p.end, code,
         createdBy:g?'guest':'keeper', createdAt:todayIso(), guestEmail, guestId, guestPhone:guestId, claimPhone:'', rev:1,
-        editedBy:'', editedAt:'', lockSync:'none', lockWant:null, lockTries:0, lockError:'', lockNotify:false};
+        editedBy:'', editedAt:'', lockSync:'none', lockWant:null, lockTries:0, lockError:'', lockNotify:false,
+        doorCode:minted.doorCode};
       d.bookings.push(b);
       this.save(d);
-      return {ok:true, code, id:b.id, lockSync:'none', pending:isReq||undefined, stay:this.stayOut(d,b)};
+      return {ok:true, code, doorCode:b.doorCode||undefined, id:b.id, lockSync:'none', pending:isReq||undefined, stay:this.stayOut(d,b)};
     }
     if(action==='cancelStay'){
       const g=this.guestByToken(d,p.token);
@@ -772,6 +804,10 @@ const Local = {
       if(this.bookConflict(d,rm,b.start,b.end,b.id,true))
         return {ok:false,error:'Other guests now hold those nights — the request cannot be approved as-is.'};
       b.type='guest';
+      if(!b.doorCode){
+        const digits=newConfirmDigits(b.code);
+        b.doorCode=digits || this.mintStayCodes(d, true).doorCode;
+      }
       this.carve(d,b.roomId,b.start,b.end);
       this.save(d); return {ok:true};
     }
@@ -1083,15 +1119,16 @@ function stayCardHTML(s){
   const chip = isReq ? `<span class="chip req">⏳ Awaiting approval</span>`
     : active ? `<span class="chip in">Checked in</span>`
     : `<span class="chip up">${inDaysLabel(s.start)}</span>`;
+  const pinKind=doorCodeKind(s.doorCode);
   const codeBox = !isReq && s.doorCode ? `<div class="dcode"><span style="font-size:20px">🔐</span><div><b>${esc(s.doorCode)}</b>
       <small>${s.lockSync==='pending' ? 'Front door code · the lock is still catching up (see below)'
-        : active ? 'Front door code · works until midnight '+fmtFull(s.end)
-        : 'Front door code · works '+fmtFull(s.start)+' through '+fmtFull(s.end)}</small></div></div>` : '';
+        : active ? (pinKind?pinKind+' ':'')+'front door code · works until midnight '+fmtFull(s.end)
+        : (pinKind?pinKind+' ':'')+'front door code · works '+fmtFull(s.start)+' through '+fmtFull(s.end)}</small></div></div>` : '';
   const pendingBox = !isReq && s.lockSync==='pending' ? `<div class="note pend"><span class="ic">⏳</span><div>
       <b>One thing is still pending: the front door lock.</b> It was offline when we tried to set your code for these dates. We keep retrying and will email you as soon as it’s done. Wes and the keeper have been alerted.${helpLine()}</div></div>` : '';
   const today=castleToday();
   const actions = isReq ? `
-      <p>These dates are blocked, so this is a request. The chamber’s keeper will approve or decline and you’ll get an email either way. A door code is issued if approved.</p>
+      <p>These dates are blocked, so this is a request. The chamber’s keeper will approve or decline and you’ll get an email either way. A 4-digit door PIN is issued if approved, matching the WCXXXX confirmation code.</p>
       <div class="actions">
         <button class="btn ghost" data-act="openEditStay" data-arg="${esc(s.id)}">✏️ Change dates</button>
         <button class="btn danger" data-act="openCancelStay" data-arg="${esc(s.id)}">Withdraw</button>
@@ -1117,6 +1154,7 @@ function stayCardHTML(s){
       <div class="dates">${fmtFull(s.start)} → ${fmtFull(s.end)}</div><div class="fine">${n} night${n>1?'s':''}</div></div>${chip}</div>
     ${codeBox}${pendingBox}${actions}
     <div class="fine">Confirmation code ${esc(s.code)}</div>
+    ${!isReq && confirmCodeNote(s.code, s.doorCode)?`<div class="fine">${esc(confirmCodeNote(s.code, s.doorCode))}</div>`:''}
   </section>`;
 }
 function pastCardHTML(s){
@@ -1308,9 +1346,9 @@ function bookModalHTML(){
       : isBlock
       ? 'Blocking dates — guests will not be able to book these nights.'
       : forGuest
-      ? 'Booking on behalf of a guest — pass them the confirmation code when it appears.'
+      ? 'Booking on behalf of a guest — pass them the confirmation code when it appears. New codes look like WC4829; those 4 digits are the door PIN.'
       : asAcct
-      ? `Pick a check-in day, then a check-out day. Booking as <b>${esc(ACCT.name)}</b> — the confirmation goes to ${esc(ACCT.email)}.`
+      ? `Pick a check-in day, then a check-out day. Booking as <b>${esc(ACCT.name)}</b> — the WCXXXX confirmation and matching 4-digit door PIN go to ${esc(ACCT.email)}.`
       : 'Pick a check-in day, then a check-out day.'}${!isBlock&&!isSearch&&(r.capacity||1)>1?` This chamber hosts up to ${r.capacity} parties a night — dates only show as taken when it&rsquo;s full.`:''}${r.dark&&!isBlock?' The management is not responsible for anything you hear after midnight.':''}</div>
     ${isEdit && myRooms.length>1 ? `<div class="field"><label>Chamber</label>
       <select id="bk-room" onchange="ACT.editRoom(this.value)" style="width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:16px">
@@ -1344,7 +1382,7 @@ function bookModalHTML(){
     <div class="field">
       <label for="bk-email">Guest&rsquo;s email (optional)</label>
       <input id="bk-email" type="email" autocomplete="off" placeholder="guest@example.com" value="${esc(BK.email||'')}">
-      <div class="help">${isReq?'Strongly advised — it&rsquo;s how the verdict reaches them.':'Gets the confirmation code by email.'}</div>
+      <div class="help">${isReq?'Strongly advised — it&rsquo;s how the verdict reaches them.':'Gets the WCXXXX confirmation code and matching 4-digit door PIN by email.'}</div>
     </div>`:''}
     <div class="mrow">
       <button class="btn ghost" data-act="closeModal">Never mind</button>
@@ -1421,7 +1459,7 @@ function editStayHTML(){
     summary=`<div class="sel-summary">Check-in <b>${fmtFull(BK.start)}</b> — now pick a check-out day</div>`;
   }
   const lockNote = isReq
-    ? `<div class="note lock"><span class="ic">🔐</span><div>A front door code is issued if the keeper approves the request.</div></div>`
+    ? `<div class="note lock"><span class="ic">🔐</span><div>A 4-digit front door PIN is issued if the keeper approves the request. It matches the WCXXXX confirmation code.</div></div>`
     : st.doorCode ? (locked
       ? `<div class="note lock"><span class="ic">🔐</span><div>Your door code <b class="mono">${esc(st.doorCode)}</b> keeps working. Switching chambers doesn’t change it (same front door), and a later checkout simply extends it.</div></div>`
       : `<div class="note lock"><span class="ic">🔐</span><div>Your door code <b class="mono">${esc(st.doorCode)}</b> does not change — every chamber uses the same front door. It will work on the new dates only.</div></div>`)
@@ -1663,7 +1701,7 @@ function keeperView(){
           <button class="btn ghost sm" data-act="testNotify">📨 Send test</button></div></div>
         <div class="setting"><h4>Door lock 🔐 (Seam × Yale)</h4>
           <p>${(S.seam&&S.seam.set)
-            ? `<b>Connected to ${esc(S.seam.lockName||'thy lock')}.</b> Every booking forges a door code valid all day from check-in day through checkout day; cancellations revoke it, edits move it. Receipts land in the Log sheet.`
+            ? `<b>Connected to ${esc(S.seam.lockName||'thy lock')}.</b> Every new booking forges a 4-digit door PIN that matches the WCXXXX confirmation code, valid all day from check-in day through checkout day. Older stays keep their original codes. Cancellations revoke the PIN, edits move it. Receipts land in the Log sheet.`
             : `Not connected. Paste thy Seam API key and the castle will forge guest door codes automatically.`}</p>
           ${(S.seam&&S.seam.set)
             ? `<div class="inline-form"><button class="btn danger sm" data-act="seamDisconnect">Disconnect</button></div>`
@@ -1847,6 +1885,7 @@ const ACT = {
         ? 'Pass the guest this confirmation code — it identifies the stay in the ledger.'
         : 'Your confirmation code — this stay now lives under <b>Thy stays</b> on your home screen, where you can change or cancel it.'}${email&&apiUrl()?` 📧 A copy is on its way to <b>${esc(email)}</b>.`:''}</p>
       <div class="conf-code">${esc(r.code)}</div>
+      ${confirmCodeNote(r.code, r.doorCode)?`<p style="font-size:13.5px;color:var(--ink2);text-align:center;margin-top:-8px">${esc(confirmCodeNote(r.code, r.doorCode))}</p>`:''}
       ${r.doorCode ? (pendingLock
         ? `<div class="note pend"><span class="ic">⏳</span><div>Front door code <b class="mono">${esc(r.doorCode)}</b> — <b>the lock is catching up.</b> It was offline when we tried to set your code; the castle keeps retrying and will email you as soon as it works on the keypad. Wes and the keeper have been alerted.${helpLine()}</div></div>`
         : `<div class="sel-summary">🔐 Door code: <b style="font-size:18px;letter-spacing:2px">${esc(r.doorCode)}</b> — works on the keypad all day, from check-in day through checkout day.
@@ -1894,6 +1933,7 @@ const ACT = {
       <div class="sub">${esc(name)} · ${rm.emoji} ${esc(rm.name)} · ${fmtFull(s)} → ${fmtFull(e)} (${n} night${n>1?'s':''})</div>
       <p style="font-size:14.5px">The Crown and the chamber&rsquo;s keeper have been alerted. ${apiUrl()?`Word of their verdict flies to <b>${esc(email)}</b>.`:'Check back under &ldquo;Thy stays&rdquo; for the verdict.'}</p>
       <div class="conf-code">${esc(r.code)}</div>
+      ${newConfirmDigits(r.code)?`<p style="font-size:13.5px;color:var(--ink2);text-align:center;margin-top:-8px">If approved, the 4 digits in this WCXXXX code become the front door PIN.</p>`:''}
       <p style="font-size:13px;color:var(--ink2)">This code tracks the request — and becomes your booking code if approved. You can change or withdraw it from your home screen.</p>
       <div class="mrow"><button class="btn" data-act="closeModal">So be it</button></div>`);
     refresh(true);
@@ -1971,22 +2011,22 @@ const ACT = {
           <div class="ld-yale">YALE</div>
           <div class="ld-pad">
             <div class="ld-k" data-seq="2">1</div><div class="ld-k" data-seq="4">2</div><div class="ld-k">3</div>
-            <div class="ld-k" data-seq="1">4</div><div class="ld-k">5</div><div class="ld-k" data-seq="6">6</div>
-            <div class="ld-k">7</div><div class="ld-k" data-seq="3">8</div><div class="ld-k" data-seq="5">9</div>
+            <div class="ld-k" data-seq="1">4</div><div class="ld-k">5</div><div class="ld-k">6</div>
+            <div class="ld-k">7</div><div class="ld-k" data-seq="3">8</div><div class="ld-k">9</div>
             <div class="ld-k">*</div><div class="ld-k">0</div><div class="ld-k ok">✓</div>
           </div>
         </div>
         <div class="ld-side">
           <div class="ld-lockwrap ld-lock"><span class="closed">🔒</span><span class="open">🔓</span></div>
-          <div class="ld-cap"><span class="c1">Enter thy 6-digit door code…</span><span class="c2">…press ✓ — the bolt slides open!</span><span class="c3">Leaving? Tap the circle Yale button up top.</span></div>
+          <div class="ld-cap"><span class="c1">Enter thy 4-digit code…</span><span class="c2">…press ✓ — the bolt slides open!</span><span class="c3">Leaving? Tap the circle Yale button up top.</span></div>
         </div>
       </div>
       <ol class="ld-steps">
-        <li>Enter the <b>6-digit door code</b> from thy confirmation.</li>
+        <li>Enter the <b>4-digit door code</b> from thy confirmation. New stays use the 4 digits in the WCXXXX code.</li>
         <li>Press <b>✓</b> — the door unlocks.</li>
         <li>Leaving? Just tap the <b>circle Yale button at the top</b> — no code needed.</li>
       </ol>
-      <p style="font-size:12.5px;color:var(--ink2);margin-top:10px">Thy code works all day on both thy check-in and checkout days — arrive and depart whenever suits thee. It is thine alone; the castle forges a fresh one for every stay.</p>
+      <p style="font-size:12.5px;color:var(--ink2);margin-top:10px">Older stays may still show a 6-digit door code and a WC-XXXXXX confirmation — enter the code printed on that stay. Thy code works all day on both thy check-in and checkout days — arrive and depart whenever suits thee. It is thine alone; the castle forges a fresh one for every stay.</p>
       <div class="mrow"><button class="btn" data-act="closeModal">Got it</button></div>`);
   },
 

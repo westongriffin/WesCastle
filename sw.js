@@ -1,7 +1,7 @@
 /* Wes's Castle service worker — NETWORK-FIRST so a new index.html always
    wins; the cache only serves when offline. Cross-origin requests (the
    Firebase backend) pass through untouched. */
-const CACHE = 'wes-castle-v3';
+const CACHE = 'wes-castle-v4';
 const PRECACHE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
